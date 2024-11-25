@@ -11,6 +11,7 @@ extern std::vector<Platform*> platform_list;
 void GameScene::OnEnter()
 {
 	player = new Player();
+	player->SetPosition(114,514);
 }
 
 void GameScene::OnUpdate()
@@ -32,10 +33,10 @@ void GameScene::OnDraw()
 	static TCHAR text[64];
 	_stprintf_s(text, _T("level:%d"), level + 1);
 	outtextxy(10, 50, text);
-	player->OnDraw();
-
+	
 	outtextxy(10, 70, _T("P暂停 ESC退出到主菜单"));
 
+	// player->OnDraw();
 }
 
 void GameScene::OnInput(const ExMessage& msg)

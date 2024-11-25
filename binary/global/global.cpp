@@ -18,13 +18,12 @@ bool running = true;
 
 int level = 0;
 
-// 定义菜单界面
+
 Scene* menu_scene = nullptr;
-// 定义游戏界面
 Scene* game_scene = nullptr;
 Scene* select_Level_scene = nullptr;
 Scene* pause_scene = nullptr;
-// 定义界面管理器
+
 SceneManager scene_manager;
 
 Player* player = nullptr;
