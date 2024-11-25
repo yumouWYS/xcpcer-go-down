@@ -129,6 +129,7 @@
   <ItemGroup>
     <ClCompile Include="animation\animation.cpp" />
     <ClCompile Include="atlas\atlas.cpp" />
+    <ClCompile Include="button\button\button.cpp" />
     <ClCompile Include="global\global.cpp" />
     <ClCompile Include="load.cpp" />
     <ClCompile Include="main.cpp" />
@@ -152,6 +153,7 @@
   <ItemGroup>
     <ClInclude Include="animation\animation.h" />
     <ClInclude Include="atlas\atlas.h" />
+    <ClInclude Include="button\button\button.h" />
     <ClInclude Include="platform\AC_platform\AC_platform.h" />
     <ClInclude Include="platform\CE_platform\CE_platform.h" />
     <ClInclude Include="platform\MLE_platform\MLE_platform.h" />

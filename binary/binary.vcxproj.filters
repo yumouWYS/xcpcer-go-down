@@ -82,6 +82,21 @@
     <Filter Include="头文件\items">
       <UniqueIdentifier>{2d31f940-36d8-49c0-bfca-52105367d18a}</UniqueIdentifier>
     </Filter>
+    <Filter Include="头文件\button">
+      <UniqueIdentifier>{6b06db1a-6fdd-41c8-9f35-3b28f6a65f1f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="头文件\button\button">
+      <UniqueIdentifier>{95ef54cf-dbee-4ba4-9e1d-790fa44d1211}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="头文件\button\menu_button">
+      <UniqueIdentifier>{10ba299b-c0c9-455f-834e-4cc15de7a7fd}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="头文件\button\select_mode_button">
+      <UniqueIdentifier>{6180b0bf-23be-4eb2-9f01-eff5a5080d01}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="头文件\button\select_level_button">
+      <UniqueIdentifier>{3e4f2051-cffe-4cd2-9846-9364538c6af5}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="main.cpp">
@@ -147,6 +162,9 @@
     <ClCompile Include="scene\select_level_scene\select_level_scene.cpp">
       <Filter>头文件\scene\select_level_scene</Filter>
     </ClCompile>
+    <ClCompile Include="button\button\button.cpp">
+      <Filter>头文件\button\button</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="animation\animation.h">
@@ -202,6 +220,9 @@
     </ClInclude>
     <ClInclude Include="scene\select_level_scene\select_level_scene.h">
       <Filter>头文件\scene\select_level_scene</Filter>
+    </ClInclude>
+    <ClInclude Include="button\button\button.h">
+      <Filter>头文件\button\button</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>
