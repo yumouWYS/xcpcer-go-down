@@ -49,20 +49,11 @@ class QuitGameButton :public Button
 
 };
 
-class QuitGameButton :public Button
-{
-
-};
-
 class RankButton :public Button 
 {
 
 };
 
-class RankButton :public Button
-{
-
-};
 
 class AchievementButton :public Button 
 {

@@ -8,6 +8,7 @@
 #include "scene/game_scene/game_scene.h"
 #include "scene/menu_scene/menu_scene.h"
 #include "scene/select_level_scene/select_level_scene.h"
+#include "scene/pause_scene/pause_scene.h"
 
 // 去除GetTickCount()函数的警告
 #pragma warning(disable:28159)
@@ -17,6 +18,7 @@ extern bool running;
 extern SceneManager scene_manager;
 extern Scene* menu_scene;
 extern Scene* game_scene;
+extern Scene* pause_scene;
 extern Scene* select_Level_scene;
 
 extern std::vector<Platform*> platform_list;
@@ -35,6 +37,7 @@ int main()
 	menu_scene = new MenuScene();
 	game_scene = new GameScene();
 	select_Level_scene = new SelectLevelScene();
+	pause_scene =new PauseScene();
 
 	// 初始化场景为菜单
 	scene_manager.SetCurrentScene(menu_scene);

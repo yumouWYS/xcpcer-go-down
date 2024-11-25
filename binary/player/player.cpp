@@ -15,7 +15,7 @@ void Player::OnUpdate()
 
 void Player::OnDraw()
 {
-	outtextxy(10, 30, _T("玩家"));
+	outtextxy(10, 30, _T("玩家被绘制"));
 
 }
 

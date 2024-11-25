@@ -5,7 +5,7 @@
 
 extern SceneManager scene_manager;
 extern Player *player;
-
+extern int level;
 extern std::vector<Platform*> platform_list;
 
 void GameScene::OnEnter()
@@ -29,7 +29,13 @@ void GameScene::OnUpdate()
 void GameScene::OnDraw()
 {
 	outtextxy(10, 10, _T("游戏绘图内容"));
+	static TCHAR text[64];
+	_stprintf_s(text, _T("level:%d"), level + 1);
+	outtextxy(10, 50, text);
 	player->OnDraw();
+
+	outtextxy(10, 70, _T("P暂停 ESC退出到主菜单"));
+
 }
 
 void GameScene::OnInput(const ExMessage& msg)
@@ -38,7 +44,22 @@ void GameScene::OnInput(const ExMessage& msg)
 	if (msg.message == WM_KEYDOWN)
 	{
 		player->OnInput(msg);
+		if (msg.message == WM_KEYDOWN)
+		{
+			switch (msg.vkcode)
+			{
+			case 'P':
+				scene_manager.SwitchTo(SceneManager::SceneType::Pause);
+				break;
+			case VK_ESCAPE:
+				scene_manager.SwitchTo(SceneManager::SceneType::Menu);
+				break;
+			}
+
+		}
 	}
+
+
 }
 
 void GameScene::OnExit()

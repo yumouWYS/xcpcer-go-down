@@ -5,15 +5,14 @@
 */
 #include "../scene/scene.h"
 
+
 class SelectLevelScene :public Scene
 {
 public:
-	enum class level 
-	{
-		AC,
-		WA,
-		TLE,
-	};
+	const int LEVELNUM = 20;
+private:
+
+
 public:
 	SelectLevelScene() = default;
 	~SelectLevelScene() = default;

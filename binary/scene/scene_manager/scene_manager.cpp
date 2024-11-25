@@ -3,6 +3,7 @@
 extern Scene* menu_scene;
 extern Scene* game_scene;
 extern Scene* select_Level_scene;
+extern Scene* pause_scene;
 
 // 设置当前的场景
 void SceneManager::SetCurrentScene(Scene* scene)
@@ -29,6 +30,9 @@ void SceneManager::SwitchTo(SceneType type)
 		break;
 	case SceneType::SelectLevel:
 		current_scene = select_Level_scene;
+		break;
+	case SceneType::Pause:
+		current_scene = pause_scene;
 		break;
 	default:
 		break;
