@@ -9,6 +9,9 @@
 #include "scene/menu_scene/menu_scene.h"
 #include "scene/select_level_scene/select_level_scene.h"
 #include "scene/pause_scene/pause_scene.h"
+#include "scene/select_mode_scene/select_mode_scene.h"
+#include "scene/rank_scene/rank_scene.h"
+#include "scene/exit_scene/exit_scene.h"
 
 // 去除GetTickCount()函数的警告
 #pragma warning(disable:28159)
@@ -20,6 +23,7 @@ extern Scene* menu_scene;
 extern Scene* game_scene;
 extern Scene* pause_scene;
 extern Scene* select_Level_scene;
+extern ModeScene* mode_scene;
 
 extern std::vector<Platform*> platform_list;
 
@@ -38,9 +42,10 @@ int main()
 	game_scene = new GameScene();
 	select_Level_scene = new SelectLevelScene();
 	pause_scene =new PauseScene();
+	mode_scene = new ModeScene();
 
 	// 初始化场景为菜单
-	scene_manager.SetCurrentScene(menu_scene);
+	scene_manager.SetCurrentScene(mode_scene);
 
 	// 渲染辅助函数,与EndBatchDraw(),FlushBatchDraw()搭配一起使用
 	BeginBatchDraw();
@@ -52,16 +57,16 @@ int main()
 		// 接受输入
 		while (peekmessage(&msg))
 		{
-			scene_manager.OnInput(msg);
+			mode_scene.OnInput(msg);
 		}
 
 		// 根据输入内容,更新数据
-		scene_manager.OnUpdate();
+		mode_scene.OnUpdate();
 
 		// 清空原始画面
 		cleardevice();
 		// 根据更新内容,绘制新画面
-		scene_manager.OnDraw();
+		mode_scene.OnDraw();
 		FlushBatchDraw();
 
 		// 稳定帧数
