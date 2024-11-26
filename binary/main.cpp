@@ -1,4 +1,5 @@
 #include <graphics.h>
+#include <conio.h>
 #include "animation/animation.h"
 #include "atlas/atlas.h"
 #include "global/global.h"
@@ -57,7 +58,7 @@ int main()
 		// 接受输入
 		while (peekmessage(&msg))
 		{
-			mode_scene.OnInput(msg);
+			scene_manager.OnInput(msg);
 		}
 
 		// 根据输入内容,更新数据

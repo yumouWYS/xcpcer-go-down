@@ -8,14 +8,14 @@
 class ModeScene : public Scene {
 
 private:
-	const MODENUM = 2;
+	const int MODENUM = 2;
 
 public:
 	
-	enum class ModeSelect {
+	/*enum class ModeSelect {
 		Normal,
 		Challenge;
-	};
+	};*/
 	
 	MenuScene() = default;
 	~MenuScene() = default;

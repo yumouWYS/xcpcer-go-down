@@ -18,7 +18,7 @@ void ModeScene::OnExit(){
 void ModeScene::OnDraw() {
 	outtextxy(20, 20, _T("A D选模式"));
 	outtextxy(20, 20, "放置模式图")；
-	static char Mode[1]{"普通","挑战"};//两个模式
+	static char Mode[1]{'普通','挑战'};//两个模式
 	_sprintf_s(Mode, "当前模式:%s", *Mode);
 	outtextxy(10, 50, Mode[Mode_]);
 	outtextxy(20, 20, "按ESC返回上一页");
