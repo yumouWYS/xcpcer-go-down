@@ -97,6 +97,9 @@
     <Filter Include="头文件\button\select_level_button">
       <UniqueIdentifier>{3e4f2051-cffe-4cd2-9846-9364538c6af5}</UniqueIdentifier>
     </Filter>
+    <Filter Include="头文件\scene\death_scene">
+      <UniqueIdentifier>{3868379d-e9d3-4267-a5ac-e57fc56b2f4c}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="main.cpp">
@@ -165,6 +168,21 @@
     <ClCompile Include="button\button\button.cpp">
       <Filter>头文件\button\button</Filter>
     </ClCompile>
+    <ClCompile Include="scene\death_scene\death_scene.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="scene\achive_scene\achieve_scene.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="achievement\achievement.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="scene\map_scene\map_scene.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="map\map.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="animation\animation.h">
@@ -223,6 +241,21 @@
     </ClInclude>
     <ClInclude Include="button\button\button.h">
       <Filter>头文件\button\button</Filter>
+    </ClInclude>
+    <ClInclude Include="scene\death_scene\death_scene.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="scene\achive_scene\achieve_scene.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="achievement\achievement.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="scene\map_scene\map_scene.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="map\map.h">
+      <Filter>头文件</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

@@ -127,12 +127,14 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="achievement\achievement.cpp" />
     <ClCompile Include="animation\animation.cpp" />
     <ClCompile Include="atlas\atlas.cpp" />
     <ClCompile Include="button\button\button.cpp" />
     <ClCompile Include="global\global.cpp" />
     <ClCompile Include="load.cpp" />
     <ClCompile Include="main.cpp" />
+    <ClCompile Include="map\map.cpp" />
     <ClCompile Include="platform\AC_platform\AC_platform.cpp" />
     <ClCompile Include="platform\CE_platform\CE_platform.cpp" />
     <ClCompile Include="platform\MLE_platform\MLE_platform.cpp" />
@@ -141,7 +143,10 @@
     <ClCompile Include="platform\TLE_platform\TLE_platform.cpp" />
     <ClCompile Include="platform\WA_platform\WA_platform.cpp" />
     <ClCompile Include="player\player.cpp" />
+    <ClCompile Include="scene\achive_scene\achieve_scene.cpp" />
+    <ClCompile Include="scene\death_scene\death_scene.cpp" />
     <ClCompile Include="scene\game_scene\game_scene.cpp" />
+    <ClCompile Include="scene\map_scene\map_scene.cpp" />
     <ClCompile Include="scene\menu_scene\menu_scene.cpp" />
     <ClCompile Include="scene\pause_scene\pause_scene.cpp" />
     <ClCompile Include="scene\scene\scene.cpp" />
@@ -151,9 +156,11 @@
     <ClCompile Include="util\image_util\image_util.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="achievement\achievement.h" />
     <ClInclude Include="animation\animation.h" />
     <ClInclude Include="atlas\atlas.h" />
     <ClInclude Include="button\button\button.h" />
+    <ClInclude Include="map\map.h" />
     <ClInclude Include="platform\AC_platform\AC_platform.h" />
     <ClInclude Include="platform\CE_platform\CE_platform.h" />
     <ClInclude Include="platform\MLE_platform\MLE_platform.h" />
@@ -162,7 +169,10 @@
     <ClInclude Include="platform\TLE_platform\TLE_platform.h" />
     <ClInclude Include="platform\WA_platform\WA_platform.h" />
     <ClInclude Include="player\player.h" />
+    <ClInclude Include="scene\achive_scene\achieve_scene.h" />
+    <ClInclude Include="scene\death_scene\death_scene.h" />
     <ClInclude Include="scene\game_scene\game_scene.h" />
+    <ClInclude Include="scene\map_scene\map_scene.h" />
     <ClInclude Include="scene\menu_scene\menu_scene.h" />
     <ClInclude Include="scene\pause_scene\pause_scene.h" />
     <ClInclude Include="scene\scene\scene.h" />
