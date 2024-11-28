@@ -118,6 +118,21 @@
     <Filter Include="头文件\items\item_once_again">
       <UniqueIdentifier>{6da97fd4-ad56-4df0-b030-72a5c3b7a2b6}</UniqueIdentifier>
     </Filter>
+    <Filter Include="头文件\achievement">
+      <UniqueIdentifier>{dc820b6d-72fe-4b51-b95e-0c1a2a13ab1e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="头文件\map">
+      <UniqueIdentifier>{f4e6075c-7bc7-4dd9-bb77-3fd5ac777eb0}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="头文件\scene\map_sccene">
+      <UniqueIdentifier>{e2181f75-6672-414a-9325-8ac795fcf43b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="头文件\scene\achive_scene">
+      <UniqueIdentifier>{53bc828e-452d-484e-a8ca-2ecf7b0d2229}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="头文件\scene\death_scene">
+      <UniqueIdentifier>{1fb12401-5e5f-4665-b22e-610a01115098}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="main.cpp">
@@ -207,6 +222,21 @@
     <ClCompile Include="item_once_again.cpp">
       <Filter>头文件\items\item_once_again</Filter>
     </ClCompile>
+    <ClCompile Include="achievement\achievement.cpp">
+      <Filter>头文件\achievement</Filter>
+    </ClCompile>
+    <ClCompile Include="map\map.cpp">
+      <Filter>头文件\map</Filter>
+    </ClCompile>
+    <ClCompile Include="scene\map_scene\map_scene.cpp">
+      <Filter>头文件\scene\map_sccene</Filter>
+    </ClCompile>
+    <ClCompile Include="scene\achive_scene\achieve_scene.cpp">
+      <Filter>头文件\scene\achive_scene</Filter>
+    </ClCompile>
+    <ClCompile Include="scene\death_scene\death_scene.cpp">
+      <Filter>头文件\scene\death_scene</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="animation\animation.h">
@@ -295,6 +325,21 @@
     </ClInclude>
     <ClInclude Include="item_once_again.h">
       <Filter>头文件\items\item_once_again</Filter>
+    </ClInclude>
+    <ClInclude Include="achievement\achievement.h">
+      <Filter>头文件\achievement</Filter>
+    </ClInclude>
+    <ClInclude Include="map\map.h">
+      <Filter>头文件\map</Filter>
+    </ClInclude>
+    <ClInclude Include="scene\map_scene\map_scene.h">
+      <Filter>头文件\scene\map_sccene</Filter>
+    </ClInclude>
+    <ClInclude Include="scene\achive_scene\achieve_scene.h">
+      <Filter>头文件\scene\achive_scene</Filter>
+    </ClInclude>
+    <ClInclude Include="scene\death_scene\death_scene.h">
+      <Filter>头文件\scene\death_scene</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>
