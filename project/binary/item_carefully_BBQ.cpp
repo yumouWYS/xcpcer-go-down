@@ -37,7 +37,7 @@ void item_carefully_BBQ::triggering()
 	¹¦ÄÜ£º
 		1.
 */
-void item_carefully_BBQ::triggering()
+void item_carefully_BBQ::end_trigger()
 {
 
 }
