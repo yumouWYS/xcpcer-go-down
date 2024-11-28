@@ -131,6 +131,13 @@
     <ClCompile Include="atlas\atlas.cpp" />
     <ClCompile Include="button\button\button.cpp" />
     <ClCompile Include="global.cpp" />
+    <ClCompile Include="item.cpp" />
+    <ClCompile Include="item_carefully_BBQ.cpp" />
+    <ClCompile Include="item_ctrl_Z.cpp" />
+    <ClCompile Include="item_helpme_awei.cpp" />
+    <ClCompile Include="item_hiraijin.cpp" />
+    <ClCompile Include="item_once_again.cpp" />
+    <ClCompile Include="item_the_world.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="platform\AC_platform\AC_platform.cpp" />
     <ClCompile Include="platform\CE_platform\CE_platform.cpp" />
@@ -156,6 +163,13 @@
     <ClInclude Include="button\button\button.h" />
     <ClInclude Include="button\menu_button\menu_setup_button.h" />
     <ClInclude Include="button\menu_button\menu_start_button.h" />
+    <ClInclude Include="item.h" />
+    <ClInclude Include="item_carefully_BBQ.h" />
+    <ClInclude Include="item_ctrl_Z.h" />
+    <ClInclude Include="item_helpme_awei.h" />
+    <ClInclude Include="item_hiraijin.h" />
+    <ClInclude Include="item_once_again.h" />
+    <ClInclude Include="item_the_world.h" />
     <ClInclude Include="platform\AC_platform\AC_platform.h" />
     <ClInclude Include="platform\CE_platform\CE_platform.h" />
     <ClInclude Include="platform\MLE_platform\MLE_platform.h" />
