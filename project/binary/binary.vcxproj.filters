@@ -97,6 +97,27 @@
     <Filter Include="头文件\vector2">
       <UniqueIdentifier>{9718fdc6-fcf4-4f40-ab59-eafa76df1a10}</UniqueIdentifier>
     </Filter>
+    <Filter Include="头文件\items\item">
+      <UniqueIdentifier>{260055ae-3eea-454e-93c5-d1302d9c6f4d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="头文件\items\item_ctrl_Z">
+      <UniqueIdentifier>{9a2aaf38-e6b5-44a6-a51b-bcd50ccb6433}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="头文件\items\item_the_world">
+      <UniqueIdentifier>{a913210a-710b-4256-88c4-41bae4c46af5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="头文件\items\item_helpme_awei">
+      <UniqueIdentifier>{28f6d2fa-429a-40e5-947b-a7813c8c9fc6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="头文件\items\item_hiraijin">
+      <UniqueIdentifier>{5e256dd3-cc6b-40dd-8570-2600f4575f5e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="头文件\items\item_carefully_BBQ">
+      <UniqueIdentifier>{76c78bc9-4fb4-4468-ad31-1ec4b3b61370}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="头文件\items\item_once_again">
+      <UniqueIdentifier>{6da97fd4-ad56-4df0-b030-72a5c3b7a2b6}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="main.cpp">
@@ -165,6 +186,27 @@
     <ClCompile Include="vector2\vector2.cpp">
       <Filter>头文件\vector2</Filter>
     </ClCompile>
+    <ClCompile Include="item.cpp">
+      <Filter>头文件\items\item</Filter>
+    </ClCompile>
+    <ClCompile Include="item_ctrl_Z.cpp">
+      <Filter>头文件\items\item_ctrl_Z</Filter>
+    </ClCompile>
+    <ClCompile Include="item_the_world.cpp">
+      <Filter>头文件\items\item_the_world</Filter>
+    </ClCompile>
+    <ClCompile Include="item_helpme_awei.cpp">
+      <Filter>头文件\items\item_helpme_awei</Filter>
+    </ClCompile>
+    <ClCompile Include="item_hiraijin.cpp">
+      <Filter>头文件\items\item_hiraijin</Filter>
+    </ClCompile>
+    <ClCompile Include="item_carefully_BBQ.cpp">
+      <Filter>头文件\items\item_carefully_BBQ</Filter>
+    </ClCompile>
+    <ClCompile Include="item_once_again.cpp">
+      <Filter>头文件\items\item_once_again</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="animation\animation.h">
@@ -232,6 +274,27 @@
     </ClInclude>
     <ClInclude Include="vector2\vector2.h">
       <Filter>头文件\vector2</Filter>
+    </ClInclude>
+    <ClInclude Include="item.h">
+      <Filter>头文件\items\item</Filter>
+    </ClInclude>
+    <ClInclude Include="item_ctrl_Z.h">
+      <Filter>头文件\items\item_ctrl_Z</Filter>
+    </ClInclude>
+    <ClInclude Include="item_the_world.h">
+      <Filter>头文件\items\item_the_world</Filter>
+    </ClInclude>
+    <ClInclude Include="item_helpme_awei.h">
+      <Filter>头文件\items\item_helpme_awei</Filter>
+    </ClInclude>
+    <ClInclude Include="item_hiraijin.h">
+      <Filter>头文件\items\item_hiraijin</Filter>
+    </ClInclude>
+    <ClInclude Include="item_carefully_BBQ.h">
+      <Filter>头文件\items\item_carefully_BBQ</Filter>
+    </ClInclude>
+    <ClInclude Include="item_once_again.h">
+      <Filter>头文件\items\item_once_again</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>
