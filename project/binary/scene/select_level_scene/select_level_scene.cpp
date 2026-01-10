@@ -171,7 +171,7 @@ void SelectLevelScene::OnInput(const ExMessage& msg)
 			is_D_down = true;
 			break;
 		case VK_RETURN:
-			if (level > current_data->unlocked_level + 1)
+			if (level > current_data->unlocked_level)
 			{
 				static TCHAR text[64];
 				_stprintf_s(text, _T("建议通过前面的关卡之后,再来挑战!"));
@@ -234,7 +234,7 @@ void SelectLevelScene::OnInput(const ExMessage& msg)
 
 			if (msg.message == WM_LBUTTONDOWN)
 			{
-				if (level > current_data->unlocked_level + 1)
+				if (level > current_data->unlocked_level)
 				{
 					static TCHAR text[64];
 					_stprintf_s(text, _T("建议通过前面的关卡之后,再来挑战!"));
