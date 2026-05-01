@@ -220,7 +220,7 @@ void GameScene::OnDraw()
     player->OnDraw();
 
     if (!item_list.empty() && current_item != nullptr) {
-        current_item->OnDarw();
+        current_item->OnDraw();
     }
 
     map_msg->OnDraw();

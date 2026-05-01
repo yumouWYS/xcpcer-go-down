@@ -27,7 +27,7 @@ item_carefully_BBQ::item_carefully_BBQ(Player* player, Map_Msg* map_msg)
 		1.绘制一个100*100的道具图像在左上角
 		2.如果道具在cd中（is_cding == true），根据time_keeper与cd的比例绘制道具图像上的黑色蒙版
 */
-void item_carefully_BBQ::OnDarw()
+void item_carefully_BBQ::OnDraw()
 {
 	// 道具图像的右上角坐标
 	int x = 550;

@@ -9,7 +9,7 @@ public:
 
 	item_hiraijin(Player* player, Map_Msg* map_msg);
 
-	void OnDarw();
+	void OnDraw();
 
 	void triggering();
 

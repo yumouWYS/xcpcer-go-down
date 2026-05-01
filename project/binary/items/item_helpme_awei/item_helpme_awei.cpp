@@ -89,7 +89,7 @@ void item_helpme_awei::during_change()
 		1.绘制一个100*100的道具图像在右上角
 		2.如果道具在cd中（is_cding == true），根据time_keeper与cd的比例绘制道具图像上的黑色蒙版
 */
-void item_helpme_awei::OnDarw()
+void item_helpme_awei::OnDraw()
 {
 	// 道具图像的右上角坐标
 	int x = 550;

@@ -6,7 +6,7 @@ class item_the_world :public item
 public:
 	item_the_world(Player* player, Map_Msg* map_msg);
 
-	void OnDarw();
+	void OnDraw();
 
 	void triggering();
 

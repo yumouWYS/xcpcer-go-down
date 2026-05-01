@@ -27,7 +27,7 @@ item_hiraijin::item_hiraijin(Player* player, Map_Msg* map_msg)
 		1.绘制一个100*100的道具图像在左上角
 		2.如果道具在cd中（is_cding == true），根据time_keeper与cd的比例绘制道具图像上的黑色蒙版
 */
-void item_hiraijin::OnDarw()
+void item_hiraijin::OnDraw()
 {
 	if (trigger_time == 1)
 	{

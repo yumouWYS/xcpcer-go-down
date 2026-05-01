@@ -6,7 +6,7 @@ class item_once_again :public item
 public:
 	item_once_again(Player* player, Map_Msg* map_msg);
 
-	void OnDarw();
+	void OnDraw();
 
 	void triggering();
 

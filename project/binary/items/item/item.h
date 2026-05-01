@@ -50,7 +50,7 @@ public:
 
 	virtual void OnUpdate();
 
-	virtual void OnDarw() = 0;
+	virtual void OnDraw() = 0;
 
 	virtual void triggering() = 0;
 

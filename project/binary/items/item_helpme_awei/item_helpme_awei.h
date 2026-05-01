@@ -15,7 +15,7 @@ public:
 
 	void during_change();
 
-	void OnDarw();
+	void OnDraw();
 
 	void triggering();
 
