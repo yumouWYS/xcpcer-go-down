@@ -8,10 +8,10 @@ extern int volume_sound;
 
 extern SceneManager scene_manager;
 
-extern MusicBKUP* btn_musicbkup;
-extern MusicBKDown* btn_musicbkdown;
-extern MusicEFUP* btn_musiceffup;
-extern MusicEFDown* btn_musiceffdown;
+extern std::unique_ptr<MusicBKUP> btn_musicbkup;
+extern std::unique_ptr<MusicBKDown> btn_musicbkdown;
+extern std::unique_ptr<MusicEFUP> btn_musiceffup;
+extern std::unique_ptr<MusicEFDown> btn_musiceffdown;
 
 extern IMAGE img_set_up_background;
 

@@ -1,11 +1,13 @@
 ﻿#pragma once
 
+#include <iostream>
+#include <memory>
+#include <vector>
+
 #include "../scene/scene.h"
 #include "../../platform/platform/platform.h"
-#include"../../map/map.h"
+#include "../../map/map.h"
 #include "../../items/item/item.h"
-#include <iostream>
-#include <vector>
 
 extern int level;
 class item;
@@ -13,33 +15,26 @@ class Platform;
 class Player;
 class Map_Msg;
 
-class GameScene :public Scene
-{
-private:
-
+class GameScene : public Scene {
 public:
-	//关卡信息
-	Map_Msg* map_msg = nullptr;
-	Player* player = nullptr;
-	//道具信息
-	std::vector<item*> item_list;
-	item* current_item = nullptr;
-	int current_item_num = 0;
-public:
-	GameScene() = default;
-	~GameScene() = default;
+    // 关卡信息
+    std::unique_ptr<Map_Msg> map_msg;
+    std::unique_ptr<Player> player;
 
-	void GeneratePlatform(std::vector<Platform*>& platform_list);
+    // 道具信息
+    std::vector<std::unique_ptr<item>> item_list;
+    item* current_item = nullptr;
+    int current_item_num = 0;
 
-	void DeletePlatform(std::vector<Platform*>& platform_list);
+    GameScene() = default;
+    ~GameScene() = default;
 
-	void OnEnter();
+    void GeneratePlatform(std::vector<std::unique_ptr<Platform>>& platform_list);
+    void DeletePlatform(std::vector<std::unique_ptr<Platform>>& platform_list);
 
-	void OnUpdate();
-
-	void OnDraw();
-
-	void OnInput(const ExMessage& msg);
-
-	void OnExit();
+    void OnEnter() override;
+    void OnUpdate() override;
+    void OnDraw() override;
+    void OnInput(const ExMessage& msg) override;
+    void OnExit() override;
 };

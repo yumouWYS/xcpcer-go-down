@@ -5,12 +5,12 @@
 extern bool running;
 extern SceneManager scene_manager;
 
-extern MenuStartButton* btn_menu_start;
-extern MenuSetUpButton* btn_menu_setup;
-extern MenuShowDetailButton* btn_menu_show_detail;
-extern MenuRankButton* btn_menu_rank;
-extern MenuAchievementButton* btn_menu_achievement;
-extern MenuExitButton* btn_menu_exit;
+extern std::unique_ptr<MenuStartButton> btn_menu_start;
+extern std::unique_ptr<MenuSetUpButton> btn_menu_setup;
+extern std::unique_ptr<MenuShowDetailButton> btn_menu_show_detail;
+extern std::unique_ptr<MenuRankButton> btn_menu_rank;
+extern std::unique_ptr<MenuAchievementButton> btn_menu_achievement;
+extern std::unique_ptr<MenuExitButton> btn_menu_exit;
 
 extern IMAGE img_menu_background;
 

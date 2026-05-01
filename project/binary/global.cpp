@@ -7,6 +7,7 @@
 
 */
 
+#include <memory>
 #include <vector>
 
 // 锟斤拷锟斤拷锟斤拷锟酵凤拷募锟?
@@ -149,47 +150,46 @@ Atlas atlas_player_right;
 Atlas atlas_player_fall_idle;
 Atlas atlas_CG;
 
-// 锟斤拷锟藉按钮锟斤拷锟斤拷
-// 锟剿碉拷
-MenuStartButton* btn_menu_start = nullptr;
-MenuSetUpButton* btn_menu_setup = nullptr;
-MenuShowDetailButton* btn_menu_show_detail = nullptr;
-MenuRankButton* btn_menu_rank = nullptr;
-MenuAchievementButton* btn_menu_achievement = nullptr;
-MenuExitButton* btn_menu_exit = nullptr;
+// 按钮对象
+// 菜单
+std::unique_ptr<MenuStartButton> btn_menu_start;
+std::unique_ptr<MenuSetUpButton> btn_menu_setup;
+std::unique_ptr<MenuShowDetailButton> btn_menu_show_detail;
+std::unique_ptr<MenuRankButton> btn_menu_rank;
+std::unique_ptr<MenuAchievementButton> btn_menu_achievement;
+std::unique_ptr<MenuExitButton> btn_menu_exit;
 
-//锟斤拷锟斤拷锟斤拷钮
-MusicBKUP* btn_musicbkup = nullptr;
-MusicBKDown* btn_musicbkdown = nullptr;
-MusicEFUP* btn_musiceffup = nullptr;
-MusicEFDown* btn_musiceffdown = nullptr;
+//音乐按钮
+std::unique_ptr<MusicBKUP> btn_musicbkup;
+std::unique_ptr<MusicBKDown> btn_musicbkdown;
+std::unique_ptr<MusicEFUP> btn_musiceffup;
+std::unique_ptr<MusicEFDown> btn_musiceffdown;
 
-// 选锟斤拷模式
-SelectModeNormalButton* btn_select_mode_normal = nullptr;
-SelectModeChallengeButton* btn_select_mode_challenge = nullptr;
-SelectModeReturnButton* btn_select_mode_return = nullptr;
+// 选择模式
+std::unique_ptr<SelectModeNormalButton> btn_select_mode_normal;
+std::unique_ptr<SelectModeChallengeButton> btn_select_mode_challenge;
+std::unique_ptr<SelectModeReturnButton> btn_select_mode_return;
 
-// 锟斤拷停
-PauseBackGameButton* btn_pause_backgame = nullptr;
-PauseBackMenuButton* btn_pause_backmenu = nullptr;
-PauseSetUpButton* btn_pause_setup = nullptr;
+// 暂停
+std::unique_ptr<PauseBackGameButton> btn_pause_backgame;
+std::unique_ptr<PauseBackMenuButton> btn_pause_backmenu;
+std::unique_ptr<PauseSetUpButton> btn_pause_setup;
 
-// 锟缴撅拷
-AchievementReturnMenuButton* btn_achievement_rtmenu = nullptr;
-AchievementDetailButton* btn_achievement_detail = nullptr;
+// 成就
+std::unique_ptr<AchievementReturnMenuButton> btn_achievement_rtmenu;
+std::unique_ptr<AchievementDetailButton> btn_achievement_detail;
 
-// 锟斤拷锟斤拷锟斤拷锟斤拷
-ShowUsButton* btn_showus_return = nullptr;
+// 关于我们
+std::unique_ptr<ShowUsButton> btn_showus_return;
 
-// 胜锟斤拷
-WinNextButton* btn_win_next = nullptr;
-WinReturnButton* btn_win_return = nullptr;
+// 胜利
+std::unique_ptr<WinNextButton> btn_win_next;
+std::unique_ptr<WinReturnButton> btn_win_return;
 
-
-// 锟斤拷录
-LoginNewButton* btn_login_new = nullptr;
-LoginDeleteButton* btn_login_delete = nullptr;
-LoginReturnButton* btn_login_return = nullptr;
+// 登录
+std::unique_ptr<LoginNewButton> btn_login_new;
+std::unique_ptr<LoginDeleteButton> btn_login_delete;
+std::unique_ptr<LoginReturnButton> btn_login_return;
 
 
 // 锟斤拷锟藉按钮锟斤拷锟斤拷锟斤拷
@@ -232,36 +232,36 @@ RECT region_login_delete;
 RECT region_login_return;
 
 
-// 锟斤拷锟藉场锟斤拷锟斤拷锟斤拷
-Scene* game_scene = nullptr;
-Scene* menu_scene = nullptr;
-Scene* achievement_scene = nullptr;
-Scene* death_scene = nullptr;
-Scene* select_mode_scene = nullptr;
-Scene* pause_scene = nullptr;
-Scene* select_level_scene = nullptr;
-Scene* setup_scene = nullptr;
-Scene* detail_scene = nullptr;
-Scene* rank_scene = nullptr;
-Scene* win_scene = nullptr;
-Scene* CG_scene = nullptr;
-Scene* select_items_scene = nullptr;
+// 场景对象
+std::unique_ptr<Scene> game_scene;
+std::unique_ptr<Scene> menu_scene;
+std::unique_ptr<Scene> achievement_scene;
+std::unique_ptr<Scene> death_scene;
+std::unique_ptr<Scene> select_mode_scene;
+std::unique_ptr<Scene> pause_scene;
+std::unique_ptr<Scene> select_level_scene;
+std::unique_ptr<Scene> setup_scene;
+std::unique_ptr<Scene> detail_scene;
+std::unique_ptr<Scene> rank_scene;
+std::unique_ptr<Scene> win_scene;
+std::unique_ptr<Scene> CG_scene;
+std::unique_ptr<Scene> select_items_scene;
 
-Scene* showdetail_scene = nullptr;
-Scene* login_scene = nullptr;
+std::unique_ptr<Scene> showdetail_scene;
+std::unique_ptr<Scene> login_scene;
 
 // 锟斤拷锟藉场锟斤拷锟斤拷锟斤拷锟斤拷
 SceneManager scene_manager;
 
-// 锟斤拷锟斤拷锟斤拷叶锟斤拷锟斤拷锟斤拷锟?
-Animation* animation_player_left = nullptr;
-Animation* animation_player_right = nullptr;
-Animation* animation_player_idle = nullptr;
-Animation* animation_player_fall_idle = nullptr;
+// 玩家动画对象
+std::unique_ptr<Animation> animation_player_left;
+std::unique_ptr<Animation> animation_player_right;
+std::unique_ptr<Animation> animation_player_idle;
+std::unique_ptr<Animation> animation_player_fall_idle;
 
 
-// 锟斤拷锟藉储锟斤拷平台锟斤拷锟斤拷谋锟?
-std::vector<Platform*> platform_list;
+// 存储平台对象的链表
+std::vector<std::unique_ptr<Platform>> platform_list;
 
 //锟截匡拷锟斤拷锟斤拷
 struct Map_massage map_massage[11] =
@@ -379,7 +379,7 @@ void LoadButton()
 	region_menu_start.bottom = region_menu_start.top + MENU_BUTTON_HEIGHT;
 
 	// 锟斤拷锟斤拷锟截诧拷
-	btn_menu_start = new MenuStartButton(region_menu_start,
+	btn_menu_start = std::make_unique<MenuStartButton>(region_menu_start,
 		_T("resources/menu_start_game_idle.png"), _T("resources/menu_start_game_hovered.png"), _T("resources/menu_start_game_hovered.png"), MENU_BUTTON_WIDTH, MENU_BUTTON_HEIGHT);
 
 
@@ -390,7 +390,7 @@ void LoadButton()
 	region_menu_show_detail.bottom = region_menu_show_detail.top + MENU_BUTTON_HEIGHT;
 
 	// 锟斤拷锟斤拷锟截诧拷
-	btn_menu_show_detail = new MenuShowDetailButton(region_menu_show_detail,
+	btn_menu_show_detail = std::make_unique<MenuShowDetailButton>(region_menu_show_detail,
 		_T("resources/menu_show_detail_idle.png"), _T("resources/menu_show_detail_hovered.png"), _T("resources/menu_show_detail_hovered.png"), MENU_BUTTON_WIDTH, MENU_BUTTON_HEIGHT);
 
 
@@ -401,7 +401,7 @@ void LoadButton()
 	region_menu_setup.bottom = region_menu_setup.top + MENU_BUTTON_HEIGHT;
 
 	// 锟斤拷锟斤拷锟截诧拷
-	btn_menu_setup = new MenuSetUpButton(region_menu_setup,
+	btn_menu_setup = std::make_unique<MenuSetUpButton>(region_menu_setup,
 		_T("resources/menu_setup_idle.png"), _T("resources/menu_setup_hovered.png"), _T("resources/menu_setup_hovered.png"), MENU_BUTTON_WIDTH, MENU_BUTTON_HEIGHT);
 
 
@@ -412,7 +412,7 @@ void LoadButton()
 	region_menu_rank.bottom = region_menu_rank.top + MENU_BUTTON_HEIGHT;
 
 	// 锟斤拷锟斤拷锟截诧拷
-	btn_menu_rank = new MenuRankButton(region_menu_rank,
+	btn_menu_rank = std::make_unique<MenuRankButton>(region_menu_rank,
 		_T("resources/menu_rank_idle.png"), _T("resources/menu_rank_hovered.png"), _T("resources/menu_rank_hovered.png"), MENU_BUTTON_WIDTH, MENU_BUTTON_HEIGHT);
 
 
@@ -423,7 +423,7 @@ void LoadButton()
 	region_menu_achievement.bottom = region_menu_achievement.top + MENU_BUTTON_HEIGHT;
 
 	// 锟斤拷锟斤拷锟截诧拷
-	btn_menu_achievement = new MenuAchievementButton(region_menu_achievement,
+	btn_menu_achievement = std::make_unique<MenuAchievementButton>(region_menu_achievement,
 		_T("resources/menu_achievement_idle.png"), _T("resources/menu_achievement_hovered.png"), _T("resources/menu_achievement_hovered.png"), MENU_BUTTON_WIDTH, MENU_BUTTON_HEIGHT);
 
 
@@ -434,7 +434,7 @@ void LoadButton()
 	region_menu_exit.bottom = region_menu_exit.top + MENU_BUTTON_HEIGHT;
 
 	// 锟斤拷锟斤拷锟截诧拷
-	btn_menu_exit = new MenuExitButton(region_menu_exit,
+	btn_menu_exit = std::make_unique<MenuExitButton>(region_menu_exit,
 		_T("resources/menu_exit_idle.png"), _T("resources/menu_exit_hovered.png"), _T("resources/menu_exit_hovered.png"), MENU_BUTTON_WIDTH, MENU_BUTTON_HEIGHT);
 
 	//--------------------------------------------------------------------------------------------------------------------------
@@ -450,7 +450,7 @@ void LoadButton()
 	region_select_mode_normal.bottom = region_select_mode_normal.top + SELECT_MODE_BUTTON_HEIGHT;
 
 	// 锟斤拷锟斤拷锟截诧拷
-	btn_select_mode_normal = new SelectModeNormalButton(region_select_mode_normal,
+	btn_select_mode_normal = std::make_unique<SelectModeNormalButton>(region_select_mode_normal,
 		_T("resources/select_mode_normal_idle.png"), _T("resources/select_mode_normal_hovered.png"), _T("resources/select_mode_normal_hovered.png"), SELECT_MODE_BUTTON_WIDTH, SELECT_MODE_BUTTON_HEIGHT);
 
 	// 锟斤拷锟斤拷challenge(锟斤拷战模式)锟斤拷锟斤拷锟截材诧拷锟斤拷锟斤拷锟斤拷锟戒范围
@@ -460,7 +460,7 @@ void LoadButton()
 	region_select_mode_challenge.bottom = region_select_mode_challenge.top + SELECT_MODE_BUTTON_HEIGHT;
 
 	// 锟斤拷锟斤拷锟截诧拷
-	btn_select_mode_challenge = new SelectModeChallengeButton(region_select_mode_challenge,
+	btn_select_mode_challenge = std::make_unique<SelectModeChallengeButton>(region_select_mode_challenge,
 		_T("resources/select_mode_challenge_idle.png"), _T("resources/select_mode_challenge_hovered.png"), _T("resources/select_mode_challenge_hovered.png"), SELECT_MODE_BUTTON_WIDTH, SELECT_MODE_BUTTON_HEIGHT);
 
 
@@ -471,7 +471,7 @@ void LoadButton()
 	region_select_mode_return.bottom = region_select_mode_return.top + SELECT_MODE_BUTTON_HEIGHT;
 
 	// 锟斤拷锟斤拷锟截诧拷
-	btn_select_mode_return = new SelectModeReturnButton(region_select_mode_return,
+	btn_select_mode_return = std::make_unique<SelectModeReturnButton>(region_select_mode_return,
 		_T("resources/select_mode_return_idle.png"), _T("resources/select_mode_return_hovered.png"), _T("resources/select_mode_return_hovered.png"), SELECT_MODE_BUTTON_WIDTH, SELECT_MODE_BUTTON_HEIGHT);
 
 	//--------------------------------------------------------------------------------------------------------------------------
@@ -487,7 +487,7 @@ void LoadButton()
 	region_showus_return.bottom = region_showus_return.top + SHOWUS_BUTTON_HEIGHT;
 
 	// 锟斤拷锟斤拷锟截诧拷
-	btn_showus_return = new ShowUsButton(region_showus_return,
+	btn_showus_return = std::make_unique<ShowUsButton>(region_showus_return,
 		_T("resources/select_mode_return_idle.png"), _T("resources/select_mode_return_hovered.png"), _T("resources/select_mode_return_hovered.png"), SHOWUS_BUTTON_WIDTH, SHOWUS_BUTTON_HEIGHT);
 
 	//--------------------------------------------------------------------------------------------------------------------------
@@ -504,7 +504,7 @@ void LoadButton()
 	region_win_return.bottom = region_win_return.top + WIN_BUTTON_HEIGHT;
 
 	// 锟斤拷锟斤拷锟截诧拷
-	btn_win_return = new WinReturnButton(region_win_return,
+	btn_win_return = std::make_unique<WinReturnButton>(region_win_return,
 		_T("resources/select_mode_return_idle.png"), _T("resources/select_mode_return_hovered.png"), _T("resources/select_mode_return_hovered.png"), WIN_BUTTON_WIDTH, WIN_BUTTON_HEIGHT);
 
 	// 锟斤拷锟斤拷win_next锟斤拷锟斤拷锟截材诧拷锟斤拷锟斤拷锟斤拷锟戒范围
@@ -514,7 +514,7 @@ void LoadButton()
 	region_win_next.bottom = region_win_next.top + WIN_BUTTON_HEIGHT;
 
 	// 锟斤拷锟斤拷锟截诧拷
-	btn_win_next = new WinNextButton(region_win_next,
+	btn_win_next = std::make_unique<WinNextButton>(region_win_next,
 		_T("resources/select_mode_normal_idle.png"), _T("resources/select_mode_normal_hovered.png"), _T("resources/select_mode_normal_hovered.png"), WIN_BUTTON_WIDTH, WIN_BUTTON_HEIGHT);
 
 
@@ -532,7 +532,7 @@ void LoadButton()
 	region_setting_musicbkup.top = 330;
 	region_setting_musicbkup.bottom = region_setting_musicbkup.top + MUSIC_SET_BUTTON_HEIGHT;
 
-	btn_musicbkup = new MusicBKUP(region_setting_musicbkup,
+	btn_musicbkup = std::make_unique<MusicBKUP>(region_setting_musicbkup,
 		_T("resources/musicup_idle.png"), _T("resources/musicup_hovered.png"), _T("resources/musicup_hovered.png"), MUSIC_SET_BUTTON_WIDTH, MUSIC_SET_BUTTON_HEIGHT);
 
 	region_setting_musicbkdown.left = 600;
@@ -540,7 +540,7 @@ void LoadButton()
 	region_setting_musicbkdown.top = 330;
 	region_setting_musicbkdown.bottom = region_setting_musicbkdown.top + MUSIC_SET_BUTTON_HEIGHT;
 
-	btn_musicbkdown = new MusicBKDown(region_setting_musicbkdown,
+	btn_musicbkdown = std::make_unique<MusicBKDown>(region_setting_musicbkdown,
 		_T("resources/musicdown_idle.png"), _T("resources/musicdown_hovered.png"), _T("resources/musicdown_hovered.png"), MUSIC_SET_BUTTON_WIDTH, MUSIC_SET_BUTTON_HEIGHT);
 
 	// 锟斤拷效锟接硷拷
@@ -549,7 +549,7 @@ void LoadButton()
 	region_setting_musiceffup.top = 390;
 	region_setting_musiceffup.bottom = region_setting_musiceffup.top + MUSIC_SET_BUTTON_HEIGHT;
 
-	btn_musiceffup = new MusicEFUP(region_setting_musiceffup,
+	btn_musiceffup = std::make_unique<MusicEFUP>(region_setting_musiceffup,
 		_T("resources/musicup_idle.png"), _T("resources/musicup_hovered.png"), _T("resources/musicup_hovered.png"), MUSIC_SET_BUTTON_WIDTH, MUSIC_SET_BUTTON_HEIGHT);
 
 	region_setting_musiceffdown.left = 600;
@@ -557,7 +557,7 @@ void LoadButton()
 	region_setting_musiceffdown.top = 390;
 	region_setting_musiceffdown.bottom = region_setting_musiceffdown.top + MUSIC_SET_BUTTON_HEIGHT;
 
-	btn_musiceffdown = new MusicEFDown(region_setting_musiceffdown,
+	btn_musiceffdown = std::make_unique<MusicEFDown>(region_setting_musiceffdown,
 		_T("resources/musicdown_idle.png"), _T("resources/musicdown_hovered.png"), _T("resources/musicdown_hovered.png"), MUSIC_SET_BUTTON_WIDTH, MUSIC_SET_BUTTON_HEIGHT);
 
 	//----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -575,7 +575,7 @@ void LoadButton()
 	region_pause_backgame.bottom = region_pause_backgame.top + PAUSE_MODE_BUTTON_HEIGHT;
 
 	// 锟斤拷锟斤拷锟截诧拷
-	btn_pause_backgame = new PauseBackGameButton(region_pause_backgame,
+	btn_pause_backgame = std::make_unique<PauseBackGameButton>(region_pause_backgame,
 		_T("resources/pause_backgame_idle.png"), _T("resources/pause_backgame_hovered.png"), _T("resources/pause_backgame_hovered.png"), PAUSE_MODE_BUTTON_WIDTH, PAUSE_MODE_BUTTON_HEIGHT);
 
 	// 锟斤拷锟矫凤拷锟截菜碉拷锟斤拷锟斤拷
@@ -585,7 +585,7 @@ void LoadButton()
 	region_pause_backmenu.bottom = region_pause_backmenu.top + PAUSE_MODE_BUTTON_HEIGHT;
 
 	// 锟斤拷锟斤拷锟截诧拷
-	btn_pause_backmenu = new PauseBackMenuButton(region_pause_backmenu,
+	btn_pause_backmenu = std::make_unique<PauseBackMenuButton>(region_pause_backmenu,
 		_T("resources/select_mode_return_idle.png"), _T("resources/select_mode_return_hovered.png"), _T("resources/select_mode_return_hovered.png"), PAUSE_MODE_BUTTON_WIDTH, PAUSE_MODE_BUTTON_HEIGHT);
 
 	// 锟斤拷锟斤拷锟斤拷锟矫帮拷钮
@@ -595,7 +595,7 @@ void LoadButton()
 	region_pause_setup.bottom = region_pause_setup.top + PAUSE_MODE_BUTTON_HEIGHT;
 
 	// 锟斤拷锟斤拷锟截诧拷
-	btn_pause_setup = new PauseSetUpButton(region_pause_setup,
+	btn_pause_setup = std::make_unique<PauseSetUpButton>(region_pause_setup,
 		_T("resources/menu_setup_idle.png"), _T("resources/menu_setup_hovered.png"), _T("resources/menu_setup_hovered.png"), PAUSE_MODE_BUTTON_WIDTH, PAUSE_MODE_BUTTON_HEIGHT);
 
 	//--------------------------------------------------------------------------------------------------------------------------
@@ -616,7 +616,7 @@ void LoadButton()
 
 	// 锟斤拷锟斤拷锟截诧拷
 
-	btn_achievement_rtmenu = new AchievementReturnMenuButton(region_achievement_rtmenu,
+	btn_achievement_rtmenu = std::make_unique<AchievementReturnMenuButton>(region_achievement_rtmenu,
 		_T("resources/select_mode_return_idle.png"), _T("resources/select_mode_return_hovered.png"), _T("resources/select_mode_return_hovered.png"), SELECT_MODE_BUTTON_WIDTH, SELECT_MODE_BUTTON_HEIGHT);
 
 
@@ -634,7 +634,7 @@ void LoadButton()
 	region_login_new.bottom = region_login_new.top + ACHIEVEMENT_MODE_BUTTON_HEIGHT;
 
 	// 锟斤拷锟斤拷锟截诧拷
-	btn_login_new = new LoginNewButton(region_login_new,
+	btn_login_new = std::make_unique<LoginNewButton>(region_login_new,
 		_T("resources/login_new_archive_idle.png"), _T("resources/login_new_archive_hovered.png"), _T("resources/login_new_archive_hovered.png"), LOGIN_BUTTON_WIDTH, LOGIN_BUTTON_HEIGHT);
 
 
@@ -645,7 +645,7 @@ void LoadButton()
 	region_login_delete.bottom = region_login_delete.top + ACHIEVEMENT_MODE_BUTTON_HEIGHT;
 
 	// 锟斤拷锟斤拷锟截诧拷
-	btn_login_delete = new LoginDeleteButton(region_login_delete,
+	btn_login_delete = std::make_unique<LoginDeleteButton>(region_login_delete,
 		_T("resources/login_delete_archive_idle.png"), _T("resources/login_delete_archive_hovered.png"), _T("resources/login_delete_archive_hovered.png"), LOGIN_BUTTON_WIDTH, LOGIN_BUTTON_HEIGHT);
 
 	// 锟斤拷锟诫返锟截菜碉拷锟斤拷锟斤拷锟截材诧拷锟斤拷锟斤拷锟斤拷锟戒范围
@@ -655,7 +655,7 @@ void LoadButton()
 	region_login_return.bottom = region_login_return.top + ACHIEVEMENT_MODE_BUTTON_HEIGHT;
 
 	// 锟斤拷锟斤拷锟截诧拷
-	btn_login_return = new LoginReturnButton(region_login_return,
+	btn_login_return = std::make_unique<LoginReturnButton>(region_login_return,
 		_T("resources/select_mode_return_idle.png"), _T("resources/select_mode_return_hovered.png"), _T("resources/select_mode_return_hovered.png"), LOGIN_BUTTON_WIDTH, LOGIN_BUTTON_HEIGHT);
 }
 
@@ -710,27 +710,27 @@ void LoadGameResources()
 	// 锟斤拷锟斤拷锟斤拷锟斤拷锟斤拷源
 	AddFontResourceEx(_T("resources/IPix.ttf"), FR_PRIVATE, NULL);
 
-	game_scene = new GameScene();
-	menu_scene = new MenuScene();
+	game_scene = std::make_unique<GameScene>();
+	menu_scene = std::make_unique<MenuScene>();
 
-	achievement_scene = new AchievementScene();
-	death_scene = new DeathScene();
+	achievement_scene = std::make_unique<AchievementScene>();
+	death_scene = std::make_unique<DeathScene>();
 
-	showdetail_scene = new ShowDetailScene();
-	select_mode_scene = new SelectModeScene();
-	pause_scene = new PauseScene();
-	select_level_scene = new SelectLevelScene();
-	setup_scene = new SetUpScene();
-	rank_scene = new RankScene();
-	login_scene = new LoginScene();
-	win_scene = new WinScene();
-	CG_scene = new CGScene();
+	showdetail_scene = std::make_unique<ShowDetailScene>();
+	select_mode_scene = std::make_unique<SelectModeScene>();
+	pause_scene = std::make_unique<PauseScene>();
+	select_level_scene = std::make_unique<SelectLevelScene>();
+	setup_scene = std::make_unique<SetUpScene>();
+	rank_scene = std::make_unique<RankScene>();
+	login_scene = std::make_unique<LoginScene>();
+	win_scene = std::make_unique<WinScene>();
+	CG_scene = std::make_unique<CGScene>();
 
-	select_items_scene = new SelectItemsScene();
+	select_items_scene = std::make_unique<SelectItemsScene>();
 
-	animation_player_left = new Animation();
-	animation_player_right = new Animation();
-	animation_player_fall_idle = new Animation();
+	animation_player_left = std::make_unique<Animation>();
+	animation_player_right = std::make_unique<Animation>();
+	animation_player_fall_idle = std::make_unique<Animation>();
 
 	LoadButton();
 

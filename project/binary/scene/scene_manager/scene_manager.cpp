@@ -1,18 +1,19 @@
-﻿#include "scene_manager.h"
+﻿#include <memory>
+#include "scene_manager.h"
 
-extern Scene* game_scene;
-extern Scene* menu_scene;
-extern Scene* achievement_scene;
-extern Scene* death_scene;
-extern Scene* select_mode_scene;
-extern Scene* pause_scene;
-extern Scene* select_level_scene;
-extern Scene* setup_scene;
-extern Scene* showdetail_scene;
-extern Scene* login_scene;
-extern Scene* win_scene;
-extern Scene* select_items_scene;
-extern Scene* rank_scene;
+extern std::unique_ptr<Scene> game_scene;
+extern std::unique_ptr<Scene> menu_scene;
+extern std::unique_ptr<Scene> achievement_scene;
+extern std::unique_ptr<Scene> death_scene;
+extern std::unique_ptr<Scene> select_mode_scene;
+extern std::unique_ptr<Scene> pause_scene;
+extern std::unique_ptr<Scene> select_level_scene;
+extern std::unique_ptr<Scene> setup_scene;
+extern std::unique_ptr<Scene> showdetail_scene;
+extern std::unique_ptr<Scene> login_scene;
+extern std::unique_ptr<Scene> win_scene;
+extern std::unique_ptr<Scene> select_items_scene;
+extern std::unique_ptr<Scene> rank_scene;
 
 // 设置当前的场景
 void SceneManager::SetCurrentScene(Scene* scene)
@@ -32,43 +33,43 @@ void SceneManager::SwitchTo(SceneType type)
 	switch (type)
 	{
 	case SceneType::Menu:
-		current_scene = menu_scene;
+		current_scene = menu_scene.get();
 		break;
 	case SceneType::Game:
-		current_scene = game_scene;
+		current_scene = game_scene.get();
 		break;
 	case SceneType::SelectLevel:
-		current_scene = select_level_scene;
+		current_scene = select_level_scene.get();
 		break;
 	case SceneType::Pause:
-		current_scene = pause_scene;
+		current_scene = pause_scene.get();
 		break;
 	case SceneType::SetUp:
-		current_scene = setup_scene;
+		current_scene = setup_scene.get();
 		break;
 	case SceneType::SelectMode:
-		current_scene = select_mode_scene;
+		current_scene = select_mode_scene.get();
 		break;
 	case SceneType::Death:
-		current_scene = death_scene;
+		current_scene = death_scene.get();
 		break;
 	case SceneType::Achievemnt:
-		current_scene = achievement_scene;
+		current_scene = achievement_scene.get();
 		break;
 	case SceneType::ShowDetail:
-		current_scene = showdetail_scene;
+		current_scene = showdetail_scene.get();
 		break;
 	case SceneType::Login:
-		current_scene = login_scene;
+		current_scene = login_scene.get();
 		break;
 	case SceneType::Win:
-		current_scene = win_scene;
+		current_scene = win_scene.get();
 		break;
 	case SceneType::SelectItem:
-		current_scene = select_items_scene;
+		current_scene = select_items_scene.get();
 		break;
 	case SceneType::Rank:
-		current_scene = rank_scene;
+		current_scene = rank_scene.get();
 		break;
 	default:
 		break;

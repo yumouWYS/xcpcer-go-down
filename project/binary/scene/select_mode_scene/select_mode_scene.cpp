@@ -1,12 +1,13 @@
-﻿#include "select_mode_scene.h"
+﻿#include <memory>
+#include "select_mode_scene.h"
 #include "../scene_manager/scene_manager.h"
 #include "../../button/select_mode_button/select_mode_button.h"
 
 extern SceneManager scene_manager;
 
-extern SelectModeNormalButton* btn_select_mode_normal;// btn button
-extern SelectModeChallengeButton* btn_select_mode_challenge;
-extern SelectModeReturnButton* btn_select_mode_return;
+extern std::unique_ptr<SelectModeNormalButton> btn_select_mode_normal;
+extern std::unique_ptr<SelectModeChallengeButton> btn_select_mode_challenge;
+extern std::unique_ptr<SelectModeReturnButton> btn_select_mode_return;
 
 extern IMAGE img_select_mode_background;
 

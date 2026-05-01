@@ -1,4 +1,5 @@
 ﻿#include "player.h"
+#include <memory>
 #include "../platform/platform/platform.h"
 #pragma warning(disable:28159)
 
@@ -10,15 +11,15 @@ extern const int PLATFORM_HEIGHT;
 
 extern bool is_debug;
 
-extern Animation* animation_player_left;
-extern Animation* animation_player_right;
-extern Animation* animation_player_fall_idle;
+extern std::unique_ptr<Animation> animation_player_left;
+extern std::unique_ptr<Animation> animation_player_right;
+extern std::unique_ptr<Animation> animation_player_fall_idle;
 
 extern IMAGE img_player_idle;
 extern IMAGE img_player_health;
 
 extern Platform* AC_platform;
-extern std::vector<Platform*> platform_list;
+extern std::vector<std::unique_ptr<Platform>> platform_list;
 
 extern void PutImage(int x, int y, IMAGE* img);
 
@@ -70,10 +71,8 @@ void Player::OnUpdate()
 	}
 	else//如果没有则遍历
 	{
-		for (Platform* platform : platform_list)
+		for (auto& platform : platform_list)
 		{
-			//if (platform->is_leave)
-			//	continue;
 			platform->CheckCollison(this);
 			if (is_on_platform)
 				break;
@@ -219,7 +218,7 @@ void Player::UpdatePosition()
 	// 如果direction=0,则无方向
 	if (direction != 0)
 	{
-		current_animation = direction > 0 ? animation_player_right : animation_player_left;
+		current_animation = direction > 0 ? animation_player_right.get() : animation_player_left.get();
 	}
 	else
 	{
@@ -264,7 +263,7 @@ void Player::UpdatePosition()
 			velocity.y = max_speed_y;
 
 		// 并改变动画
-		current_animation = animation_player_fall_idle;
+		current_animation = animation_player_fall_idle.get();
 	}
 
 	// 水平速度

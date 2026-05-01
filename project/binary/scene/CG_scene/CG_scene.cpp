@@ -1,9 +1,9 @@
-﻿#include"CG_scene.h"
+﻿#include <memory>
+#include "CG_scene.h"
 #include "../../button/button/button.h"
 #include "../../button/menu_button/menu_button.h"
 
-
-extern Scene* menu_scene;
+extern std::unique_ptr<Scene> menu_scene;
 extern Atlas atlas_CG;
 extern SceneManager scene_manager;
 

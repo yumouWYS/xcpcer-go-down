@@ -6,9 +6,9 @@
 
 extern SceneManager scene_manager;
 
-extern PauseBackGameButton* btn_pause_backgame;//返回游戏按钮
-extern PauseBackMenuButton* btn_pause_backmenu;//返回菜单
-extern PauseSetUpButton* btn_pause_setup;//设置按钮
+extern std::unique_ptr<PauseBackGameButton> btn_pause_backgame;//返回游戏按钮
+extern std::unique_ptr<PauseBackMenuButton> btn_pause_backmenu;//返回菜单
+extern std::unique_ptr<PauseSetUpButton> btn_pause_setup;//设置按钮
 
 extern IMAGE img_pause_background;//暂停界面背景图
 

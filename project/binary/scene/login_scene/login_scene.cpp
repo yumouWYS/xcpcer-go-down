@@ -8,9 +8,9 @@ extern SceneManager scene_manager;
 
 extern IMAGE img_login_background;
 
-extern LoginNewButton* btn_login_new;
-extern LoginDeleteButton* btn_login_delete;
-extern LoginReturnButton* btn_login_return;
+extern std::unique_ptr<LoginNewButton> btn_login_new;
+extern std::unique_ptr<LoginDeleteButton> btn_login_delete;
+extern std::unique_ptr<LoginReturnButton> btn_login_return;
 
 extern vector<Data> data_list;
 extern Data* current_data;

@@ -8,7 +8,7 @@
 
 extern SceneManager scene_manager;
 
-extern AchievementReturnMenuButton* btn_achievement_rtmenu;
+extern std::unique_ptr<AchievementReturnMenuButton> btn_achievement_rtmenu;
 extern IMAGE img_achievement_background;
 
 extern vector<Data> data_list;

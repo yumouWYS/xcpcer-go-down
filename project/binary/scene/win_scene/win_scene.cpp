@@ -2,8 +2,8 @@
 #include "../../data.h"
 
 extern IMAGE img_win_background;
-extern WinReturnButton* btn_win_return;
-extern WinNextButton* btn_win_next;
+extern std::unique_ptr<WinReturnButton> btn_win_return;
+extern std::unique_ptr<WinNextButton> btn_win_next;
 
 extern int level;
 extern Data* current_data;

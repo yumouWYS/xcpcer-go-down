@@ -1,4 +1,5 @@
 ﻿#include <graphics.h>
+#include <memory>
 #include "animation/animation.h"
 #include "atlas/atlas.h"
 #include "platform/platform/platform.h"
@@ -17,7 +18,7 @@
 extern bool running;
 
 extern SceneManager scene_manager;
-extern Scene* CG_scene;
+extern std::unique_ptr<Scene> CG_scene;
 
 extern void LoadGameResources();
 extern void ReadData();
@@ -36,7 +37,7 @@ int main()
 	initgraph(700, 700);
 
 	// 初始化场景为菜单
-	scene_manager.SetCurrentScene(CG_scene);
+	scene_manager.SetCurrentScene(CG_scene.get());
 
 	// 渲染辅助函数,与EndBatchDraw(),FlushBatchDraw()搭配一起使用
 	BeginBatchDraw();

@@ -1,7 +1,8 @@
 ﻿#pragma once
+#include <memory>
 #include "../button/button.h"
 
-extern Scene* setup_scene;
+extern std::unique_ptr<Scene> setup_scene;
 
 extern int volume_bgm;
 extern int volume_sound;
