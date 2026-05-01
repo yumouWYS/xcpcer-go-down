@@ -2,10 +2,9 @@
 #include <memory>
 #include "../button/button.h"
 
-extern std::unique_ptr<Scene> setup_scene;
+#include "../../core/game_context.h"
 
-extern int volume_bgm;
-extern int volume_sound;
+extern std::unique_ptr<Scene> setup_scene;
 
 class MusicBKUP : public Button
 {
@@ -18,9 +17,9 @@ public:
 protected:
 	void OnClick()
 	{
-		volume_bgm += 50;
-		if (volume_bgm >= 1000)
-			volume_bgm = 1000;
+		GameContext::Instance().volume_bgm += 50;
+		if (GameContext::Instance().volume_bgm >= 1000)
+			GameContext::Instance().volume_bgm = 1000;
 	}
 
 };
@@ -36,9 +35,9 @@ public:
 protected:
 	void OnClick()
 	{
-		volume_bgm -= 50;
-		if (volume_bgm <= 0)
-			volume_bgm = 0;
+		GameContext::Instance().volume_bgm -= 50;
+		if (GameContext::Instance().volume_bgm <= 0)
+			GameContext::Instance().volume_bgm = 0;
 	}
 
 };
@@ -55,10 +54,10 @@ public:
 protected:
 	void OnClick()
 	{
-		volume_sound += 50;
+		GameContext::Instance().volume_sound += 50;
 
-		if (volume_sound >= 1000)
-			volume_sound = 1000;
+		if (GameContext::Instance().volume_sound >= 1000)
+			GameContext::Instance().volume_sound = 1000;
 	}
 
 };
@@ -75,10 +74,10 @@ public:
 protected:
 	void OnClick()
 	{
-		volume_sound -= 50;
+		GameContext::Instance().volume_sound -= 50;
 
-		if (volume_sound <= 0)
-			volume_sound = 0;
+		if (GameContext::Instance().volume_sound <= 0)
+			GameContext::Instance().volume_sound = 0;
 
 	}
 

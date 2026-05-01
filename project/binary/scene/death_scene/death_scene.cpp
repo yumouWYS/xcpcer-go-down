@@ -1,13 +1,11 @@
-﻿#include "death_scene.h"  
-#include "../scene_manager/scene_manager.h"  
-#include "../../player/player.h"  
+﻿#include "death_scene.h"
+#include "../scene_manager/scene_manager.h"
+#include "../../player/player.h"
 #include "../../data.h"
+#include "../../core/game_context.h"
 
 extern SceneManager scene_manager;
 extern IMAGE img_death_background;
-
-
-extern int current_level;//本轮关卡数
 
 
 
@@ -35,7 +33,7 @@ void DeathScene::OnInput(const ExMessage& msg)
 	if (msg.message == WM_KEYUP)
 	{
 		// 切换到主菜单场景
-		if (level == 10)
+		if (GameContext::Instance().level == 10)
 		{
 			scene_manager.SwitchTo(SceneManager::SceneType::SelectItem);
 		}
@@ -49,7 +47,7 @@ void DeathScene::OnInput(const ExMessage& msg)
 	if (msg.message == WM_LBUTTONDOWN)
 	{
 		// 切换到主菜单场景
-		if (level == 10)
+		if (GameContext::Instance().level == 10)
 		{
 			scene_manager.SwitchTo(SceneManager::SceneType::SelectItem);
 		}

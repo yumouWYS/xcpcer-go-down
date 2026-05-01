@@ -2,6 +2,7 @@
 #include "../../scene/scene_manager/scene_manager.h"
 #include "../../button/button/button.h"
 #include "../../button/menu_button/menu_button.h"
+#include "../../core/game_context.h"
 
 extern IMAGE image_item_carefully_BBQ;
 extern IMAGE image_item_ctrl_Z;
@@ -232,7 +233,7 @@ void SelectItemsScene::OnInput(const ExMessage& msg)
 			scene_manager.SwitchTo(SceneManager::SceneType::SelectMode);
 			break;
 		case VK_RETURN:
-			level = 10;
+			GameContext::Instance().level = 10;
 			scene_manager.SwitchTo(SceneManager::SceneType::Game);
 			break;
 		}

@@ -1,8 +1,6 @@
 ﻿#pragma once
 #include "../button/button.h"
 
-extern bool running;
-
 // 下一关
 class WinNextButton :public Button
 {

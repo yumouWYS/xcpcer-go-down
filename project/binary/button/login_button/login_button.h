@@ -7,8 +7,6 @@
 extern vector<Data> data_list;
 extern Data* current_data;
 
-extern bool running;
-
 // 新建存档
 class LoginNewButton :public Button
 {

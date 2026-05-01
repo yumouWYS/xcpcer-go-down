@@ -2,9 +2,7 @@
 #include "../scene_manager/scene_manager.h"
 #include "../../button/music_control_button/set_up_button.h"
 #include "../menu_scene/menu_scene.h"
-
-extern int volume_bgm;
-extern int volume_sound;
+#include "../../core/game_context.h"
 
 extern SceneManager scene_manager;
 
@@ -14,8 +12,6 @@ extern std::unique_ptr<MusicEFUP> btn_musiceffup;
 extern std::unique_ptr<MusicEFDown> btn_musiceffdown;
 
 extern IMAGE img_set_up_background;
-
-extern bool pause_back;
 
 void SetUpScene::OnEnter()
 {
@@ -35,58 +31,58 @@ void SetUpScene::OnUpdate()
 	static TCHAR text[64];
 
 	// CG音乐
-	_stprintf_s(text, _T("setaudio cg volume to %d"), volume_bgm);
+	_stprintf_s(text, _T("setaudio cg volume to %d"), GameContext::Instance().volume_bgm);
 	mciSendString(text, NULL, 0, NULL);
 
 	// 菜单音乐
-	_stprintf_s(text, _T("setaudio bgm_menu_1 volume to %d"), volume_bgm);
+	_stprintf_s(text, _T("setaudio bgm_menu_1 volume to %d"), GameContext::Instance().volume_bgm);
 	mciSendString(text, NULL, 0, NULL);
 
 	// 普通模式
-	_stprintf_s(text, _T("setaudio bgm_normal_1 volume to %d"), volume_bgm);
+	_stprintf_s(text, _T("setaudio bgm_normal_1 volume to %d"), GameContext::Instance().volume_bgm);
 	mciSendString(text, NULL, 0, NULL);
 
 	// 结局cg音乐
-	_stprintf_s(text, _T("setaudio bgm_ending_1 volume to %d"), volume_bgm);
+	_stprintf_s(text, _T("setaudio bgm_ending_1 volume to %d"), GameContext::Instance().volume_bgm);
 	mciSendString(text, NULL, 0, NULL);
 
 	// 挑战模式
-	_stprintf_s(text, _T("setaudio bgm_challenge_1 volume to %d"), volume_bgm);
+	_stprintf_s(text, _T("setaudio bgm_challenge_1 volume to %d"), GameContext::Instance().volume_bgm);
 	mciSendString(text, NULL, 0, NULL);
 
 
 	// 音效
-	_stprintf_s(text, _T("setaudio resources/飞雷神.MP3 volume to %d"), volume_sound);
+	_stprintf_s(text, _T("setaudio resources/飞雷神.MP3 volume to %d"), GameContext::Instance().volume_sound);
 	mciSendString(text, NULL, 0, NULL);
 
-	_stprintf_s(text, _T("setaudio resources/复活.mp3 volume to %d"), volume_sound);
+	_stprintf_s(text, _T("setaudio resources/复活.mp3 volume to %d"), GameContext::Instance().volume_sound);
 	mciSendString(text, NULL, 0, NULL);
 
-	_stprintf_s(text, _T("setaudio resources/胜利.mp3 volume to %d"), volume_sound);
+	_stprintf_s(text, _T("setaudio resources/胜利.mp3 volume to %d"), GameContext::Instance().volume_sound);
 	mciSendString(text, NULL, 0, NULL);
 
-	_stprintf_s(text, _T("setaudio resources/死亡.mp3 volume to %d"), (int)(volume_sound * 1.2));
+	_stprintf_s(text, _T("setaudio resources/死亡.mp3 volume to %d"), (int)(GameContext::Instance().volume_sound * 1.2));
 	mciSendString(text, NULL, 0, NULL);
 
-	_stprintf_s(text, _T("setaudio resources/速度减缓.mp3 volume to %d"), volume_sound);
+	_stprintf_s(text, _T("setaudio resources/速度减缓.mp3 volume to %d"), GameContext::Instance().volume_sound);
 	mciSendString(text, NULL, 0, NULL);
 
-	_stprintf_s(text, _T("setaudio resources/跳跃音效.mp3 volume to %d"), volume_sound);
+	_stprintf_s(text, _T("setaudio resources/跳跃音效.mp3 volume to %d"), GameContext::Instance().volume_sound);
 	mciSendString(text, NULL, 0, NULL);
 
-	_stprintf_s(text, _T("setaudio resources/通关音效.mp3 volume to %d"), volume_sound);
+	_stprintf_s(text, _T("setaudio resources/通关音效.mp3 volume to %d"), GameContext::Instance().volume_sound);
 	mciSendString(text, NULL, 0, NULL);
 
-	_stprintf_s(text, _T("setaudio resources/救救我.mp3 volume to %d"), volume_sound);
+	_stprintf_s(text, _T("setaudio resources/救救我.mp3 volume to %d"), GameContext::Instance().volume_sound);
 	mciSendString(text, NULL, 0, NULL);
 
-	_stprintf_s(text, _T("setaudio resources/ctrlz.MP3 volume to %d"), volume_sound);
+	_stprintf_s(text, _T("setaudio resources/ctrlz.MP3 volume to %d"), GameContext::Instance().volume_sound);
 	mciSendString(text, NULL, 0, NULL);
 
-	_stprintf_s(text, _T("setaudio resources/DIO时停.mp3 volume to %d"), volume_sound);
+	_stprintf_s(text, _T("setaudio resources/DIO时停.mp3 volume to %d"), GameContext::Instance().volume_sound);
 	mciSendString(text, NULL, 0, NULL);
 
-	_stprintf_s(text, _T("setaudio resources/Ac音效.mp3 volume to %d"), (int)(volume_sound * 0.3));
+	_stprintf_s(text, _T("setaudio resources/Ac音效.mp3 volume to %d"), (int)(GameContext::Instance().volume_sound * 0.3));
 	mciSendString(text, NULL, 0, NULL);
 
 
@@ -106,9 +102,9 @@ void SetUpScene::OnDraw()
 	outtextxy(50, 320, _T("背景音乐大小:"));
 	outtextxy(50, 380, _T("游戏音效大小:"));
 
-	_stprintf_s(text, _T("%d"), volume_bgm / 10);
+	_stprintf_s(text, _T("%d"), GameContext::Instance().volume_bgm / 10);
 	outtextxy(400, 320, text);
-	_stprintf_s(text, _T("%d"), volume_sound / 10);
+	_stprintf_s(text, _T("%d"), GameContext::Instance().volume_sound / 10);
 	outtextxy(400, 380, text);
 
 	btn_musicbkup->OnDraw();
@@ -130,7 +126,7 @@ void SetUpScene::OnInput(const ExMessage& msg)
 
 	if (msg.message==WM_KEYDOWN)
 	{
-		if (pause_back)
+		if (GameContext::Instance().pause_back)
 		{
 			scene_manager.SwitchTo(SceneManager::SceneType::Pause);
 		}

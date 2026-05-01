@@ -9,7 +9,7 @@ extern const int PLAYER_HEIGHT;
 extern const int PLATFORM_WIDTH;
 extern const int PLATFORM_HEIGHT;
 
-extern bool is_debug;
+#include "../core/game_context.h"
 
 extern std::unique_ptr<Animation> animation_player_left;
 extern std::unique_ptr<Animation> animation_player_right;
@@ -138,7 +138,7 @@ void Player::OnDraw()
 	}
 
 	// 调试辅助线
-	if (is_debug)
+	if (GameContext::Instance().is_debug)
 	{
 		setlinecolor(RGB(0, 255, 0));
 		line((int)position.x, (int)position.y, (int)position.x + (int)size.x, (int)position.y);

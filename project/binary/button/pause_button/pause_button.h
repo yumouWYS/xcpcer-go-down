@@ -1,7 +1,6 @@
 ﻿#pragma once
 #include "../button/button.h"
-
-extern bool pause_back;
+#include "../../core/game_context.h"
 
 //返回游戏
 class PauseBackGameButton :public Button
@@ -44,7 +43,7 @@ public:
 protected:
 	void OnClick()
 	{
-		pause_back = false;
+		GameContext::Instance().pause_back = false;
 		scene_manager.SwitchTo(SceneManager::SceneType::Menu);
 	}
 };

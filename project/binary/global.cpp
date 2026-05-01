@@ -10,6 +10,8 @@
 #include <memory>
 #include <vector>
 
+#include "core/game_context.h"
+
 // 锟斤拷锟斤拷锟斤拷锟酵凤拷募锟?
 #include "scene/game_scene/game_scene.h"					// 锟斤拷戏锟斤拷锟斤拷
 #include "scene/menu_scene/menu_scene.h"					// 锟剿碉拷锟斤拷锟斤拷
@@ -63,19 +65,8 @@ extern const int WINDOW_HEIGHT = 700;	  // 锟斤拷锟节高讹拷
 
 extern const int LEVEL_NUM = 10;		  // 锟截匡拷锟斤拷锟斤拷锟斤拷
 
-// 锟斤拷锟斤拷bool锟斤拷锟斤拷
-bool running = true;	                  // 锟斤拷戏锟斤拷锟斤拷
-bool is_debug = false;                    // 锟斤拷锟斤拷模式
-bool pause_back = false;                  // 锟斤拷戏锟斤拷锟斤拷锟斤拷锟酵ｏ拷蠓祷锟?
-
-int level = 0;                            // 锟斤拷前锟截匡拷锟斤拷
-
-int volume_bgm = 500;                     // 锟斤拷锟斤拷锟斤拷锟斤拷锟斤拷锟斤拷
-int volume_sound = 500;					  // 锟斤拷效锟斤拷锟斤拷
-
-
-Map_Msg* static_map = nullptr;
-Player* static_player = nullptr;
+// 全局状态已迁移至 GameContext 单例
+// 访问方式: GameContext::Instance().running 等
 
 // 锟斤拷锟斤拷图片锟斤拷锟斤拷
 

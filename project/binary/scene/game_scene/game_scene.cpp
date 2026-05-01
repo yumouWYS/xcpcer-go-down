@@ -1,4 +1,4 @@
-#include <algorithm>
+﻿#include <algorithm>
 #include <memory>
 
 #include "../../data.h"
@@ -29,9 +29,9 @@
 #include "../../items/item_once_again/item_once_again.h"
 #include "../../items/item_the_world/item_the_world.h"
 
-extern bool is_debug;
-extern int level;
-extern bool pause_back;
+#include "../../core/game_context.h"
+// GameContext::Instance().level migrated to GameContext
+// GameContext::Instance().pause_back migrated to GameContext
 
 extern IMAGE img_menu_background;
 extern IMAGE img_game_background_1;
@@ -54,7 +54,7 @@ extern Data* current_data;
 void GameScene::OnEnter()
 {
     mciSendString(_T("stop bgm_menu_1 "), NULL, 0, NULL);
-    if (level == 10) {
+    if (GameContext::Instance().level == 10) {
         mciSendString(_T("play bgm_challenge_1 repeat"), NULL, 0, NULL);
     } else {
         mciSendString(_T("play bgm_normal_1 repeat"), NULL, 0, NULL);
@@ -62,9 +62,9 @@ void GameScene::OnEnter()
 
     srand((unsigned)time(NULL));
 
-    if (!pause_back) {
+    if (!GameContext::Instance().pause_back) {
         // 初始化关卡信息
-        map_msg = std::make_unique<Map_Msg>(level);
+        map_msg = std::make_unique<Map_Msg>(GameContext::Instance().level);
 
         // 设置玩家初始位置
         player = std::make_unique<Player>(map_msg.get());
@@ -151,13 +151,13 @@ void GameScene::OnUpdate()
         _stprintf_s(text, _T("你通关了!"));
         MessageBox(GetHWnd(), text, _T("Win"), MB_OK);
 
-        if (level >= current_data->unlocked_level) {
-            current_data->unlocked_level = level + 1;
+        if (GameContext::Instance().level >= current_data->unlocked_level) {
+            current_data->unlocked_level = GameContext::Instance().level + 1;
         }
 
-        if (map_msg->score >= current_data->level_score[level][0]) {
-            current_data->level_score[level][0] = map_msg->score;
-            sort(current_data->level_score[level], current_data->level_score[level] + 3);
+        if (map_msg->score >= current_data->level_score[GameContext::Instance().level][0]) {
+            current_data->level_score[GameContext::Instance().level][0] = map_msg->score;
+            sort(current_data->level_score[GameContext::Instance().level], current_data->level_score[GameContext::Instance().level] + 3);
         }
 
         scene_manager.SwitchTo(SceneManager::SceneType::Win);
@@ -189,13 +189,13 @@ void GameScene::OnUpdate()
             _stprintf_s(text, _T("最终得分:%d !"), map_msg->score);
             MessageBox(GetHWnd(), text, _T("Game Over"), MB_OK);
 
-            if (map_msg->score > current_data->level_score[level][0]) {
-                current_data->level_score[level][0] = map_msg->score;
-                sort(current_data->level_score[level], current_data->level_score[level] + 3);
+            if (map_msg->score > current_data->level_score[GameContext::Instance().level][0]) {
+                current_data->level_score[GameContext::Instance().level][0] = map_msg->score;
+                sort(current_data->level_score[GameContext::Instance().level], current_data->level_score[GameContext::Instance().level] + 3);
             }
 
             current_data->num_death++;
-            pause_back = 0;
+            GameContext::Instance().pause_back = 0;
             scene_manager.SwitchTo(SceneManager::SceneType::Death);
         }
     }
@@ -205,7 +205,7 @@ void GameScene::OnDraw()
 {
     putimage(0, 0, &img_game_background_1);
 
-    if (level == 10) {
+    if (GameContext::Instance().level == 10) {
         putimage(0, 0, &img_game_background_2);
     }
 
@@ -234,11 +234,11 @@ void GameScene::OnInput(const ExMessage& msg)
     if (msg.message == WM_KEYDOWN) {
         switch (msg.vkcode) {
             case VK_ESCAPE:
-                pause_back = true;
+                GameContext::Instance().pause_back = true;
                 scene_manager.SwitchTo(SceneManager::SceneType::Pause);
                 break;
             case 'Z':
-                is_debug = !is_debug;
+                GameContext::Instance().is_debug = !GameContext::Instance().is_debug;
                 break;
             case VK_CONTROL:
                 if (!item_list.empty() && !current_item->is_in_duration()) {
@@ -252,7 +252,7 @@ void GameScene::OnInput(const ExMessage& msg)
 
 void GameScene::OnExit()
 {
-    if (!pause_back) {
+    if (!GameContext::Instance().pause_back) {
         player.reset();
         map_msg.reset();
         item_list.clear();

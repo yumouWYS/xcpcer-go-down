@@ -1,8 +1,8 @@
 ﻿#include "menu_scene.h"
 #include "../../button/button/button.h"
 #include "../../button/menu_button/menu_button.h"
+#include "../../core/game_context.h"
 
-extern bool running;
 extern SceneManager scene_manager;
 
 extern std::unique_ptr<MenuStartButton> btn_menu_start;
@@ -57,7 +57,7 @@ void MenuScene::OnInput(const ExMessage& msg)
 	if (msg.message == WM_KEYDOWN)
 	{
 		if(msg.vkcode==VK_ESCAPE)
-			running = false;
+			GameContext::Instance().running = false;
 	}
 }
 

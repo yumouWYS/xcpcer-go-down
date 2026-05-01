@@ -2,7 +2,7 @@
 
 #include "../../data.h"
 #include "../button/button.h"
-extern int level;
+#include "../../core/game_context.h"
 extern Data* current_data;
 
 // 普通模式
@@ -32,7 +32,7 @@ public:
 protected:
 	void OnClick()
 	{
-		level = 10;
+		GameContext::Instance().level = 10;
 		if (current_data->unlocked_level < 10)
 		{
 			static TCHAR text[64];

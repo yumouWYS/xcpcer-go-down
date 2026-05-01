@@ -1,6 +1,5 @@
 ﻿#include "platform.h"
-
-extern bool is_debug;
+#include "../../core/game_context.h"
 
 
 Platform::Platform(IMAGE img_platform, Map_Msg* map_msg)
@@ -32,7 +31,7 @@ void Platform::OnDraw()
 {
 	PutImage(render_position.x, render_position.y, &img_platform);
 
-	if (is_debug)
+	if (GameContext::Instance().is_debug)
 	{
 		// 被踩过且离开了则显示黄线
 		if (is_leave)

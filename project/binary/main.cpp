@@ -15,7 +15,7 @@
 // mciSendString
 #pragma comment(lib,"Winmm.lib")
 
-extern bool running;
+#include "core/game_context.h"
 
 extern SceneManager scene_manager;
 extern std::unique_ptr<Scene> CG_scene;
@@ -42,7 +42,7 @@ int main()
 	// 渲染辅助函数,与EndBatchDraw(),FlushBatchDraw()搭配一起使用
 	BeginBatchDraw();
 
-	while (running)
+	while (GameContext::Instance().running)
 	{
 		DWORD start_time = GetTickCount();
 

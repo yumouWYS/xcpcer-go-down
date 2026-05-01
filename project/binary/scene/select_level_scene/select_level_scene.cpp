@@ -2,10 +2,10 @@
 #include "select_level_scene.h"
 #include "../scene_manager/scene_manager.h"
 #include "../../player/player.h"
+#include "../../core/game_context.h"
 #include <iostream>
 
 extern SceneManager scene_manager;
-extern int level;
 extern const int LEVEL_NUM;
 
 extern Data* current_data;
@@ -14,10 +14,10 @@ extern IMAGE img_select_level_background;
 
 void SelectLevelScene::OnEnter()
 {
-	level = current_data->unlocked_level;
-	if (level >= 10)
+	GameContext::Instance().level = current_data->unlocked_level;
+	if (GameContext::Instance().level >= 10)
 	{
-		level = 9;
+		GameContext::Instance().level = 9;
 	}
 }
 
@@ -80,10 +80,10 @@ void SelectLevelScene::OnDraw()
 	}
 
 	static TCHAR text[64];
-	_stprintf_s(text, _T("%d"), level + 1);
+	_stprintf_s(text, _T("%d"), GameContext::Instance().level + 1);
 	outtextxy(225, 290, text);
 
-	switch (level)
+	switch (GameContext::Instance().level)
 	{
 	case 0:
 		settextstyle(30, 0, _T("IPix"));
@@ -163,15 +163,15 @@ void SelectLevelScene::OnInput(const ExMessage& msg)
 		switch (msg.vkcode)
 		{
 		case 'A':
-			level = (level - 1 + LEVEL_NUM) % LEVEL_NUM;
+			GameContext::Instance().level = (GameContext::Instance().level - 1 + LEVEL_NUM) % LEVEL_NUM;
 			is_A_down = true;
 			break;
 		case 'D':
-			level = (level + 1) % LEVEL_NUM;
+			GameContext::Instance().level = (GameContext::Instance().level + 1) % LEVEL_NUM;
 			is_D_down = true;
 			break;
 		case VK_RETURN:
-			if (level > current_data->unlocked_level + 1)
+			if (GameContext::Instance().level > current_data->unlocked_level + 1)
 			{
 				static TCHAR text[64];
 				_stprintf_s(text, _T("建议通过前面的关卡之后,再来挑战!"));
@@ -205,7 +205,7 @@ void SelectLevelScene::OnInput(const ExMessage& msg)
 			is_D_down = true;
 			if (msg.message == WM_LBUTTONDOWN)
 			{
-				level = (level + 1) % LEVEL_NUM;
+				GameContext::Instance().level = (GameContext::Instance().level + 1) % LEVEL_NUM;
 			}
 		}
 		else
@@ -218,7 +218,7 @@ void SelectLevelScene::OnInput(const ExMessage& msg)
 			is_A_down = true;
 			if (msg.message == WM_LBUTTONDOWN)
 			{
-				level = (level - 1 + LEVEL_NUM) % LEVEL_NUM;
+				GameContext::Instance().level = (GameContext::Instance().level - 1 + LEVEL_NUM) % LEVEL_NUM;
 			}
 		}
 		else
@@ -234,7 +234,7 @@ void SelectLevelScene::OnInput(const ExMessage& msg)
 
 			if (msg.message == WM_LBUTTONDOWN)
 			{
-				if (level > current_data->unlocked_level + 1)
+				if (GameContext::Instance().level > current_data->unlocked_level + 1)
 				{
 					static TCHAR text[64];
 					_stprintf_s(text, _T("建议通过前面的关卡之后,再来挑战!"));

@@ -4,7 +4,6 @@
 
 #include "../../scene/scene_manager/scene_manager.h" // 假设这是你的SceneManager类的头文件
 
-extern bool running; // 外部声明的全局变量，用于控制游戏运行
 extern SceneManager scene_manager; // 外部声明的SceneManager对象，用于场景切换
 
 // 返回菜单按钮

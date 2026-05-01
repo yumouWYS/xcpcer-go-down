@@ -9,7 +9,6 @@
 #include "../../map/map.h"
 #include "../../items/item/item.h"
 
-extern int level;
 class item;
 class Platform;
 class Player;

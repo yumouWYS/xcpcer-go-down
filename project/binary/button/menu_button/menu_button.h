@@ -1,8 +1,7 @@
 ﻿#pragma once
 
 #include "../button/button.h"
-
-extern bool running;
+#include "../../core/game_context.h"
 
 // 开始游戏
 class MenuStartButton :public Button
@@ -90,6 +89,6 @@ public:
 protected:
 	void OnClick()
 	{
-		running = false;
+		GameContext::Instance().running = false;
 	}
 };

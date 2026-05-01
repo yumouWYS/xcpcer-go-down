@@ -7,8 +7,6 @@
 #include "../../data.h"
 #include <vector>
 
-extern int level;
-
 class RankScene :public Scene
 {
 
