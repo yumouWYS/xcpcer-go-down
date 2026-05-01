@@ -11,6 +11,7 @@
 #include <vector>
 
 #include "core/game_context.h"
+#include "core/game_config.h"
 
 // 锟斤拷锟斤拷锟斤拷锟酵凤拷募锟?
 #include "scene/game_scene/game_scene.h"					// 锟斤拷戏锟斤拷锟斤拷
@@ -54,17 +55,7 @@
 // 使锟斤拷图锟斤拷锟斤拷转锟斤拷锟斤拷,锟斤拷锟斤拷锟酵硷拷锟斤拷锟皆达拷锟斤拷谐锟绞硷拷锟?
 extern void FlipAtlas(Atlas& src, Atlas& dst);
 
-extern const int PLAYER_WIDTH = 70;		  // 锟斤拷铱锟斤拷锟?
-extern const int PLAYER_HEIGHT = 70;	  // 锟斤拷腋叨锟?
-
-extern const int PLATFORM_WIDTH = 100;	  // 平台锟斤拷锟斤拷
-extern const int PLATFORM_HEIGHT = 30;	  // 平台锟竭讹拷
-
-extern const int WINDOW_WIDTH = 700;	  // 锟斤拷锟节匡拷锟斤拷
-extern const int WINDOW_HEIGHT = 700;	  // 锟斤拷锟节高讹拷
-
-extern const int LEVEL_NUM = 10;		  // 锟截匡拷锟斤拷锟斤拷锟斤拷
-
+// 游戏常量已迁移至 core/game_config.h
 // 全局状态已迁移至 GameContext 单例
 // 访问方式: GameContext::Instance().running 等
 

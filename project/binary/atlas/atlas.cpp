@@ -1,7 +1,5 @@
 ﻿#include "atlas.h"
-
-extern const int PLAYER_WIDTH;
-extern const int PLAYER_HEIGHT;
+#include "../core/game_config.h"
 
 void Atlas::LoadFromFile(LPCTSTR path_template, int num, int flag)
 {

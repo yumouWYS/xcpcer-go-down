@@ -3,10 +3,10 @@
 #include "../scene_manager/scene_manager.h"
 #include "../../player/player.h"
 #include "../../core/game_context.h"
+#include "../../core/game_config.h"
 #include <iostream>
 
 extern SceneManager scene_manager;
-extern const int LEVEL_NUM;
 
 extern Data* current_data;
 

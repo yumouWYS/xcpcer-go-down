@@ -1,13 +1,8 @@
 ﻿#include "player.h"
 #include <memory>
 #include "../platform/platform/platform.h"
+#include "../core/game_config.h"
 #pragma warning(disable:28159)
-
-extern const int PLAYER_WIDTH;
-extern const int PLAYER_HEIGHT;
-
-extern const int PLATFORM_WIDTH;
-extern const int PLATFORM_HEIGHT;
 
 #include "../core/game_context.h"
 
