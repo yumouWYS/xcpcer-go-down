@@ -1,15 +1,15 @@
-#pragma once
+ï»¿#pragma once
 #include"../item/item.h"
 
 class item_helpme_awei :public item
 {
 protected:
-	int duration_score;     //Ê¹ÓÃµÀ¾ßÆÚ¼äÍæ¼Ò·ÖÊı
-	int duration_health;    //Ê¹ÓÃµÀ¾ßÆÚ¼äÍæ¼ÒÑªÁ¿
-	float duration_speed;  //Ê¹ÓÃµÀ¾ßÆÚ¼äÆ½Ì¨ËÙ¶È
-	float duration_help_speed;  //Ê¹ÓÃµÀ¾ßÆÚ¼äÆ½Ì¨ËÙ¶È
-	int duration_left_limit;  //Ê¹ÓÃµÀ¾ßÆÚ¼ä±ß½ç´óĞ¡
-	int duration_right_limit;  //Ê¹ÓÃµÀ¾ßÆÚ¼ä±ß½ç´óĞ¡
+	int duration_score;     //ä½¿ç”¨é“å…·æœŸé—´ç©å®¶åˆ†æ•°
+	int duration_health;    //ä½¿ç”¨é“å…·æœŸé—´ç©å®¶è¡€é‡
+	float duration_speed;  //ä½¿ç”¨é“å…·æœŸé—´å¹³å°é€Ÿåº¦
+	float duration_help_speed;  //ä½¿ç”¨é“å…·æœŸé—´å¹³å°é€Ÿåº¦
+	int duration_left_limit;  //ä½¿ç”¨é“å…·æœŸé—´è¾¹ç•Œå¤§å°
+	int duration_right_limit;  //ä½¿ç”¨é“å…·æœŸé—´è¾¹ç•Œå¤§å°
 public:
 	item_helpme_awei(Player* player, Map_Msg* map_msg);
 

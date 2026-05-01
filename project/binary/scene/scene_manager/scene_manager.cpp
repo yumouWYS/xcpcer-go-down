@@ -1,4 +1,4 @@
-#include "scene_manager.h"
+ï»¿#include "scene_manager.h"
 
 extern Scene* game_scene;
 extern Scene* menu_scene;
@@ -14,21 +14,21 @@ extern Scene* win_scene;
 extern Scene* select_items_scene;
 extern Scene* rank_scene;
 
-// ÉèÖÃµ±Ç°µÄ³¡¾°
+// è®¾ç½®å½“å‰çš„åœºæ™¯
 void SceneManager::SetCurrentScene(Scene* scene)
 {
-	// ÉèÖÃµ±Ç°µÄ³¡¾°Îªscene
+	// è®¾ç½®å½“å‰çš„åœºæ™¯ä¸ºscene
 	current_scene = scene;
-	// ²¢ÇÒ½øÈëµ±Ç°µÄ³¡¾°
+	// å¹¶ä¸”è¿›å…¥å½“å‰çš„åœºæ™¯
 	current_scene->OnEnter();
 }
 
-// ÊµÏÖ³¡¾°¼äµÄÇÐ»»
+// å®žçŽ°åœºæ™¯é—´çš„åˆ‡æ¢
 void SceneManager::SwitchTo(SceneType type)
 {
-	// ÍË³ö¾É³¡¾°
+	// é€€å‡ºæ—§åœºæ™¯
 	current_scene->OnExit();
-	// Ñ¡ÔñÐÂ³¡¾°
+	// é€‰æ‹©æ–°åœºæ™¯
 	switch (type)
 	{
 	case SceneType::Menu:
@@ -73,23 +73,23 @@ void SceneManager::SwitchTo(SceneType type)
 	default:
 		break;
 	}
-	// ½øÈëÐÂ³¡¾°
+	// è¿›å…¥æ–°åœºæ™¯
 	current_scene->OnEnter();
 }
 
-// ¸üÐÂ³¡¾°µÄº¯Êý
+// æ›´æ–°åœºæ™¯çš„å‡½æ•°
 void SceneManager::OnUpdate()
 {
 	current_scene->OnUpdate();
 }
 
-// »æÖÆ³¡¾°µÄº¯Êý
+// ç»˜åˆ¶åœºæ™¯çš„å‡½æ•°
 void SceneManager::OnDraw()
 {
 	current_scene->OnDraw();
 }
 
-// ½ÓÊÜÊäÈëµÄº¯Êý
+// æŽ¥å—è¾“å…¥çš„å‡½æ•°
 void SceneManager::OnInput(const ExMessage& msg)
 {
 	current_scene->OnInput(msg);

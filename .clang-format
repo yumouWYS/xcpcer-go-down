@@ -1,0 +1,37 @@
+BasedOnStyle: Google
+Language: Cpp
+Standard: c++17
+
+# Indentation
+IndentWidth: 4
+TabWidth: 4
+UseTab: Never
+AccessModifierOffset: -4
+
+# Line width
+ColumnLimit: 120
+
+# Braces
+BreakBeforeBraces: Attach
+AllowShortFunctionsOnASingleLine: Inline
+AllowShortIfStatementsOnASingleLine: WithoutElse
+AllowShortLoopsOnASingleLine: true
+
+# Spacing
+SpaceBeforeParens: ControlStatements
+SpaceAfterCStyleCast: true
+SpacesInAngles: false
+SpacesInParentheses: false
+
+# Pointer alignment
+PointerAlignment: Left
+
+# Includes
+IncludeBlocks: Preserve
+SortIncludes: false
+
+# Misc
+FixNamespaceComments: true
+ReflowComments: false
+AlignTrailingComments: true
+MaxEmptyLinesToKeep: 1

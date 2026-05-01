@@ -1,11 +1,11 @@
-#pragma once
+ï»¿#pragma once
 
 /*
-	¸ºÔğÈË:ja1u0va
-	¹¦ÄÜ:
+	è´Ÿè´£äºº:ja1u0va
+	åŠŸèƒ½:
 		1.
 		2.
-	Ê¾Àı:
+	ç¤ºä¾‹:
 		1.
 
 
@@ -23,18 +23,18 @@ class Map_Msg;
 class Player
 {
 public:
-	const float run_velocity = 4.0f;			// Éè¶¨x·½ÏòËÙ¶È
-	const float speed_velocity = 0.1f;			// Éè¶¨speedÆ½Ì¨ËÙ¶È
-	const float gravity = 0.45f;				// Éè¶¨ÖØÁ¦¼ÓËÙ¶È
+	const float run_velocity = 4.0f;			// è®¾å®šxæ–¹å‘é€Ÿåº¦
+	const float speed_velocity = 0.1f;			// è®¾å®šspeedå¹³å°é€Ÿåº¦
+	const float gravity = 0.45f;				// è®¾å®šé‡åŠ›åŠ é€Ÿåº¦
 	const float acceleration_x = 0.2f;
-	const int delta = 10;						// Éè¶¨¼ä¸ôÊ±¼ä
-	float max_speed_y = 10;                //×î¸ßyÖáËÙ¶È
+	const int delta = 10;						// è®¾å®šé—´éš”æ—¶é—´
+	float max_speed_y = 10;                //æœ€é«˜yè½´é€Ÿåº¦
 public:
 	Animation* current_animation = nullptr;
 
-	Vector2 position = { 0,0 };	// ½ÇÉ«Î»ÖÃ
-	Vector2 velocity = { 0,0 };	// ½ÇÉ«ËÙ¶È
-	Vector2 size = { 0,0 };		// ½ÇÉ«´óĞ¡
+	Vector2 position = { 0,0 };	// è§’è‰²ä½ç½®
+	Vector2 velocity = { 0,0 };	// è§’è‰²é€Ÿåº¦
+	Vector2 size = { 0,0 };		// è§’è‰²å¤§å°
 
 	POINT render_position = { 0,0 };
 
@@ -67,12 +67,12 @@ public:
 
 	void OnInput(const ExMessage& msg);
 
-	// ¸üĞÂÍæ¼ÒÎ»ÖÃ
+	// æ›´æ–°ç©å®¶ä½ç½®
 	void UpdatePosition();
 
 	void SetPosition(int x, int y);
 
-	// ÅĞ¶ÏÍæ¼ÒÊÇ·ñÓëÆ½Ì¨·¢ÉúÅö×²
+	// åˆ¤æ–­ç©å®¶æ˜¯å¦ä¸å¹³å°å‘ç”Ÿç¢°æ’
 	void CheckCollison(Platform* platform);
 
 	void CheckAlive();

@@ -1,25 +1,25 @@
-/*
-	¸ºÔğÈË:ja1u0va
-	¹¦ÄÜ:¶ÁĞ´ÎÄ¼şÊı¾İ
+ï»¿/*
+	è´Ÿè´£äºº:ja1u0va
+	åŠŸèƒ½:è¯»å†™æ–‡ä»¶æ•°æ®
 */
 
 
-#include <iostream>			// c++±ê×¼ÊäÈëÊä³ö
-#include <fstream>			// ÎÄ¼şÁ÷
-#include <cstdio>			// c±ê×¼ÊäÈëÊä³ö
-#include <vector>			// vectorÁ´±í
-#include <cstring>			// ×Ö·û´®º¯Êı
-#include <graphics.h>		// easyXÏà¹Ø
-#include "data.h"			// data½á¹¹Ìå
+#include <iostream>			// c++æ ‡å‡†è¾“å…¥è¾“å‡º
+#include <fstream>			// æ–‡ä»¶æµ
+#include <cstdio>			// cæ ‡å‡†è¾“å…¥è¾“å‡º
+#include <vector>			// vectoré“¾è¡¨
+#include <cstring>			// å­—ç¬¦ä¸²å‡½æ•°
+#include <graphics.h>		// easyXç›¸å…³
+#include "data.h"			// dataç»“æ„ä½“
 
 using namespace std;
 
-vector<Data> data_list;							// ¶¨ÒåÊı¾İÁ´±í,ÓÃÀ´´æ´¢ÏÖÓĞµÄÍæ¼ÒÊı¾İ
-Data* current_data = nullptr;                   // ¼ÇÂ¼µ±Ç°Íæ¼ÒÊı¾İ
+vector<Data> data_list;							// å®šä¹‰æ•°æ®é“¾è¡¨,ç”¨æ¥å­˜å‚¨ç°æœ‰çš„ç©å®¶æ•°æ®
+Data* current_data = nullptr;                   // è®°å½•å½“å‰ç©å®¶æ•°æ®
 
 int current_idx = 0;
 
-// ¶ÁÈ¡ÎÄ¼şÖĞÊı¾İµÄº¯Êı,²¢´æÈëdata_list
+// è¯»å–æ–‡ä»¶ä¸­æ•°æ®çš„å‡½æ•°,å¹¶å­˜å…¥data_list
 void ReadData()
 {
 	ifstream ifs;
@@ -27,8 +27,8 @@ void ReadData()
 
 	Data data;
 
-	// ¶ÁÈ¡ÎÄÖĞÖĞÊı¾İ,²¢´æÈëÁ´±í
-	// Ö±µ½¶ÁÈ¡ÍêÊı¾İ
+	// è¯»å–æ–‡ä¸­ä¸­æ•°æ®,å¹¶å­˜å…¥é“¾è¡¨
+	// ç›´åˆ°è¯»å–å®Œæ•°æ®
 	while (ifs.read(reinterpret_cast<char*>(&data), sizeof(Data))) 
 	{
 		data_list.push_back(data);
@@ -37,7 +37,7 @@ void ReadData()
 	ifs.close();
 }
 
-// ½«data_listÖĞµÄÊı¾İĞ´ÈëÎÄ¼ş
+// å°†data_listä¸­çš„æ•°æ®å†™å…¥æ–‡ä»¶
 void WriteData() 
 {
 	ofstream ofs;
@@ -54,7 +54,7 @@ void WriteData()
 	ofs.close();
 }
 
-// Çå¿ÕÊı¾İ
+// æ¸…ç©ºæ•°æ®
 void ClearData()
 {
 	data_list.clear();

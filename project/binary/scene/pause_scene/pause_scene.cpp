@@ -1,4 +1,4 @@
-#include "pause_scene.h"
+ï»¿#include "pause_scene.h"
 #include "../scene_manager/scene_manager.h"
 #include "../../button/button/button.h"
 #include "../../button/pause_button/pause_button.h"
@@ -6,11 +6,11 @@
 
 extern SceneManager scene_manager;
 
-extern PauseBackGameButton* btn_pause_backgame;//·µ»ØÓÎÏ·°´Å¥
-extern PauseBackMenuButton* btn_pause_backmenu;//·µ»Ø²Ëµ¥
-extern PauseSetUpButton* btn_pause_setup;//ÉèÖÃ°´Å¥
+extern PauseBackGameButton* btn_pause_backgame;//è¿”å›æ¸¸æˆæŒ‰é’®
+extern PauseBackMenuButton* btn_pause_backmenu;//è¿”å›èœå•
+extern PauseSetUpButton* btn_pause_setup;//è®¾ç½®æŒ‰é’®
 
-extern IMAGE img_pause_background;//ÔİÍ£½çÃæ±³¾°Í¼
+extern IMAGE img_pause_background;//æš‚åœç•Œé¢èƒŒæ™¯å›¾
 
 void PauseScene::OnEnter()
 {
@@ -22,13 +22,13 @@ void PauseScene::OnEnter()
 
 void PauseScene::OnUpdate()
 {
-	std::cout << "ÔİÍ£½çÃæ" << "\n";
+	std::cout << "æš‚åœç•Œé¢" << "\n";
 }
 
 void PauseScene::OnDraw()
 {
-	//outtextxy(10, 10, _T("Ê©¹¤ÖĞ..."));
-	//outtextxy(10, 30, _T("ESC·µ»ØÓÎÏ·"));
+	//outtextxy(10, 10, _T("æ–½å·¥ä¸­..."));
+	//outtextxy(10, 30, _T("ESCè¿”å›æ¸¸æˆ"));
 
 	putimage(0, 0, &img_pause_background);
 	btn_pause_backgame->OnDraw();

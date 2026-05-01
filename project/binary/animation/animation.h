@@ -1,23 +1,23 @@
-#pragma once
+ï»¿#pragma once
 
 /*
-	¸ºÔğÈË:ja1u0va
-	¹¦ÄÜ:
-		1.Ê¹ÓÃÍ¼¼¯×ÊÔ´
-		2.ÖğÖ¡²¥·ÅÍ¼¼¯ËØ²Ä
-	Ê¾Àı:
-		Animation* animation_player = nullptr;                    // ¶¨ÒåÍæ¼Ò¶¯»­
-		animation_player = new Animation(atlas_player); // Ê¹ÓÃÍæ¼ÒÍ¼¼¯×ÊÔ´
-		animation_player->SetIterval(5);                // ÉèÁ¢Ö¡¼ä¸ô(»áÓ°Ïì¶¯»­²¥·ÅµÄ¿ìÂı)
+	è´Ÿè´£äºº:ja1u0va
+	åŠŸèƒ½:
+		1.ä½¿ç”¨å›¾é›†èµ„æº
+		2.é€å¸§æ’­æ”¾å›¾é›†ç´ æ
+	ç¤ºä¾‹:
+		Animation* animation_player = nullptr;                    // å®šä¹‰ç©å®¶åŠ¨ç”»
+		animation_player = new Animation(atlas_player); // ä½¿ç”¨ç©å®¶å›¾é›†èµ„æº
+		animation_player->SetIterval(5);                // è®¾ç«‹å¸§é—´éš”(ä¼šå½±å“åŠ¨ç”»æ’­æ”¾çš„å¿«æ…¢)
 
-		// ÔÚ¸üĞÂÊı¾İ½×¶Î,¸üĞÂ¶¯»­µÄ²ÎÊı(ÀıÈç»á²¥·Å¶¯»­µÄµÚ¼¸Ö¡)
+		// åœ¨æ›´æ–°æ•°æ®é˜¶æ®µ,æ›´æ–°åŠ¨ç”»çš„å‚æ•°(ä¾‹å¦‚ä¼šæ’­æ”¾åŠ¨ç”»çš„ç¬¬å‡ å¸§)
 		animation->OnUpdate();
 
-		// ÔÚ»æÖÆ»­Ãæ½×¶Î,»æÖÆ¶¯»­µÄÄ³Ò»Ö¡(ÓÉUpddate¾ö¶¨)
+		// åœ¨ç»˜åˆ¶ç”»é¢é˜¶æ®µ,ç»˜åˆ¶åŠ¨ç”»çš„æŸä¸€å¸§(ç”±Upddateå†³å®š)
 		animation->OnDraw();
 
-		// ÆäËûº¯ÊıÓÃÓÚÊµÏÖÌØÊâ¹¦ÄÜ
-		// ÕâÀï½öÕ¹Ê¾»ù´¡¹¦ÄÜ
+		// å…¶ä»–å‡½æ•°ç”¨äºå®ç°ç‰¹æ®ŠåŠŸèƒ½
+		// è¿™é‡Œä»…å±•ç¤ºåŸºç¡€åŠŸèƒ½
 */
 
 #include <graphics.h>
@@ -28,44 +28,44 @@ class Animation
 {
 
 private:
-	int timer = 0;					// ¼ÆÊ±Æ÷
-	int interval = 0;				// Ö¡¼ä¸ô
-	int idx_frame = 0;				// Ö¡Ë÷Òı
-	bool is_loop = true;			// ÊÇ·ñÑ­»·
-	Atlas* atlas = nullptr;			// ´Ë¶¯»­Ê¹ÓÃµÄÍ¼¼¯
-	std::function<void()> callback;	// functionÊÇÒ»¸öÄ£°åÀà
+	int timer = 0;					// è®¡æ—¶å™¨
+	int interval = 0;				// å¸§é—´éš”
+	int idx_frame = 0;				// å¸§ç´¢å¼•
+	bool is_loop = true;			// æ˜¯å¦å¾ªç¯
+	Atlas* atlas = nullptr;			// æ­¤åŠ¨ç”»ä½¿ç”¨çš„å›¾é›†
+	std::function<void()> callback;	// functionæ˜¯ä¸€ä¸ªæ¨¡æ¿ç±»
 
 
 public:
 	Animation() = default;
 	~Animation() = default;
 
-	// ÖØÖÃ¶¯»­×´Ì¬
-	// µ±¶¯»­ĞèÒª´ÓÍ·²¥·ÅÊ±Ê¹ÓÃ
+	// é‡ç½®åŠ¨ç”»çŠ¶æ€
+	// å½“åŠ¨ç”»éœ€è¦ä»å¤´æ’­æ”¾æ—¶ä½¿ç”¨
 	void Reset();
 
-	// ÉèÖÃ¶¯»­ËùÊ¹ÓÃµÄÍ¼¼¯
+	// è®¾ç½®åŠ¨ç”»æ‰€ä½¿ç”¨çš„å›¾é›†
 	void SetAtlas(Atlas* new_atlas);
 
-	// ÉèÖÃÊÇ·ñÑ­»·²¥·Å¶¯»­
+	// è®¾ç½®æ˜¯å¦å¾ªç¯æ’­æ”¾åŠ¨ç”»
 	void SetLoop(bool flag);
 
-	// ÉèÖÃÖ¡Êı¼ä¸ô
+	// è®¾ç½®å¸§æ•°é—´éš”
 	void SetInterval(int ms);
 
-	// »ñÈ¡µ±Ç°Ö¡Ë÷Òı
+	// è·å–å½“å‰å¸§ç´¢å¼•
 	int GetIdxFrame();
 
-	// »ñÈ¡µ±Ç°Ö¡Í¼Æ¬
+	// è·å–å½“å‰å¸§å›¾ç‰‡
 	IMAGE* GetFrame();
 
-	// ¼ì²é¶¯»­ÊÇ·ñ²¥·Å½áÊø
+	// æ£€æŸ¥åŠ¨ç”»æ˜¯å¦æ’­æ”¾ç»“æŸ
 	bool CheckFinished();
 
-	// ¶¯»­¸üĞÂ·½·¨
+	// åŠ¨ç”»æ›´æ–°æ–¹æ³•
 	void OnUpDate(int delta);
 
-	// ¶¯»­»æÖÆ·½·¨
+	// åŠ¨ç”»ç»˜åˆ¶æ–¹æ³•
 	void OnDraw(int x, int y)const;
 
 	void SetCallBack(std::function<void()> callback);

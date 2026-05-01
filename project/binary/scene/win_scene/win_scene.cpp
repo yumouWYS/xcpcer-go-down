@@ -1,4 +1,4 @@
-#include "win_scene.h"
+ï»¿#include "win_scene.h"
 #include "../../data.h"
 
 extern IMAGE img_win_background;
@@ -13,7 +13,7 @@ void WinScene::OnEnter()
 	// btn_win_next->OnEnter();
 	// btn_win_return->OnEnter();
 
-	mciSendString(_T("play resources/Ê¤Àû.mp3 from 0"), NULL, 0, NULL);
+	mciSendString(_T("play resources/èƒœåˆ©.mp3 from 0"), NULL, 0, NULL);
 	if (level < 10)
 		level++;
 	else
@@ -36,10 +36,10 @@ void WinScene::OnDraw()
 
 void WinScene::OnInput(const ExMessage& msg)
 {
-	// ¼üÅÌ°´¼ü
+	// é”®ç›˜æŒ‰é”®
 	if (msg.message == WM_KEYUP)
 	{
-		// ÇÐ»»µ½Ö÷²Ëµ¥³¡¾°
+		// åˆ‡æ¢åˆ°ä¸»èœå•åœºæ™¯
 		if (level == 10)
 		{
 			scene_manager.SwitchTo(SceneManager::SceneType::SelectMode);
@@ -50,10 +50,10 @@ void WinScene::OnInput(const ExMessage& msg)
 		}
 	}
 
-	// Êó±ê×ó¼ü
+	// é¼ æ ‡å·¦é”®
 	if (msg.message == WM_LBUTTONDOWN)
 	{
-		// ÇÐ»»µ½Ö÷²Ëµ¥³¡¾°
+		// åˆ‡æ¢åˆ°ä¸»èœå•åœºæ™¯
 		scene_manager.SwitchTo(SceneManager::SceneType::SelectLevel);
 		if (level == 10)
 		{

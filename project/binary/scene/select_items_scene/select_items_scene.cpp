@@ -1,4 +1,4 @@
-#include "select_items_scene.h"
+ï»¿#include "select_items_scene.h"
 #include "../../scene/scene_manager/scene_manager.h"
 #include "../../button/button/button.h"
 #include "../../button/menu_button/menu_button.h"
@@ -16,7 +16,7 @@ extern IMAGE img_menu_background;
 extern void PutImage(int x, int y, IMAGE* img);
 
 //{1.3f, 2147483647, {35,21,10,6,6,9,9,4}, {0,0,0,0,0,0} }
-//{×ĞÏ¸ÉÕ¿¾¡¢»ØËİ¡¢°¢Î°ÖúÎÒ¡¢·ÉÀ×Éñ¡¢ÔÙÀ´Ò»´Î¡¢ÊÀ½ç£¡£¨Ê±Í££©}
+//{ä»”ç»†çƒ§çƒ¤ã€å›æº¯ã€é˜¿ä¼ŸåŠ©æˆ‘ã€é£é›·ç¥ã€å†æ¥ä¸€æ¬¡ã€ä¸–ç•Œï¼ï¼ˆæ—¶åœï¼‰}
 
 
 void SelectItemsScene::OnEnter()
@@ -50,8 +50,8 @@ void SelectItemsScene::OnDraw()
 		{
 		case 0:
 			PutImage(x1, y1, &image_item_carefully_BBQ);
-			outtextxy(x1, y1-60, _T("×ĞÏ¸ÉÕ¿¾"));
-			outtextxy(x1, y1-30, _T("»ºËÙ+»º½µ"));
+			outtextxy(x1, y1-60, _T("ä»”ç»†çƒ§çƒ¤"));
+			outtextxy(x1, y1-30, _T("ç¼“é€Ÿ+ç¼“é™"));
 			if ((*items)[i])
 			{
 				PutImage(x1, y1, &select_items_yes);
@@ -60,7 +60,7 @@ void SelectItemsScene::OnDraw()
 		case 1:
 			PutImage(x2, y1, &image_item_ctrl_Z);
 			outtextxy(x2, y1-60, _T("CTRL Z"));
-			outtextxy(x2, y1-30, _T("Ê±¹âµ¹Á÷"));
+			outtextxy(x2, y1-30, _T("æ—¶å…‰å€’æµ"));
 			if ((*items)[i])
 			{
 				PutImage(x2, y1, &select_items_yes);
@@ -68,8 +68,8 @@ void SelectItemsScene::OnDraw()
 			break;
 		case 2:
 			PutImage(x3, y1, &image_item_helpme_awei);
-			outtextxy(x3, y1-60, _T("°¢Î°ÖúÎÒ£¡"));
-			outtextxy(x3, y1-30, _T("ÃâÒßËùÓĞ¸ºÃæ"));
+			outtextxy(x3, y1-60, _T("é˜¿ä¼ŸåŠ©æˆ‘ï¼"));
+			outtextxy(x3, y1-30, _T("å…ç–«æ‰€æœ‰è´Ÿé¢"));
 			if ((*items)[i])
 			{
 				PutImage(x3, y1, &select_items_yes);
@@ -77,8 +77,8 @@ void SelectItemsScene::OnDraw()
 			break;
 		case 3:
 			PutImage(x1, y2, &image_item_hiraijin);
-			outtextxy(x1, y2-60, _T("·ÉÀ×ÉñÖ®Êõ"));
-			outtextxy(x1, y2-30, _T("´«ËÍ»Ø±ê¼Ç"));
+			outtextxy(x1, y2-60, _T("é£é›·ç¥ä¹‹æœ¯"));
+			outtextxy(x1, y2-30, _T("ä¼ é€å›æ ‡è®°"));
 			if ((*items)[i])
 			{
 				PutImage(x1, y2, &select_items_yes);
@@ -86,8 +86,8 @@ void SelectItemsScene::OnDraw()
 			break;
 		case 4:
 			PutImage(x2, y2, &image_item_once_again);
-			outtextxy(x2, y2-60, _T("ÏÍÕßµÄ±Ó»¤"));
-			outtextxy(x2, y2-30, _T("¸´»î£¬·ÇÖ÷¶¯"));
+			outtextxy(x2, y2-60, _T("è´¤è€…çš„åº‡æŠ¤"));
+			outtextxy(x2, y2-30, _T("å¤æ´»ï¼Œéä¸»åŠ¨"));
 			if ((*items)[i])
 			{
 				PutImage(x2, y2, &select_items_yes);
@@ -95,8 +95,8 @@ void SelectItemsScene::OnDraw()
 			break;
 		case 5:
 			PutImage(x3, y2, &image_item_the_world);
-			outtextxy(x3, y2 - 60, _T("THE WORLD£¡"));
-			outtextxy(x3, y2 - 30, _T("ÔÒÍßÂ³¶à£¡Ê±Í£"));
+			outtextxy(x3, y2 - 60, _T("THE WORLDï¼"));
+			outtextxy(x3, y2 - 30, _T("ç ¸ç“¦é²å¤šï¼æ—¶åœ"));
 			if ((*items)[i])
 			{
 				PutImage(x3, y2, &select_items_yes);
@@ -105,7 +105,7 @@ void SelectItemsScene::OnDraw()
 		}
 	}
 	settextcolor(WHITE);
-	outtextxy(100, 600, _T("°´Enter¼ü½øÈëÓÎÏ·,ESC·µ»Ø"));
+	outtextxy(100, 600, _T("æŒ‰Enteré”®è¿›å…¥æ¸¸æˆ,ESCè¿”å›"));
 }
 
 void SelectItemsScene::OnInput(const ExMessage& msg)
@@ -116,7 +116,7 @@ void SelectItemsScene::OnInput(const ExMessage& msg)
 	const int height = 100;
 	if (items_num >= 3)
 	{
-		outtextxy(350, 530, _T("ÄãÒÑ¾­Ñ¡ÔñÈı¸öµÀ¾ßÁË"));
+		outtextxy(350, 530, _T("ä½ å·²ç»é€‰æ‹©ä¸‰ä¸ªé“å…·äº†"));
 		//return;
 	}
 	switch (msg.message)

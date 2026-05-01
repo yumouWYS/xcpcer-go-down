@@ -1,14 +1,14 @@
-#pragma once
+ï»¿#pragma once
 #include "../scene/scene.h"
 #include "../scene_manager/scene_manager.h"
 #include "easyx.h"
 #include <iostream>
 
 /*
-	ÓÎÏ·ËµÃ÷½çÃæ
-	¸ºÔğÈË£ºBesokus
-	¹¦ÄÜ£º
-		1.¸ù¾İĞèÇóÎÄµµÖÆ×÷ÄÚÈİ£¬Ìî³äËØ²Ä
+	æ¸¸æˆè¯´æ˜ç•Œé¢
+	è´Ÿè´£äººï¼šBesokus
+	åŠŸèƒ½ï¼š
+		1.æ ¹æ®éœ€æ±‚æ–‡æ¡£åˆ¶ä½œå†…å®¹ï¼Œå¡«å……ç´ æ
 */
 
 class ShowDetailScene : public Scene

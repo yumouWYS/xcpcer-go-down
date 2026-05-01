@@ -1,4 +1,4 @@
-
+ï»¿
 #include "achievement_scene.h"
 #include "../scene_manager/scene_manager.h"
 #include"../../button/achievement_button/achievement_button.h"
@@ -33,20 +33,20 @@ void AchievementScene::OnUpdate()
 }
 
 void AchievementScene::OnDraw() {
-	// ±³¾°Í¼
+	// èƒŒæ™¯å›¾
 	putimage(0, 0, &img_achievement_background);
-	// °´Å¥
+	// æŒ‰é’®
 	btn_achievement_rtmenu->OnDraw();
-	// Í¸Ã÷´òÓ¡×ÖÌå
+	// é€æ˜æ‰“å°å­—ä½“
 	setbkmode(TRANSPARENT);
-	// ×ÖÌå
+	// å­—ä½“
 	settextstyle(30, 0, _T("IPix"));
 
 	static TCHAR text[64];
-	_stprintf_s(text, _T("µÚ%dÒ³"), current_page + 1);
+	_stprintf_s(text, _T("ç¬¬%dé¡µ"), current_page + 1);
 	outtextxy(195, 520, text);
 
-	// Ò³ÃæÇĞ»»Ğ§¹û
+	// é¡µé¢åˆ‡æ¢æ•ˆæœ
 	if (is_A_down)
 	{
 		settextcolor(RGB(255, 255, 0));
@@ -73,18 +73,18 @@ void AchievementScene::OnDraw() {
 		outtextxy(290, 520, _T(">"));
 	}
 
-	outtextxy(160, 660, _T("°´Z¿ÉÍµÍµ²é¿´ËùÓĞ³É¾ÍÅ¶"));
+	outtextxy(160, 660, _T("æŒ‰Zå¯å·å·æŸ¥çœ‹æ‰€æœ‰æˆå°±å“¦"));
 
-	// Èç¹ûÍæ¼Ò»¹Ã»Ñ¡Ôñ´æµµ,¾ÍÌáÊ¾Íæ¼ÒÑ¡Ôñ´æµµ
+	// å¦‚æœç©å®¶è¿˜æ²¡é€‰æ‹©å­˜æ¡£,å°±æç¤ºç©å®¶é€‰æ‹©å­˜æ¡£
 	if (current_data == nullptr)
 	{
 		settextstyle(50, 0, _T("IPix"));
-		outtextxy(100, 350, _T("ÇëÏÈÑ¡Ôñ´æµµ!!"));
+		outtextxy(100, 350, _T("è¯·å…ˆé€‰æ‹©å­˜æ¡£!!"));
 
 		return;
 	}
 
-	// Èç¹ûÍæ¼ÒÃ»½âËø±¾¹Ø³É¾Í,¾ÍÏÔÊ¾Î´Öª×´Ì¬
+	// å¦‚æœç©å®¶æ²¡è§£é”æœ¬å…³æˆå°±,å°±æ˜¾ç¤ºæœªçŸ¥çŠ¶æ€
 	if (!current_data->unlocked_achievement[current_page] && !is_peek)
 	{
 		settextstyle(45, 0, _T("IPix"));
@@ -100,37 +100,37 @@ void AchievementScene::OnDraw() {
 	{
 	case 0:
 		settextstyle(45, 0, _T("IPix"));
-		outtextxy(50, 260, _T("×ÔÓÉÂäÌå"));
+		outtextxy(50, 260, _T("è‡ªç”±è½ä½“"));
 
 		settextstyle(35, 0, _T("IPix"));
-		outtextxy(50, 320, _T("´Óµ×²¿³öÕ»"));
+		outtextxy(50, 320, _T("ä»åº•éƒ¨å‡ºæ ˆ"));
 
 		settextstyle(35, 0, _T("IPix"));
-		outtextxy(50, 400, _T("Å£¶ÙµÄ¹×²Ä°å¶¯ÁËÒ»ÏÂ..."));
+		outtextxy(50, 400, _T("ç‰›é¡¿çš„æ£ºææ¿åŠ¨äº†ä¸€ä¸‹..."));
 
 		break;
 
 	case 1:
 		settextstyle(45, 0, _T("IPix"));
-		outtextxy(50, 260, _T("ÎÒÊÇË­£¬ÎÒÔÚÄÄ"));
+		outtextxy(50, 260, _T("æˆ‘æ˜¯è°ï¼Œæˆ‘åœ¨å“ª"));
 
 		settextstyle(35, 0, _T("IPix"));
-		outtextxy(50, 320, _T("³öÕ»(ËÀÍö)Ò»´Î"));
+		outtextxy(50, 320, _T("å‡ºæ ˆ(æ­»äº¡)ä¸€æ¬¡"));
 
 		settextstyle(35, 0, _T("IPix"));
-		outtextxy(50, 400, _T("¸øÎÒ¸ÉÄÄÀ´ÁË?"));
+		outtextxy(50, 400, _T("ç»™æˆ‘å¹²å“ªæ¥äº†?"));
 
-		outtextxy(50, 440, _T("Õâ»¹ÊÇ¹úÄÚÂğ?"));
+		outtextxy(50, 440, _T("è¿™è¿˜æ˜¯å›½å†…å—?"));
 		break;
 	case 2:
 		settextstyle(45, 0, _T("IPix"));
-		outtextxy(50, 260, _T("¸ÇÑÇ£¡£¡"));
+		outtextxy(50, 260, _T("ç›–äºšï¼ï¼"));
 
 		settextstyle(35, 0, _T("IPix"));
-		outtextxy(50, 320, _T("²ÈÉÏCE"));
+		outtextxy(50, 320, _T("è¸©ä¸ŠCE"));
 
 		settextstyle(35, 0, _T("IPix"));
-		outtextxy(50, 400, _T("ÇëÏÈÔÚ±¾µØ¼ì²éÒ»±é´úÂë"));
+		outtextxy(50, 400, _T("è¯·å…ˆåœ¨æœ¬åœ°æ£€æŸ¥ä¸€éä»£ç "));
 
 		break;
 	case 3:
@@ -138,73 +138,73 @@ void AchievementScene::OnDraw() {
 		outtextxy(50, 260, _T("made in heaven"));
 
 		settextstyle(35, 0, _T("IPix"));
-		outtextxy(50, 320, _T("ÌøÉÏ3´Î[TLE]"));
+		outtextxy(50, 320, _T("è·³ä¸Š3æ¬¡[TLE]"));
 
 		settextstyle(35, 0, _T("IPix"));
-		outtextxy(50, 400, _T("ÔÙËµ×îºóÒ»±é,"));
+		outtextxy(50, 400, _T("å†è¯´æœ€åä¸€é,"));
 
-		outtextxy(50, 440, _T("³ÌĞòÒª¿ªÊ¼¼ÓËÙÁË!"));
+		outtextxy(50, 440, _T("ç¨‹åºè¦å¼€å§‹åŠ é€Ÿäº†!"));
 
 		break;
 	case 4:
 		settextstyle(45, 0, _T("IPix"));
-		outtextxy(50, 260, _T("¼Ğ·ìÇóÉú"));
+		outtextxy(50, 260, _T("å¤¹ç¼æ±‚ç”Ÿ"));
 
 		settextstyle(35, 0, _T("IPix"));
-		outtextxy(50, 320, _T("ÌøÉÏ3´Î[MLE]"));
+		outtextxy(50, 320, _T("è·³ä¸Š3æ¬¡[MLE]"));
 
 		settextstyle(35, 0, _T("IPix"));
-		outtextxy(50, 400, _T("ÒªÑ§»áÏñĞ¡²İÒ»ÑùÍçÇ¿!"));
+		outtextxy(50, 400, _T("è¦å­¦ä¼šåƒå°è‰ä¸€æ ·é¡½å¼º!"));
 
 
 		break;
 	case 5:
 		settextstyle(45, 0, _T("IPix"));
-		outtextxy(50, 260, _T("·´·½ÏòËÍÖÓ"));
+		outtextxy(50, 260, _T("åæ–¹å‘é€é’Ÿ"));
 
 		settextstyle(35, 0, _T("IPix"));
-		outtextxy(50, 320, _T("ÌøÉÏ3´Î[opposite]"));
+		outtextxy(50, 320, _T("è·³ä¸Š3æ¬¡[opposite]"));
 
 		settextstyle(35, 0, _T("IPix"));
-		outtextxy(50, 400, _T("´©ËóÊ±¼äµÄ»­ÃæµÄÖÓ~"));
-		outtextxy(50, 440, _T("´Ó·´·½Ïò¿ªÊ¼ÒÆ¶¯~"));
+		outtextxy(50, 400, _T("ç©¿æ¢­æ—¶é—´çš„ç”»é¢çš„é’Ÿ~"));
+		outtextxy(50, 440, _T("ä»åæ–¹å‘å¼€å§‹ç§»åŠ¨~"));
 
 
 
 		break;
 	case 6:
 		settextstyle(45, 0, _T("IPix"));
-		outtextxy(50, 260, _T("ÎßºşÆğ·É"));
+		outtextxy(50, 260, _T("èŠœæ¹–èµ·é£"));
 
 		settextstyle(35, 0, _T("IPix"));
-		outtextxy(50, 320, _T("ÌøÉÏ3´Î[bounce]"));
+		outtextxy(50, 320, _T("è·³ä¸Š3æ¬¡[bounce]"));
 
 		settextstyle(35, 0, _T("IPix"));
-		outtextxy(50, 400, _T("·É,·É,·É,·É"));
-		outtextxy(50, 440, _T("·ÉÆğÀ´!!!"));
+		outtextxy(50, 400, _T("é£,é£,é£,é£"));
+		outtextxy(50, 440, _T("é£èµ·æ¥!!!"));
 
 		break;
 	case 7:
 		settextstyle(45, 0, _T("IPix"));
-		outtextxy(50, 260, _T("ÉÁµçÉñ¾­"));
+		outtextxy(50, 260, _T("é—ªç”µç¥ç»"));
 
 		settextstyle(35, 0, _T("IPix"));
-		outtextxy(50, 320, _T("ÌøÉÏ3´Î[speed]"));
+		outtextxy(50, 320, _T("è·³ä¸Š3æ¬¡[speed]"));
 
 		settextstyle(35, 0, _T("IPix"));
-		outtextxy(50, 400, _T("±ğ³³,ÎÒµÄ´óÄÔÒ²"));
-		outtextxy(50, 440, _T("ÔÚ·ÉËÙÔË×ª"));
+		outtextxy(50, 400, _T("åˆ«åµ,æˆ‘çš„å¤§è„‘ä¹Ÿ"));
+		outtextxy(50, 440, _T("åœ¨é£é€Ÿè¿è½¬"));
 		break;
 
 	case 8:
 		settextstyle(45, 0, _T("IPix"));
-		outtextxy(50, 260, _T("Âå¹È¼¯ÓÊ"));
+		outtextxy(50, 260, _T("æ´›è°·é›†é‚®"));
 
 		settextstyle(35, 0, _T("IPix"));
-		outtextxy(50, 320, _T("²È¹ıÁËËùÓĞ±¨´íÆ½Ì¨"));
+		outtextxy(50, 320, _T("è¸©è¿‡äº†æ‰€æœ‰æŠ¥é”™å¹³å°"));
 
 		settextstyle(35, 0, _T("IPix"));
-		outtextxy(50, 400, _T("±ÈAC»¹¸üÓĞ³É¾Í¸Ğ!"));
+		outtextxy(50, 400, _T("æ¯”ACè¿˜æ›´æœ‰æˆå°±æ„Ÿ!"));
 
 		break;
 	case 9:
@@ -212,36 +212,36 @@ void AchievementScene::OnDraw() {
 		outtextxy(50, 260, _T("GrandMaster"));
 
 		settextstyle(35, 0, _T("IPix"));
-		outtextxy(50, 320, _T("»ñµÃÈ«²¿³É¾Í"));
+		outtextxy(50, 320, _T("è·å¾—å…¨éƒ¨æˆå°±"));
 
 		settextstyle(35, 0, _T("IPix"));
-		outtextxy(50, 400, _T("ÏÖÔÚÊÇ,»ÃÏëÊ±¿Ì!"));
+		outtextxy(50, 400, _T("ç°åœ¨æ˜¯,å¹»æƒ³æ—¶åˆ»!"));
 
 		break;
 	case 10:
 		settextstyle(45, 0, _T("IPix"));
-		outtextxy(50, 260, _T("ÌìÑ¡²»ËÀÈË"));
+		outtextxy(50, 260, _T("å¤©é€‰ä¸æ­»äºº"));
 
 		settextstyle(35, 0, _T("IPix"));
-		outtextxy(50, 320, _T("ËÀÍöÁË20´Î"));
+		outtextxy(50, 320, _T("æ­»äº¡äº†20æ¬¡"));
 
 		settextstyle(35, 0, _T("IPix"));
-		outtextxy(50, 400, _T("¸ÉÁËÕâ±­¹ûÁ£³È!"));
-		outtextxy(50, 440, _T("Òª¼ÇµÃ×øóô»ğ(´æµµ)Å¶~"));
+		outtextxy(50, 400, _T("å¹²äº†è¿™æ¯æœç²’æ©™!"));
+		outtextxy(50, 440, _T("è¦è®°å¾—åç¯ç«(å­˜æ¡£)å“¦~"));
 
 
 		break;
 
 	case 11:
 		settextstyle(45, 0, _T("IPix"));
-		outtextxy(50, 260, _T("²¿·ÖÕıÈ·"));
+		outtextxy(50, 260, _T("éƒ¨åˆ†æ­£ç¡®"));
 
 		settextstyle(35, 0, _T("IPix"));
-		outtextxy(50, 320, _T("ÌøÉÏ20´ÎWA"));
+		outtextxy(50, 320, _T("è·³ä¸Š20æ¬¡WA"));
 
 		settextstyle(35, 0, _T("IPix"));
-		outtextxy(50, 400, _T("ÔõÃ´»¹ÊÇÕâ¸öÑùÀı±¨´í??"));
-		outtextxy(50, 440, _T("Õâ»¹ÄÜ±¨´í?!"));
+		outtextxy(50, 400, _T("æ€ä¹ˆè¿˜æ˜¯è¿™ä¸ªæ ·ä¾‹æŠ¥é”™??"));
+		outtextxy(50, 440, _T("è¿™è¿˜èƒ½æŠ¥é”™?!"));
 
 		break;
 	}
@@ -256,7 +256,7 @@ void AchievementScene::OnInput(const ExMessage& msg) {
 
 	//btn_achievement_detail->OnInput(msg);
 
-	// ´¦ÀíÓÃ»§ÊäÈë£¬±ÈÈç°´¼üÊÂ¼ş
+	// å¤„ç†ç”¨æˆ·è¾“å…¥ï¼Œæ¯”å¦‚æŒ‰é”®äº‹ä»¶
 	if (msg.message == WM_KEYDOWN)
 	{
 		switch (msg.vkcode)

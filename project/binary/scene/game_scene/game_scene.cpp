@@ -1,11 +1,11 @@
-#include "../../data.h"
+ï»¿#include "../../data.h"
 #include <algorithm>
-//³¡¾°
+//åœºæ™¯
 #include "game_scene.h"
 #include "../scene_manager/scene_manager.h"
-//Íæ¼Ò
+//ç©å®¶
 #include "../../player/player.h"
-//Æ½Ì¨
+//å¹³å°
 #include "../../platform/platform/platform.h"
 #include "../../platform/AC_platform/AC_platform.h"
 #include "../../platform/WA_platform/WA_platform.h"
@@ -15,7 +15,7 @@
 #include "../../platform/speed_platform/speed_platform.h"
 #include "../../platform/TLE_platform/TLE_platform.h"
 #include "../../platform/MLE_platform/MLE_platform.h"
-//µÀ¾ß
+//é“å…·
 #include "../../items/item_carefully_BBQ/item_carefully_BBQ.h"
 #include "../../items/item_ctrl_Z/item_ctrl_Z.h"
 #include "../../items/item_helpme_awei/item_helpme_awei.h"
@@ -50,14 +50,14 @@ extern std::vector<Platform*> platform_list;
 extern vector<Data> data_list;
 extern Data* current_data;
 
-// ³õÊ¼»¯ÓÎÏ·½çÃæ
-// ÖØÖÃÓÎÏ·²ÎÊı,ÀıÈç£º
-// 1.Íæ¼ÒÎ»ÖÃ
-// 2.·ÖÊı
-// 3.Æ½Ì¨ÊıÁ¿,Æ½Ì¨Î»ÖÃ
-// ×¢Òâ:
-// 1.ÔİÍ£½çÃæÌø×ªµ½Õâ,²»Ó¦¸ÃÖØÖÃ²ÎÊı
-// 2.ÆäËû½çÃæÌø×ªµ½Õâ,Ó¦¸ÃÖØÖÃ²ÎÊı
+// åˆå§‹åŒ–æ¸¸æˆç•Œé¢
+// é‡ç½®æ¸¸æˆå‚æ•°,ä¾‹å¦‚ï¼š
+// 1.ç©å®¶ä½ç½®
+// 2.åˆ†æ•°
+// 3.å¹³å°æ•°é‡,å¹³å°ä½ç½®
+// æ³¨æ„:
+// 1.æš‚åœç•Œé¢è·³è½¬åˆ°è¿™,ä¸åº”è¯¥é‡ç½®å‚æ•°
+// 2.å…¶ä»–ç•Œé¢è·³è½¬åˆ°è¿™,åº”è¯¥é‡ç½®å‚æ•°
 void GameScene::OnEnter()
 {
 	mciSendString(_T("stop bgm_menu_1 "), NULL, 0, NULL);
@@ -69,18 +69,18 @@ void GameScene::OnEnter()
 	{
 		mciSendString(_T("play bgm_normal_1 repeat"), NULL, 0, NULL);
 	}
-	// ÖØÖÃËæ»úÊıÖÖ×Ó
+	// é‡ç½®éšæœºæ•°ç§å­
 	srand((unsigned)time(NULL));
 	if (!pause_back)
 	{
-		// ³õÊ¼»¯¹Ø¿¨ĞÅÏ¢
+		// åˆå§‹åŒ–å…³å¡ä¿¡æ¯
 		map_msg = new Map_Msg(level);
 
-		// ÉèÖÃÍæ¼Ò³õÊ¼Î»ÖÃ
+		// è®¾ç½®ç©å®¶åˆå§‹ä½ç½®
 		player = new Player(map_msg);
 		player->SetPosition(200, 100);
 
-		// ³õÊ¼»¯µÀ¾ßĞÅÏ¢
+		// åˆå§‹åŒ–é“å…·ä¿¡æ¯
 		item_list.clear();
 		current_item = nullptr;
 		for (int i = 0; i < map_msg->item_choice.size(); i++)
@@ -118,10 +118,10 @@ void GameScene::OnEnter()
 			current_item_num = 0;
 		}
 
-		// ÖØÖÃÆ½Ì¨²ÎÊı
+		// é‡ç½®å¹³å°å‚æ•°
 		platform_list.clear();
 
-		// ·ÅÖÃ³õÊ¼µÄ¼¸¸öÆ½Ì¨
+		// æ”¾ç½®åˆå§‹çš„å‡ ä¸ªå¹³å°
 		platform_list.push_back(new ACPlatform(img_AC_platform, map_msg));
 		platform_list.back()->SetPosition(0, 514+100);
 		platform_list.push_back(new NULLPlatform(img_NULL_platform, map_msg));
@@ -135,23 +135,23 @@ void GameScene::OnEnter()
 	}
 }
 
-// ¸üĞÂÓÎÏ·Êı¾İ
-// 1.¸üĞÂÍæ¼ÒÎ»ÖÃ:
-//		1.Ë®Æ½
-//		2.ÊúÖ±
-// 2.¸üĞÂÆ½Ì¨Î»ÖÃ:
-//		1.Èç¹ûÓĞµÀ¾ß¿ØÖÆ,·ñÔòÒ»Ö±ÏòÉÏÒÆ¶¯,
-//		2.ÒÆ¶¯µÄËÙ¶È¿ÉÄÜÊÜÆäËûÒòËØÓ°Ïì(¸Ä±äplatform_speed)
-// 3.Åö×²ÅĞ¶¨:
-//		1.±éÀúÆ½Ì¨list
-//		2.ĞŞ¸ÄÍæ¼ÒÊıÖµ·½ÏòËÙ¶È
-//		3.ĞŞ¸Ä¶îÍâµÄÊıÖµ
-// 4.Æ½Ì¨Ëæ»úË¢ĞÂ:
+// æ›´æ–°æ¸¸æˆæ•°æ®
+// 1.æ›´æ–°ç©å®¶ä½ç½®:
+//		1.æ°´å¹³
+//		2.ç«–ç›´
+// 2.æ›´æ–°å¹³å°ä½ç½®:
+//		1.å¦‚æœæœ‰é“å…·æ§åˆ¶,å¦åˆ™ä¸€ç›´å‘ä¸Šç§»åŠ¨,
+//		2.ç§»åŠ¨çš„é€Ÿåº¦å¯èƒ½å—å…¶ä»–å› ç´ å½±å“(æ”¹å˜platform_speed)
+// 3.ç¢°æ’åˆ¤å®š:
+//		1.éå†å¹³å°list
+//		2.ä¿®æ”¹ç©å®¶æ•°å€¼æ–¹å‘é€Ÿåº¦
+//		3.ä¿®æ”¹é¢å¤–çš„æ•°å€¼
+// 4.å¹³å°éšæœºåˆ·æ–°:
 //	
-// 5.Æ½Ì¨delete:
+// 5.å¹³å°delete:
 void GameScene::OnUpdate()
 {
-	// Éú³ÉĞÂµÄÆ½Ì¨µ½³¡¾°ÖĞ
+	// ç”Ÿæˆæ–°çš„å¹³å°åˆ°åœºæ™¯ä¸­
 	GeneratePlatform(platform_list);
 
 	if (!platform_list.empty())
@@ -172,17 +172,17 @@ void GameScene::OnUpdate()
 		}
 	}
 
-	// É¾³ı³ö½çµÄÆ½Ì¨
+	// åˆ é™¤å‡ºç•Œçš„å¹³å°
 	DeletePlatform(platform_list);
 
-	// ÅĞ¶ÏÊ¤Àû
+	// åˆ¤æ–­èƒœåˆ©
 	if (map_msg->score >= map_msg->target_score)
 	{
 		mciSendString(_T("stop bgm_normal_1"), NULL, 0, NULL);
 		mciSendString(_T("stop bgm_challenge_1"), NULL, 0, NULL);
 
 		static TCHAR text[64];
-		_stprintf_s(text, _T("ÄãÍ¨¹ØÁË!"));
+		_stprintf_s(text, _T("ä½ é€šå…³äº†!"));
 		MessageBox(GetHWnd(), text, _T("Win"), MB_OK);
 
 		if (level >= current_data->unlocked_level)
@@ -201,7 +201,7 @@ void GameScene::OnUpdate()
 		return;
 	}
 
-	// ÅĞ¶ÏËÀÍö
+	// åˆ¤æ–­æ­»äº¡
 	bool flag = 1;
 	if (!player->is_alive)
 	{
@@ -226,17 +226,17 @@ void GameScene::OnUpdate()
 		}
 		if (flag)
 		{
-			// ÒôÀÖ¿ØÖÆ
-			mciSendString(_T("play resources/ËÀÍö.mp3 from 0"), NULL, 0, NULL);
+			// éŸ³ä¹æ§åˆ¶
+			mciSendString(_T("play resources/æ­»äº¡.mp3 from 0"), NULL, 0, NULL);
 			mciSendString(_T("stop bgm_normal_1"), NULL, 0, NULL);
 			mciSendString(_T("stop bgm_challenge_1"), NULL, 0, NULL);
 
-			// ÏÔÊ¾µÃ·Ö
+			// æ˜¾ç¤ºå¾—åˆ†
 			static TCHAR text[64];
-			_stprintf_s(text, _T("×îÖÕµÃ·Ö:%d !"), map_msg->score);
+			_stprintf_s(text, _T("æœ€ç»ˆå¾—åˆ†:%d !"), map_msg->score);
 			MessageBox(GetHWnd(), text, _T("Game Over"), MB_OK);
 
-			// ¼ÇÂ¼µÃ·Ö
+			// è®°å½•å¾—åˆ†
 			if (map_msg->score > current_data->level_score[level][0])
 			{
 				current_data->level_score[level][0] = map_msg->score;
@@ -245,7 +245,7 @@ void GameScene::OnUpdate()
 
 			current_data->num_death++;
 
-			// ½çÃæÌø×ª
+			// ç•Œé¢è·³è½¬
 			pause_back = 0;
 			scene_manager.SwitchTo(SceneManager::SceneType::Death);
 		}
@@ -254,7 +254,7 @@ void GameScene::OnUpdate()
 
 void GameScene::OnDraw()
 {
-	// »æÖÆ±³¾°Í¼
+	// ç»˜åˆ¶èƒŒæ™¯å›¾
 	putimage(0, 0, &img_game_background_1);
 
 	if (level == 10)
@@ -262,16 +262,16 @@ void GameScene::OnDraw()
 		putimage(0, 0, &img_game_background_2);
 	}
 
-	// »æÖÆÆ½Ì¨
+	// ç»˜åˆ¶å¹³å°
 	for (Platform* platform : platform_list)
 	{
 		platform->OnDraw();
 	}
 
-	// »æÖÆÍæ¼Ò
+	// ç»˜åˆ¶ç©å®¶
 	player->OnDraw();
 
-	//»æÖÆµÀ¾ß
+	//ç»˜åˆ¶é“å…·
 	if (!item_list.empty())
 	{
 		if (current_item != nullptr)
@@ -280,24 +280,24 @@ void GameScene::OnDraw()
 		}
 	}
 
-	//»æÖÆĞÅÏ¢
+	//ç»˜åˆ¶ä¿¡æ¯
 	map_msg->OnDraw();
 
 	settextstyle(20, 0, _T("IPix"));
-	// outtextxy(0, 0, _T("°´Z¿ªÆôµ÷ÊÔÄ£Ê½"));
+	// outtextxy(0, 0, _T("æŒ‰Zå¼€å¯è°ƒè¯•æ¨¡å¼"));
 }
 
 void GameScene::OnInput(const ExMessage& msg)
 {
-	// Íæ¼ÒÒÆ¶¯ÊäÈë
+	// ç©å®¶ç§»åŠ¨è¾“å…¥
 	player->OnInput(msg);
 
-	//µÀ¾ßÊäÈë
+	//é“å…·è¾“å…¥
 	if (!map_msg->item_choice.empty())
 		if (current_item != nullptr)
 			current_item->OnInput(msg);
 
-	// ½çÃæÌø×ª
+	// ç•Œé¢è·³è½¬
 	if (msg.message == WM_KEYDOWN)
 	{
 		switch (msg.vkcode)
@@ -345,8 +345,8 @@ void GameScene::OnExit()
 void GameScene::GeneratePlatform(std::vector<Platform*>& platform_list)
 {
 	const int MOD = 100;
-	// ¼ä¸ôÒ»¶ÎÊ±¼äºó¸üĞÂÆ½Ì¨
-	// INTERVALµÄÖµ¿ÉÄÜĞèÒªËæÆ½Ì¨ËÙ¶È¸Ä±ä
+	// é—´éš”ä¸€æ®µæ—¶é—´åæ›´æ–°å¹³å°
+	// INTERVALçš„å€¼å¯èƒ½éœ€è¦éšå¹³å°é€Ÿåº¦æ”¹å˜
 	int INTERVAL = 100;
 	if (map_msg->speed > 0)
 	{
@@ -362,7 +362,7 @@ void GameScene::GeneratePlatform(std::vector<Platform*>& platform_list)
 
 	if ((++counter) % INTERVAL == 0)
 	{
-		//Ëæ»úÖÖÀà
+		//éšæœºç§ç±»
 		int seed = rand() % MOD + 1;
 		int type = 0;
 		int sum_weight = 0;
@@ -394,57 +394,57 @@ void GameScene::GeneratePlatform(std::vector<Platform*>& platform_list)
 		{
 			type = 0;
 		}
-		// Éú³ÉÎ»ÖÃ
+		// ç”Ÿæˆä½ç½®
 		int generater_x = rand() % (500 - 100);
 		// { AC, WA, NULL, speed, bounce, MLE, TLE, CE }
 		switch (type)
 		{
 		case 0://AC
-			// ½«Éú³ÉµÄÆ½Ì¨¼ÓÈëÁ´±í
+			// å°†ç”Ÿæˆçš„å¹³å°åŠ å…¥é“¾è¡¨
 			platform_list.push_back(new ACPlatform(img_AC_platform, map_msg));
-			// ÉèÖÃ³õÊ¼Î»ÖÃ
+			// è®¾ç½®åˆå§‹ä½ç½®
 			platform_list.back()->SetPosition(generater_x, 720);
 			break;
 		case 1://WA
-			// ½«Éú³ÉµÄÆ½Ì¨¼ÓÈëÁ´±í
+			// å°†ç”Ÿæˆçš„å¹³å°åŠ å…¥é“¾è¡¨
 			platform_list.push_back(new WAPlatform(img_WA_platform, map_msg));
-			// ÉèÖÃ³õÊ¼Î»ÖÃ
+			// è®¾ç½®åˆå§‹ä½ç½®
 			platform_list.back()->SetPosition(generater_x, 720);
 			break;
 		case 2://NULL
-			// ½«Éú³ÉµÄÆ½Ì¨¼ÓÈëÁ´±í
+			// å°†ç”Ÿæˆçš„å¹³å°åŠ å…¥é“¾è¡¨
 			platform_list.push_back(new NULLPlatform(img_NULL_platform, map_msg));
-			// ÉèÖÃ³õÊ¼Î»ÖÃ
+			// è®¾ç½®åˆå§‹ä½ç½®
 			platform_list.back()->SetPosition(generater_x, 720);
 			break;
 		case 3://speed
-			// ½«Éú³ÉµÄÆ½Ì¨¼ÓÈëÁ´±í
+			// å°†ç”Ÿæˆçš„å¹³å°åŠ å…¥é“¾è¡¨
 			platform_list.push_back(new speed_Platform(img_SPEED_RIGHT_platform, map_msg));
-			// ÉèÖÃ³õÊ¼Î»ÖÃ
+			// è®¾ç½®åˆå§‹ä½ç½®
 			platform_list.back()->SetPosition(generater_x, 720);
 			break;
 		case 4://bounce
-			// ½«Éú³ÉµÄÆ½Ì¨¼ÓÈëÁ´±í
-			platform_list.push_back(new bounce_Platform(img_SPEED_LEFT_platform, map_msg));//ÓĞÍ¼ÁËÔÙËµ
-			// ÉèÖÃ³õÊ¼Î»ÖÃ
+			// å°†ç”Ÿæˆçš„å¹³å°åŠ å…¥é“¾è¡¨
+			platform_list.push_back(new bounce_Platform(img_SPEED_LEFT_platform, map_msg));//æœ‰å›¾äº†å†è¯´
+			// è®¾ç½®åˆå§‹ä½ç½®
 			platform_list.back()->SetPosition(generater_x, 720);
 			break;
 		case 5://MLE
-			// ½«Éú³ÉµÄÆ½Ì¨¼ÓÈëÁ´±í
+			// å°†ç”Ÿæˆçš„å¹³å°åŠ å…¥é“¾è¡¨
 			platform_list.push_back(new MLEPlatform(img_MLE_platform, map_msg));
-			// ÉèÖÃ³õÊ¼Î»ÖÃ
+			// è®¾ç½®åˆå§‹ä½ç½®
 			platform_list.back()->SetPosition(generater_x, 720);
 			break;
 		case 6://TLE
-			// ½«Éú³ÉµÄÆ½Ì¨¼ÓÈëÁ´±í
+			// å°†ç”Ÿæˆçš„å¹³å°åŠ å…¥é“¾è¡¨
 			platform_list.push_back(new TLEPlatform(img_TLE_platform, map_msg));
-			// ÉèÖÃ³õÊ¼Î»ÖÃ
+			// è®¾ç½®åˆå§‹ä½ç½®
 			platform_list.back()->SetPosition(generater_x, 720);
 			break;
 		case 7://CE
-			// ½«Éú³ÉµÄÆ½Ì¨¼ÓÈëÁ´±í
+			// å°†ç”Ÿæˆçš„å¹³å°åŠ å…¥é“¾è¡¨
 			platform_list.push_back(new CEPlatform(img_CE_platform, map_msg));
-			// ÉèÖÃ³õÊ¼Î»ÖÃ
+			// è®¾ç½®åˆå§‹ä½ç½®
 			platform_list.back()->SetPosition(generater_x, 720);
 			break;
 		default:
@@ -457,7 +457,7 @@ void GameScene::DeletePlatform(std::vector<Platform*>& platform_list)
 {
 	for (Platform* platform : platform_list)
 	{
-		// Èç¹û³¬³öÓÎÏ··¶Î§
+		// å¦‚æœè¶…å‡ºæ¸¸æˆèŒƒå›´
 		if (platform->shape.top < -500 || platform->shape.top > 721)
 		{
 			platform->Disappear();
@@ -469,10 +469,10 @@ void GameScene::DeletePlatform(std::vector<Platform*>& platform_list)
 		if (!platform->CheckExist())
 		{
 
-			// ½«Æ½Ì¨ÒÆ³öÁ´±í
+			// å°†å¹³å°ç§»å‡ºé“¾è¡¨
 			std::swap(platform_list[i], platform_list.back());
 			platform_list.pop_back();
-			// Çå¿ÕÄÚ´æ
+			// æ¸…ç©ºå†…å­˜
 			delete platform;
 		}
 	}

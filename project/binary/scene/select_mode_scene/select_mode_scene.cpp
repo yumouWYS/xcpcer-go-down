@@ -1,4 +1,4 @@
-#include "select_mode_scene.h"
+ï»¿#include "select_mode_scene.h"
 #include "../scene_manager/scene_manager.h"
 #include "../../button/select_mode_button/select_mode_button.h"
 
@@ -17,7 +17,7 @@ void SelectModeScene::OnEnter()
 	btn_select_mode_return->OnEnter();
 }
 
-// »æÖÆÄ£Ê½Ñ¡Ôñ½çÃæ
+// ç»˜åˆ¶æ¨¡å¼é€‰æ‹©ç•Œé¢
 void SelectModeScene::OnDraw() 
 {
 	putimage(0, 0, &img_select_mode_background);

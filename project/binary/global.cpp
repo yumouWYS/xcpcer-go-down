@@ -1,42 +1,42 @@
-/*
+﻿/*
 
-	������:ȫ���Ա
-	����:
-		1.ȫ�ֱ����Ķ���
-		2.�ز���Դ�������ʼ��
+	锟斤拷锟斤拷锟斤拷:全锟斤拷锟皆?
+	锟斤拷锟斤拷:
+		1.全锟街憋拷锟斤拷锟侥讹拷锟斤拷
+		2.锟截诧拷锟斤拷源锟斤拷锟斤拷锟斤拷锟绞硷拷锟?
 
 */
 
 #include <vector>
 
-// �������ͷ�ļ�
-#include "scene/game_scene/game_scene.h"					// ��Ϸ����
-#include "scene/menu_scene/menu_scene.h"					// �˵�����
-#include "scene/achievement_scene/achievement_scene.h"		// �ɾͽ���
-#include "scene/death_scene/death_scene.h"					// ��������
-#include "scene/select_mode_scene/select_mode_scene.h"		// ѡ��ģʽ����
-#include "scene/pause_scene/pause_scene.h"					// ��ͣ����
-#include "scene/scene/scene.h"								// ��������
-#include "scene/scene_manager/scene_manager.h"				// ����������
-#include "scene/select_level_scene/select_level_scene.h"	// ѡ��ؿ�����
-#include "scene/set_up_scene/set_up_scene.h"				// ���ý���
-#include "scene/CG_scene/CG_scene.h"				        // CG����
-#include "scene/win_scene/win_scene.h"				        // ʤ������
-#include "scene/show_detail_scene/show_detail_scene.h"		// �������ǽ���
-#include "scene/login_scene/login_scene.h"					// ע��,�������
-#include "scene/select_items_scene/select_items_scene.h"	// ѡ����߽���
-#include "scene/rank_scene/rank_scene.h"					// ѡ����߽���
+// 锟斤拷锟斤拷锟斤拷锟酵凤拷募锟?
+#include "scene/game_scene/game_scene.h"					// 锟斤拷戏锟斤拷锟斤拷
+#include "scene/menu_scene/menu_scene.h"					// 锟剿碉拷锟斤拷锟斤拷
+#include "scene/achievement_scene/achievement_scene.h"		// 锟缴就斤拷锟斤拷
+#include "scene/death_scene/death_scene.h"					// 锟斤拷锟斤拷锟斤拷锟斤拷
+#include "scene/select_mode_scene/select_mode_scene.h"		// 选锟斤拷模式锟斤拷锟斤拷
+#include "scene/pause_scene/pause_scene.h"					// 锟斤拷停锟斤拷锟斤拷
+#include "scene/scene/scene.h"								// 锟斤拷锟斤拷锟斤拷锟斤拷
+#include "scene/scene_manager/scene_manager.h"				// 锟斤拷锟斤拷锟斤拷锟斤拷锟斤拷
+#include "scene/select_level_scene/select_level_scene.h"	// 选锟斤拷乜锟斤拷锟斤拷锟?
+#include "scene/set_up_scene/set_up_scene.h"				// 锟斤拷锟矫斤拷锟斤拷
+#include "scene/CG_scene/CG_scene.h"				        // CG锟斤拷锟斤拷
+#include "scene/win_scene/win_scene.h"				        // 胜锟斤拷锟斤拷锟斤拷
+#include "scene/show_detail_scene/show_detail_scene.h"		// 锟斤拷锟斤拷锟斤拷锟角斤拷锟斤拷
+#include "scene/login_scene/login_scene.h"					// 注锟斤拷,锟斤拷锟斤拷锟斤拷锟?
+#include "scene/select_items_scene/select_items_scene.h"	// 选锟斤拷锟斤拷呓锟斤拷锟?
+#include "scene/rank_scene/rank_scene.h"					// 选锟斤拷锟斤拷呓锟斤拷锟?
 
-// �ؿ����ͷ�ļ�
+// 锟截匡拷锟斤拷锟酵凤拷募锟?
 #include "map/map.h"
 
-// ������ͷ�ļ�
+// 锟斤拷锟斤拷锟斤拷头锟侥硷拷
 #include "player/player.h"
 
-// ƽ̨���ͷ�ļ�
+// 平台锟斤拷锟酵凤拷募锟?
 #include "platform/platform/platform.h"
 
-// ��ť���ͷ�ļ�
+// 锟斤拷钮锟斤拷锟酵凤拷募锟?
 #include "button/button/button.h"
 #include "button/menu_button/menu_button.h"
 #include "button/select_mode_button/select_mode_button.h"
@@ -48,78 +48,78 @@
 #include "button/win_butoon/win_button.h"
 #include "button/login_button/login_button.h"
 
-// ʹ��ͼ����ת����,�����ͼ����Դ���г�ʼ��
+// 使锟斤拷图锟斤拷锟斤拷转锟斤拷锟斤拷,锟斤拷锟斤拷锟酵硷拷锟斤拷锟皆达拷锟斤拷谐锟绞硷拷锟?
 extern void FlipAtlas(Atlas& src, Atlas& dst);
 
-extern const int PLAYER_WIDTH = 70;		  // ��ҿ���
-extern const int PLAYER_HEIGHT = 70;	  // ��Ҹ߶�
+extern const int PLAYER_WIDTH = 70;		  // 锟斤拷铱锟斤拷锟?
+extern const int PLAYER_HEIGHT = 70;	  // 锟斤拷腋叨锟?
 
-extern const int PLATFORM_WIDTH = 100;	  // ƽ̨����
-extern const int PLATFORM_HEIGHT = 30;	  // ƽ̨�߶�
+extern const int PLATFORM_WIDTH = 100;	  // 平台锟斤拷锟斤拷
+extern const int PLATFORM_HEIGHT = 30;	  // 平台锟竭讹拷
 
-extern const int WINDOW_WIDTH = 700;	  // ���ڿ���
-extern const int WINDOW_HEIGHT = 700;	  // ���ڸ߶�
+extern const int WINDOW_WIDTH = 700;	  // 锟斤拷锟节匡拷锟斤拷
+extern const int WINDOW_HEIGHT = 700;	  // 锟斤拷锟节高讹拷
 
-extern const int LEVEL_NUM = 10;		  // �ؿ�������
+extern const int LEVEL_NUM = 10;		  // 锟截匡拷锟斤拷锟斤拷锟斤拷
 
-// ����bool����
-bool running = true;	                  // ��Ϸ����
-bool is_debug = false;                    // ����ģʽ
-bool pause_back = false;                  // ��Ϸ�������ͣ�󷵻�
+// 锟斤拷锟斤拷bool锟斤拷锟斤拷
+bool running = true;	                  // 锟斤拷戏锟斤拷锟斤拷
+bool is_debug = false;                    // 锟斤拷锟斤拷模式
+bool pause_back = false;                  // 锟斤拷戏锟斤拷锟斤拷锟斤拷锟酵ｏ拷蠓祷锟?
 
-int level = 0;                            // ��ǰ�ؿ���
+int level = 0;                            // 锟斤拷前锟截匡拷锟斤拷
 
-int volume_bgm = 500;                     // ������������
-int volume_sound = 500;					  // ��Ч����
+int volume_bgm = 500;                     // 锟斤拷锟斤拷锟斤拷锟斤拷锟斤拷锟斤拷
+int volume_sound = 500;					  // 锟斤拷效锟斤拷锟斤拷
 
 
 Map_Msg* static_map = nullptr;
 Player* static_player = nullptr;
 
-// ����ͼƬ����
+// 锟斤拷锟斤拷图片锟斤拷锟斤拷
 
-// ����ͼ
+// 锟斤拷锟斤拷图
 
-IMAGE img_menu_background;           // �˵�
+IMAGE img_menu_background;           // 锟剿碉拷
 
-IMAGE img_select_mode_background;	 // ѡ��ģʽ
+IMAGE img_select_mode_background;	 // 选锟斤拷模式
 
-IMAGE img_select_level_background;   // ѡ��ؿ�
+IMAGE img_select_level_background;   // 选锟斤拷乜锟?
 
-IMAGE img_game_background_1;         // ��ͨģʽ
-IMAGE img_game_background_2;         // ��սģʽ
+IMAGE img_game_background_1;         // 锟斤拷通模式
+IMAGE img_game_background_2;         // 锟斤拷战模式
 
-IMAGE img_death_background;          // ����
+IMAGE img_death_background;          // 锟斤拷锟斤拷
 
-IMAGE img_achievement_background;    // �ɾ�
+IMAGE img_achievement_background;    // 锟缴撅拷
 
-IMAGE img_pause_background;			 // ��ͣ
+IMAGE img_pause_background;			 // 锟斤拷停
 
-IMAGE img_set_up_background;		 // ����
+IMAGE img_set_up_background;		 // 锟斤拷锟斤拷
 
-IMAGE img_ending_background;         // ͨ��
+IMAGE img_ending_background;         // 通锟斤拷
 
-IMAGE img_detail_background;         // ��Ϸ˵��
+IMAGE img_detail_background;         // 锟斤拷戏说锟斤拷
 IMAGE img_ending_detail;
 IMAGE img_death_detail;
 
-IMAGE img_rank_background;           // ���а�
+IMAGE img_rank_background;           // 锟斤拷锟叫帮拷
 
 
-IMAGE img_win_background;            // ʤ��
+IMAGE img_win_background;            // 胜锟斤拷
 
 
-IMAGE img_showdetail_background;     // ��������
+IMAGE img_showdetail_background;     // 锟斤拷锟斤拷锟斤拷锟斤拷
 
-IMAGE img_login_background;          // ��¼
+IMAGE img_login_background;          // 锟斤拷录
 
-// ���Ĭ��ͼƬ
+// 锟斤拷锟侥拷锟酵计?
 IMAGE img_player_idle;
 
-// ���Ѫ��ͼƬ
+// 锟斤拷锟窖拷锟酵计?
 IMAGE img_player_health;
 
-// ƽ̨
+// 平台
 IMAGE img_NULL_platform;
 IMAGE img_AC_platform;
 IMAGE img_WA_platform;
@@ -129,10 +129,10 @@ IMAGE img_SPEED_LEFT_platform;
 IMAGE img_TLE_platform;
 IMAGE img_MLE_platform;
 
-// �ɾ�
+// 锟缴撅拷
 IMAGE img_achievement[20];
 
-//����
+//锟斤拷锟斤拷
 IMAGE image_item_carefully_BBQ;
 IMAGE image_item_ctrl_Z;
 IMAGE image_item_helpme_awei;
@@ -143,14 +143,14 @@ IMAGE item_hiraijin_sign;
 
 
 IMAGE select_items_yes;
-// ����ͼ������
+// 锟斤拷锟斤拷图锟斤拷锟斤拷锟斤拷
 Atlas atlas_player_left;
 Atlas atlas_player_right;
 Atlas atlas_player_fall_idle;
 Atlas atlas_CG;
 
-// ���尴ť����
-// �˵�
+// 锟斤拷锟藉按钮锟斤拷锟斤拷
+// 锟剿碉拷
 MenuStartButton* btn_menu_start = nullptr;
 MenuSetUpButton* btn_menu_setup = nullptr;
 MenuShowDetailButton* btn_menu_show_detail = nullptr;
@@ -158,42 +158,42 @@ MenuRankButton* btn_menu_rank = nullptr;
 MenuAchievementButton* btn_menu_achievement = nullptr;
 MenuExitButton* btn_menu_exit = nullptr;
 
-//������ť
+//锟斤拷锟斤拷锟斤拷钮
 MusicBKUP* btn_musicbkup = nullptr;
 MusicBKDown* btn_musicbkdown = nullptr;
 MusicEFUP* btn_musiceffup = nullptr;
 MusicEFDown* btn_musiceffdown = nullptr;
 
-// ѡ��ģʽ
+// 选锟斤拷模式
 SelectModeNormalButton* btn_select_mode_normal = nullptr;
 SelectModeChallengeButton* btn_select_mode_challenge = nullptr;
 SelectModeReturnButton* btn_select_mode_return = nullptr;
 
-// ��ͣ
+// 锟斤拷停
 PauseBackGameButton* btn_pause_backgame = nullptr;
 PauseBackMenuButton* btn_pause_backmenu = nullptr;
 PauseSetUpButton* btn_pause_setup = nullptr;
 
-// �ɾ�
+// 锟缴撅拷
 AchievementReturnMenuButton* btn_achievement_rtmenu = nullptr;
 AchievementDetailButton* btn_achievement_detail = nullptr;
 
-// ��������
+// 锟斤拷锟斤拷锟斤拷锟斤拷
 ShowUsButton* btn_showus_return = nullptr;
 
-// ʤ��
+// 胜锟斤拷
 WinNextButton* btn_win_next = nullptr;
 WinReturnButton* btn_win_return = nullptr;
 
 
-// ��¼
+// 锟斤拷录
 LoginNewButton* btn_login_new = nullptr;
 LoginDeleteButton* btn_login_delete = nullptr;
 LoginReturnButton* btn_login_return = nullptr;
 
 
-// ���尴ť������
-// �˵�
+// 锟斤拷锟藉按钮锟斤拷锟斤拷锟斤拷
+// 锟剿碉拷
 RECT region_menu_start;
 RECT region_menu_show_detail;
 RECT region_menu_setup;
@@ -201,38 +201,38 @@ RECT region_menu_rank;
 RECT region_menu_achievement;
 RECT region_menu_exit;
 
-// ��ͣ����
+// 锟斤拷停锟斤拷锟斤拷
 RECT region_pause_backgame;
 RECT region_pause_backmenu;
 RECT region_pause_setup;
-// ѡ��ģʽ
+// 选锟斤拷模式
 RECT region_select_mode_normal;
 RECT region_select_mode_challenge;
 RECT region_select_mode_return;
-// �ɾ�
+// 锟缴撅拷
 RECT region_achievement_rtmenu;
 RECT region_achievement_detail;
-// �����Ӽ���ť����
+// 锟斤拷锟斤拷锟接硷拷锟斤拷钮锟斤拷锟斤拷
 RECT region_setting_musicbkup;
 RECT region_setting_musicbkdown;
 RECT region_setting_musiceffup;
 RECT region_setting_musiceffdown;
 
-// ��������
+// 锟斤拷锟斤拷锟斤拷锟斤拷
 RECT region_showus_return;
 
-// ʤ��
+// 胜锟斤拷
 RECT region_win_next;
 RECT region_win_return;
 
 
-// ��¼
+// 锟斤拷录
 RECT region_login_new;
 RECT region_login_delete;
 RECT region_login_return;
 
 
-// ���峡������
+// 锟斤拷锟藉场锟斤拷锟斤拷锟斤拷
 Scene* game_scene = nullptr;
 Scene* menu_scene = nullptr;
 Scene* achievement_scene = nullptr;
@@ -250,25 +250,25 @@ Scene* select_items_scene = nullptr;
 Scene* showdetail_scene = nullptr;
 Scene* login_scene = nullptr;
 
-// ���峡��������
+// 锟斤拷锟藉场锟斤拷锟斤拷锟斤拷锟斤拷
 SceneManager scene_manager;
 
-// ������Ҷ�������
+// 锟斤拷锟斤拷锟斤拷叶锟斤拷锟斤拷锟斤拷锟?
 Animation* animation_player_left = nullptr;
 Animation* animation_player_right = nullptr;
 Animation* animation_player_idle = nullptr;
 Animation* animation_player_fall_idle = nullptr;
 
 
-// ���崢��ƽ̨����ı�
+// 锟斤拷锟藉储锟斤拷平台锟斤拷锟斤拷谋锟?
 std::vector<Platform*> platform_list;
 
-//�ؿ�����
+//锟截匡拷锟斤拷锟斤拷
 struct Map_massage map_massage[11] =
 {
 
-	// �ٶȡ�ͨ�ط�����{AC, WA, NULL, speed, bounce, MLE, TLE, CE}��
-	// {��ϸ�տ������ݡ���ΰ���ҡ�����������һ�Ρ����磡��ʱͣ��}
+	// 锟劫度★拷通锟截凤拷锟斤拷锟斤拷{AC, WA, NULL, speed, bounce, MLE, TLE, CE}锟斤拷
+	// {锟斤拷细锟秸匡拷锟斤拷锟斤拷锟捷★拷锟斤拷伟锟斤拷锟揭★拷锟斤拷锟斤拷锟斤拷锟斤拷锟斤拷一锟轿★拷锟斤拷锟界！锟斤拷时停锟斤拷}
 	{1.0f, 50, {40,20,20,10,10,0,0,0}, {0,0,0,0,0,0} },
 	{1.0f, 80, {40,20,20,10,10,0,0,0}, {0,0,1,0,0,0} },
 	{1.0f, 100, {40,20,10,10,10,10,0,0}, {0,0,1,0,0,0} },
@@ -282,41 +282,41 @@ struct Map_massage map_massage[11] =
 	{1.3f, 2147483647, {35,21,10,6,6,9,9,4}, {0,0,0,0,0,0} }
 };
 
-// ����ͼƬ�زĲ���ʼ��ͼ��
+// 锟斤拷锟斤拷图片锟截材诧拷锟斤拷始锟斤拷图锟斤拷
 void LoadImageAndAtlas()
 {
-	// ���뱳��ͼ
+	// 锟斤拷锟诫背锟斤拷图
 
-	loadimage(&img_menu_background, _T("resources/menu_background.png"));                   // ����˵�����
+	loadimage(&img_menu_background, _T("resources/menu_background.png"));                   // 锟斤拷锟斤拷说锟斤拷锟斤拷锟?
 
-	loadimage(&img_select_mode_background, _T("resources/select_mode_background.png")); 	// ����ѡ��ģʽ����
+	loadimage(&img_select_mode_background, _T("resources/select_mode_background.png")); 	// 锟斤拷锟斤拷选锟斤拷模式锟斤拷锟斤拷
 
-	loadimage(&img_select_level_background, _T("resources/select_level_background.png"));   // ����ѡ��ؿ�����
+	loadimage(&img_select_level_background, _T("resources/select_level_background.png"));   // 锟斤拷锟斤拷选锟斤拷乜锟斤拷锟斤拷锟?
 
-	loadimage(&img_game_background_1, _T("resources/game_background_1.png"));               // ������ͨ��Ϸ����
-	loadimage(&img_game_background_2, _T("resources/game_background_2.png"));               // ������ͨ��Ϸ����
+	loadimage(&img_game_background_1, _T("resources/game_background_1.png"));               // 锟斤拷锟斤拷锟斤拷通锟斤拷戏锟斤拷锟斤拷
+	loadimage(&img_game_background_2, _T("resources/game_background_2.png"));               // 锟斤拷锟斤拷锟斤拷通锟斤拷戏锟斤拷锟斤拷
 
-	loadimage(&img_death_background, _T("resources/game_over.png"));                        // ������������
+	loadimage(&img_death_background, _T("resources/game_over.png"));                        // 锟斤拷锟斤拷锟斤拷锟斤拷锟斤拷锟斤拷
 
-	loadimage(&img_achievement_background, _T("resources/achievement_background.png"));		// ����ɾͱ���
+	loadimage(&img_achievement_background, _T("resources/achievement_background.png"));		// 锟斤拷锟斤拷删捅锟斤拷锟?
 
-	loadimage(&img_win_background, _T("resources/ending_1.png"));               	        // ����ʤ������
+	loadimage(&img_win_background, _T("resources/ending_1.png"));               	        // 锟斤拷锟斤拷胜锟斤拷锟斤拷锟斤拷
 
-	loadimage(&img_detail_background, _T("resources/detail_scene_background.jpg"));         // ������Ϸ˵������ͼ
+	loadimage(&img_detail_background, _T("resources/detail_scene_background.jpg"));         // 锟斤拷锟斤拷锟斤拷戏说锟斤拷锟斤拷锟斤拷图
 
-	loadimage(&img_ending_detail, _T("resources/ending_1.png"), 190, 190, false);           // ������Ϸʤ������
+	loadimage(&img_ending_detail, _T("resources/ending_1.png"), 190, 190, false);           // 锟斤拷锟斤拷锟斤拷戏胜锟斤拷锟斤拷锟斤拷
 
-	loadimage(&img_death_detail, _T("resources/game_over.png"), 190, 190, false);           // ������Ϸʧ�ܱ���
+	loadimage(&img_death_detail, _T("resources/game_over.png"), 190, 190, false);           // 锟斤拷锟斤拷锟斤拷戏失锟杰憋拷锟斤拷
 
-	loadimage(&img_rank_background, _T("resources/rank_scene_background.png"));             // �������а񱳾�
+	loadimage(&img_rank_background, _T("resources/rank_scene_background.png"));             // 锟斤拷锟斤拷锟斤拷锟叫榜背撅拷
 
-	loadimage(&img_set_up_background, _T("resources/setup_background.png"), 700, 700);      // �������ý��汳��
+	loadimage(&img_set_up_background, _T("resources/setup_background.png"), 700, 700);      // 锟斤拷锟斤拷锟斤拷锟矫斤拷锟芥背锟斤拷
 
-	loadimage(&img_pause_background, _T("resources/pause_background.png"), 700, 700);       // ������ͣ���汳��
+	loadimage(&img_pause_background, _T("resources/pause_background.png"), 700, 700);       // 锟斤拷锟斤拷锟斤拷停锟斤拷锟芥背锟斤拷
 
-	loadimage(&img_login_background, _T("resources/login_background.png"), 700, 700);       // �����¼login���汳��
+	loadimage(&img_login_background, _T("resources/login_background.png"), 700, 700);       // 锟斤拷锟斤拷锟铰糽ogin锟斤拷锟芥背锟斤拷
 
-	// ����ɾ�ͼƬ
+	// 锟斤拷锟斤拷删锟酵计?
 	for (int i = 0;i < 20;i++)
 	{
 		TCHAR path_file[256];
@@ -325,12 +325,12 @@ void LoadImageAndAtlas()
 		loadimage(&img_achievement[i], path_file, 150, 150);
 	}
 
-	// ���Ĭ��ͼƬ
+	// 锟斤拷锟侥拷锟酵计?
 	loadimage(&img_player_idle, _T("resources/player_idle_1.png"), PLAYER_WIDTH, PLAYER_HEIGHT);
-	// ���Ѫ��ͼƬ
+	// 锟斤拷锟窖拷锟酵计?
 	loadimage(&img_player_health, _T("resources/player_health.png"), 16, 16);
 
-	// ����ͼƬ
+	// 锟斤拷锟斤拷图片
 	loadimage(&image_item_carefully_BBQ, _T("resources/image_item_carefully_BBQ.png"), 100, 100);
 	loadimage(&image_item_ctrl_Z, _T("resources/image_item_ctrl_Z.png"), 100, 100);
 	loadimage(&image_item_helpme_awei, _T("resources/image_item_helpme_awei.png"), 100, 100);
@@ -341,20 +341,20 @@ void LoadImageAndAtlas()
 
 	loadimage(&select_items_yes, _T("resources/select_items_yes.png"), 100, 100);
 
-	// �������ͼ��
+	// 锟斤拷锟斤拷锟斤拷锟酵硷拷锟?
 
 	atlas_player_left.LoadFromFile(_T("resources/left_walk_%d.png"), 6, 0);
-	// �������ͼ��
+	// 锟斤拷锟斤拷锟斤拷锟酵硷拷锟?
 	FlipAtlas(atlas_player_left, atlas_player_right);
-	// �����׹ͼ��
+	// 锟斤拷锟斤拷锟阶雇硷拷锟?
 
 	atlas_player_fall_idle.LoadFromFile(_T("resources/idle_fall_%d.png"), 5, 0);
 
-	// CGͼ��
+	// CG图锟斤拷
 
 	atlas_CG.LoadFromFile(_T("resources/cg_%d.png"), 12, 1);
 
-	// ƽ̨ͼƬ
+	// 平台图片
 	loadimage(&img_NULL_platform, _T("resources/NULL.png"), PLATFORM_WIDTH, PLATFORM_HEIGHT);
 	loadimage(&img_AC_platform, _T("resources/AC.png"), PLATFORM_WIDTH, PLATFORM_HEIGHT);
 	loadimage(&img_WA_platform, _T("resources/WA.png"), PLATFORM_WIDTH, PLATFORM_HEIGHT);
@@ -365,165 +365,165 @@ void LoadImageAndAtlas()
 	loadimage(&img_MLE_platform, _T("resources/MLE.png"), PLATFORM_WIDTH, PLATFORM_HEIGHT);
 }
 
-// ���밴ť�زĲ���ʼ��
+// 锟斤拷锟诫按钮锟截材诧拷锟斤拷始锟斤拷
 void LoadButton()
 {
-	// �˵���ť
+	// 锟剿碉拷锟斤拷钮
 	const int MENU_BUTTON_WIDTH = 115;
 	const int MENU_BUTTON_HEIGHT = 45;
 
-	// ����start_game(��ʼ��Ϸ)�����زĲ��������䷶Χ
+	// 锟斤拷锟斤拷start_game(锟斤拷始锟斤拷戏)锟斤拷锟斤拷锟截材诧拷锟斤拷锟斤拷锟斤拷锟戒范围
 	region_menu_start.left = 200;
 	region_menu_start.right = region_menu_start.left + MENU_BUTTON_WIDTH;
 	region_menu_start.top = 210;
 	region_menu_start.bottom = region_menu_start.top + MENU_BUTTON_HEIGHT;
 
-	// �����ز�
+	// 锟斤拷锟斤拷锟截诧拷
 	btn_menu_start = new MenuStartButton(region_menu_start,
 		_T("resources/menu_start_game_idle.png"), _T("resources/menu_start_game_hovered.png"), _T("resources/menu_start_game_hovered.png"), MENU_BUTTON_WIDTH, MENU_BUTTON_HEIGHT);
 
 
-	// ����show_detail(��Ϸ˵��)�����زĲ��������䷶Χ
+	// 锟斤拷锟斤拷show_detail(锟斤拷戏说锟斤拷)锟斤拷锟斤拷锟截材诧拷锟斤拷锟斤拷锟斤拷锟戒范围
 	region_menu_show_detail.left = 200;
 	region_menu_show_detail.right = region_menu_show_detail.left + MENU_BUTTON_WIDTH;
 	region_menu_show_detail.top = 280;
 	region_menu_show_detail.bottom = region_menu_show_detail.top + MENU_BUTTON_HEIGHT;
 
-	// �����ز�
+	// 锟斤拷锟斤拷锟截诧拷
 	btn_menu_show_detail = new MenuShowDetailButton(region_menu_show_detail,
 		_T("resources/menu_show_detail_idle.png"), _T("resources/menu_show_detail_hovered.png"), _T("resources/menu_show_detail_hovered.png"), MENU_BUTTON_WIDTH, MENU_BUTTON_HEIGHT);
 
 
-	// ����setup(��Ϸ����)�����زĲ��������䷶Χ
+	// 锟斤拷锟斤拷setup(锟斤拷戏锟斤拷锟斤拷)锟斤拷锟斤拷锟截材诧拷锟斤拷锟斤拷锟斤拷锟戒范围
 	region_menu_setup.left = 200;
 	region_menu_setup.right = region_menu_setup.left + MENU_BUTTON_WIDTH;
 	region_menu_setup.top = 350;
 	region_menu_setup.bottom = region_menu_setup.top + MENU_BUTTON_HEIGHT;
 
-	// �����ز�
+	// 锟斤拷锟斤拷锟截诧拷
 	btn_menu_setup = new MenuSetUpButton(region_menu_setup,
 		_T("resources/menu_setup_idle.png"), _T("resources/menu_setup_hovered.png"), _T("resources/menu_setup_hovered.png"), MENU_BUTTON_WIDTH, MENU_BUTTON_HEIGHT);
 
 
-	// ����rank(���а�)�����زĲ��������䷶Χ
+	// 锟斤拷锟斤拷rank(锟斤拷锟叫帮拷)锟斤拷锟斤拷锟截材诧拷锟斤拷锟斤拷锟斤拷锟戒范围
 	region_menu_rank.left = 370;
 	region_menu_rank.right = region_menu_rank.left + MENU_BUTTON_WIDTH;
 	region_menu_rank.top = 210;
 	region_menu_rank.bottom = region_menu_rank.top + MENU_BUTTON_HEIGHT;
 
-	// �����ز�
+	// 锟斤拷锟斤拷锟截诧拷
 	btn_menu_rank = new MenuRankButton(region_menu_rank,
-		_T("resources/menu_rank_idle.png"), _T("resources/menu_rank_hovered.png"), _T("menu_rank_hovered.png"), MENU_BUTTON_WIDTH, MENU_BUTTON_HEIGHT);
+		_T("resources/menu_rank_idle.png"), _T("resources/menu_rank_hovered.png"), _T("resources/menu_rank_hovered.png"), MENU_BUTTON_WIDTH, MENU_BUTTON_HEIGHT);
 
 
-	// ����achievement(�ɾ�)�����زĲ��������䷶Χ
+	// 锟斤拷锟斤拷achievement(锟缴撅拷)锟斤拷锟斤拷锟截材诧拷锟斤拷锟斤拷锟斤拷锟戒范围
 	region_menu_achievement.left = 370;
 	region_menu_achievement.right = region_menu_achievement.left + MENU_BUTTON_WIDTH;
 	region_menu_achievement.top = 280;
 	region_menu_achievement.bottom = region_menu_achievement.top + MENU_BUTTON_HEIGHT;
 
-	// �����ز�
+	// 锟斤拷锟斤拷锟截诧拷
 	btn_menu_achievement = new MenuAchievementButton(region_menu_achievement,
 		_T("resources/menu_achievement_idle.png"), _T("resources/menu_achievement_hovered.png"), _T("resources/menu_achievement_hovered.png"), MENU_BUTTON_WIDTH, MENU_BUTTON_HEIGHT);
 
 
-	// ����exit(�˳���Ϸ)�����زĲ��������䷶Χ
+	// 锟斤拷锟斤拷exit(锟剿筹拷锟斤拷戏)锟斤拷锟斤拷锟截材诧拷锟斤拷锟斤拷锟斤拷锟戒范围
 	region_menu_exit.left = 370;
 	region_menu_exit.right = region_menu_exit.left + MENU_BUTTON_WIDTH;
 	region_menu_exit.top = 350;
 	region_menu_exit.bottom = region_menu_exit.top + MENU_BUTTON_HEIGHT;
 
-	// �����ز�
+	// 锟斤拷锟斤拷锟截诧拷
 	btn_menu_exit = new MenuExitButton(region_menu_exit,
 		_T("resources/menu_exit_idle.png"), _T("resources/menu_exit_hovered.png"), _T("resources/menu_exit_hovered.png"), MENU_BUTTON_WIDTH, MENU_BUTTON_HEIGHT);
 
 	//--------------------------------------------------------------------------------------------------------------------------
 
-	// ѡ��ģʽ��ť
+	// 选锟斤拷模式锟斤拷钮
 	const int SELECT_MODE_BUTTON_WIDTH = 155;
 	const int SELECT_MODE_BUTTON_HEIGHT = 60;
 
-	// ����normal(��ͨģʽ)�����زĲ��������䷶Χ
+	// 锟斤拷锟斤拷normal(锟斤拷通模式)锟斤拷锟斤拷锟截材诧拷锟斤拷锟斤拷锟斤拷锟戒范围
 	region_select_mode_normal.left = 260;
 	region_select_mode_normal.right = region_select_mode_normal.left + SELECT_MODE_BUTTON_WIDTH;
 	region_select_mode_normal.top = 190;
 	region_select_mode_normal.bottom = region_select_mode_normal.top + SELECT_MODE_BUTTON_HEIGHT;
 
-	// �����ز�
+	// 锟斤拷锟斤拷锟截诧拷
 	btn_select_mode_normal = new SelectModeNormalButton(region_select_mode_normal,
 		_T("resources/select_mode_normal_idle.png"), _T("resources/select_mode_normal_hovered.png"), _T("resources/select_mode_normal_hovered.png"), SELECT_MODE_BUTTON_WIDTH, SELECT_MODE_BUTTON_HEIGHT);
 
-	// ����challenge(��սģʽ)�����زĲ��������䷶Χ
+	// 锟斤拷锟斤拷challenge(锟斤拷战模式)锟斤拷锟斤拷锟截材诧拷锟斤拷锟斤拷锟斤拷锟戒范围
 	region_select_mode_challenge.left = 260;
 	region_select_mode_challenge.right = region_select_mode_challenge.left + SELECT_MODE_BUTTON_WIDTH;
 	region_select_mode_challenge.top = 280;
 	region_select_mode_challenge.bottom = region_select_mode_challenge.top + SELECT_MODE_BUTTON_HEIGHT;
 
-	// �����ز�
+	// 锟斤拷锟斤拷锟截诧拷
 	btn_select_mode_challenge = new SelectModeChallengeButton(region_select_mode_challenge,
 		_T("resources/select_mode_challenge_idle.png"), _T("resources/select_mode_challenge_hovered.png"), _T("resources/select_mode_challenge_hovered.png"), SELECT_MODE_BUTTON_WIDTH, SELECT_MODE_BUTTON_HEIGHT);
 
 
-	// ����return(���ز˵�)�����زĲ��������䷶Χ
+	// 锟斤拷锟斤拷return(锟斤拷锟截菜碉拷)锟斤拷锟斤拷锟截材诧拷锟斤拷锟斤拷锟斤拷锟戒范围
 	region_select_mode_return.left = 260;
 	region_select_mode_return.right = region_select_mode_return.left + SELECT_MODE_BUTTON_WIDTH;
 	region_select_mode_return.top = 370;
 	region_select_mode_return.bottom = region_select_mode_return.top + SELECT_MODE_BUTTON_HEIGHT;
 
-	// �����ز�
+	// 锟斤拷锟斤拷锟截诧拷
 	btn_select_mode_return = new SelectModeReturnButton(region_select_mode_return,
 		_T("resources/select_mode_return_idle.png"), _T("resources/select_mode_return_hovered.png"), _T("resources/select_mode_return_hovered.png"), SELECT_MODE_BUTTON_WIDTH, SELECT_MODE_BUTTON_HEIGHT);
 
 	//--------------------------------------------------------------------------------------------------------------------------
 
-	// �������ǰ�ť
+	// 锟斤拷锟斤拷锟斤拷锟角帮拷钮
 	const int SHOWUS_BUTTON_WIDTH = 155;
 	const int SHOWUS_BUTTON_HEIGHT = 60;
 
-	// ����showus_return�����زĲ��������䷶Χ
+	// 锟斤拷锟斤拷showus_return锟斤拷锟斤拷锟截材诧拷锟斤拷锟斤拷锟斤拷锟戒范围
 	region_showus_return.left = 520;
 	region_showus_return.right = region_showus_return.left + SHOWUS_BUTTON_WIDTH;
 	region_showus_return.top = 600;
 	region_showus_return.bottom = region_showus_return.top + SHOWUS_BUTTON_HEIGHT;
 
-	// �����ز�
+	// 锟斤拷锟斤拷锟截诧拷
 	btn_showus_return = new ShowUsButton(region_showus_return,
 		_T("resources/select_mode_return_idle.png"), _T("resources/select_mode_return_hovered.png"), _T("resources/select_mode_return_hovered.png"), SHOWUS_BUTTON_WIDTH, SHOWUS_BUTTON_HEIGHT);
 
 	//--------------------------------------------------------------------------------------------------------------------------
 
 
-	// ʤ����ť
+	// 胜锟斤拷锟斤拷钮
 	const int WIN_BUTTON_WIDTH = 155;
 	const int WIN_BUTTON_HEIGHT = 60;
 
-	// ����win_return�����زĲ��������䷶Χ
+	// 锟斤拷锟斤拷win_return锟斤拷锟斤拷锟截材诧拷锟斤拷锟斤拷锟斤拷锟戒范围
 	region_win_return.left = 155;
 	region_win_return.right = region_win_return.left + WIN_BUTTON_WIDTH;
 	region_win_return.top = 450;
 	region_win_return.bottom = region_win_return.top + WIN_BUTTON_HEIGHT;
 
-	// �����ز�
+	// 锟斤拷锟斤拷锟截诧拷
 	btn_win_return = new WinReturnButton(region_win_return,
 		_T("resources/select_mode_return_idle.png"), _T("resources/select_mode_return_hovered.png"), _T("resources/select_mode_return_hovered.png"), WIN_BUTTON_WIDTH, WIN_BUTTON_HEIGHT);
 
-	// ����win_next�����زĲ��������䷶Χ
+	// 锟斤拷锟斤拷win_next锟斤拷锟斤拷锟截材诧拷锟斤拷锟斤拷锟斤拷锟戒范围
 	region_win_next.left = 390;
 	region_win_next.right = region_win_next.left + WIN_BUTTON_WIDTH;
 	region_win_next.top = 450;
 	region_win_next.bottom = region_win_next.top + WIN_BUTTON_HEIGHT;
 
-	// �����ز�
+	// 锟斤拷锟斤拷锟截诧拷
 	btn_win_next = new WinNextButton(region_win_next,
 		_T("resources/select_mode_normal_idle.png"), _T("resources/select_mode_normal_hovered.png"), _T("resources/select_mode_normal_hovered.png"), WIN_BUTTON_WIDTH, WIN_BUTTON_HEIGHT);
 
 
 	//---------------------------------------------------------------------------------------------
 
-	// ���������Ӽ���ť�ز�
+	// 锟斤拷锟斤拷锟斤拷锟斤拷锟接硷拷锟斤拷钮锟截诧拷
 
 
-	// ������ť��С����
+	// 锟斤拷锟斤拷锟斤拷钮锟斤拷小锟斤拷锟斤拷
 	const int MUSIC_SET_BUTTON_WIDTH = 55;
 	const int MUSIC_SET_BUTTON_HEIGHT = 45;
 
@@ -543,14 +543,14 @@ void LoadButton()
 	btn_musicbkdown = new MusicBKDown(region_setting_musicbkdown,
 		_T("resources/musicdown_idle.png"), _T("resources/musicdown_hovered.png"), _T("resources/musicdown_hovered.png"), MUSIC_SET_BUTTON_WIDTH, MUSIC_SET_BUTTON_HEIGHT);
 
-	// ��Ч�Ӽ�
+	// 锟斤拷效锟接硷拷
 	region_setting_musiceffup.left = 540;
 	region_setting_musiceffup.right = region_setting_musiceffup.left + MUSIC_SET_BUTTON_WIDTH;
 	region_setting_musiceffup.top = 390;
 	region_setting_musiceffup.bottom = region_setting_musiceffup.top + MUSIC_SET_BUTTON_HEIGHT;
 
 	btn_musiceffup = new MusicEFUP(region_setting_musiceffup,
-		_T("resources/musicup_idle.png"), _T("resources/musicup_hovered.png"), _T("resources/musicup_hovereded.png"), MUSIC_SET_BUTTON_WIDTH, MUSIC_SET_BUTTON_HEIGHT);
+		_T("resources/musicup_idle.png"), _T("resources/musicup_hovered.png"), _T("resources/musicup_hovered.png"), MUSIC_SET_BUTTON_WIDTH, MUSIC_SET_BUTTON_HEIGHT);
 
 	region_setting_musiceffdown.left = 600;
 	region_setting_musiceffdown.right = region_setting_musiceffdown.left + MUSIC_SET_BUTTON_WIDTH;
@@ -563,49 +563,49 @@ void LoadButton()
 	//----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 
-	// ��ͣ���水ť
+	// 锟斤拷停锟斤拷锟芥按钮
 	const int PAUSE_MODE_BUTTON_WIDTH = 155;
 	const int PAUSE_MODE_BUTTON_HEIGHT = 60;
 
-	// ���÷�����Ϸ��ť��Χ
-	// ���÷�����Ϸ��ť��Χ
+	// 锟斤拷锟矫凤拷锟斤拷锟斤拷戏锟斤拷钮锟斤拷围
+	// 锟斤拷锟矫凤拷锟斤拷锟斤拷戏锟斤拷钮锟斤拷围
 	region_pause_backgame.left = 260;
 	region_pause_backgame.right = region_pause_backgame.left + PAUSE_MODE_BUTTON_WIDTH;
 	region_pause_backgame.top = 190;
 	region_pause_backgame.bottom = region_pause_backgame.top + PAUSE_MODE_BUTTON_HEIGHT;
 
-	// �����ز�
+	// 锟斤拷锟斤拷锟截诧拷
 	btn_pause_backgame = new PauseBackGameButton(region_pause_backgame,
 		_T("resources/pause_backgame_idle.png"), _T("resources/pause_backgame_hovered.png"), _T("resources/pause_backgame_hovered.png"), PAUSE_MODE_BUTTON_WIDTH, PAUSE_MODE_BUTTON_HEIGHT);
 
-	// ���÷��ز˵�����
+	// 锟斤拷锟矫凤拷锟截菜碉拷锟斤拷锟斤拷
 	region_pause_backmenu.left = 260;
 	region_pause_backmenu.right = region_pause_backmenu.left + PAUSE_MODE_BUTTON_WIDTH;
 	region_pause_backmenu.top = 280;
 	region_pause_backmenu.bottom = region_pause_backmenu.top + PAUSE_MODE_BUTTON_HEIGHT;
 
-	// �����ز�
+	// 锟斤拷锟斤拷锟截诧拷
 	btn_pause_backmenu = new PauseBackMenuButton(region_pause_backmenu,
 		_T("resources/select_mode_return_idle.png"), _T("resources/select_mode_return_hovered.png"), _T("resources/select_mode_return_hovered.png"), PAUSE_MODE_BUTTON_WIDTH, PAUSE_MODE_BUTTON_HEIGHT);
 
-	// �������ð�ť
+	// 锟斤拷锟斤拷锟斤拷锟矫帮拷钮
 	region_pause_setup.left = 260;
 	region_pause_setup.right = region_pause_setup.left + PAUSE_MODE_BUTTON_WIDTH;
 	region_pause_setup.top = 370;
 	region_pause_setup.bottom = region_pause_setup.top + PAUSE_MODE_BUTTON_HEIGHT;
 
-	// �����ز�
+	// 锟斤拷锟斤拷锟截诧拷
 	btn_pause_setup = new PauseSetUpButton(region_pause_setup,
 		_T("resources/menu_setup_idle.png"), _T("resources/menu_setup_hovered.png"), _T("resources/menu_setup_hovered.png"), PAUSE_MODE_BUTTON_WIDTH, PAUSE_MODE_BUTTON_HEIGHT);
 
 	//--------------------------------------------------------------------------------------------------------------------------
 
-	// �ɾ�ģʽ��ť
+	// 锟缴撅拷模式锟斤拷钮
 	const int ACHIEVEMENT_MODE_BUTTON_WIDTH = 130;
 	const int ACHIEVEMENT_MODE_BUTTON_HEIGHT = 50;
 
 
-	// ����rtmenu(���ز˵�)�����زĲ��������䷶Χ
+	// 锟斤拷锟斤拷rtmenu(锟斤拷锟截菜碉拷)锟斤拷锟斤拷锟截材诧拷锟斤拷锟斤拷锟斤拷锟戒范围
 
 	region_achievement_rtmenu.left = 470;
 	region_achievement_rtmenu.right = region_achievement_rtmenu.left + ACHIEVEMENT_MODE_BUTTON_WIDTH;
@@ -614,7 +614,7 @@ void LoadButton()
 	region_achievement_rtmenu.bottom = region_achievement_rtmenu.top + ACHIEVEMENT_MODE_BUTTON_HEIGHT;
 
 
-	// �����ز�
+	// 锟斤拷锟斤拷锟截诧拷
 
 	btn_achievement_rtmenu = new AchievementReturnMenuButton(region_achievement_rtmenu,
 		_T("resources/select_mode_return_idle.png"), _T("resources/select_mode_return_hovered.png"), _T("resources/select_mode_return_hovered.png"), SELECT_MODE_BUTTON_WIDTH, SELECT_MODE_BUTTON_HEIGHT);
@@ -622,92 +622,92 @@ void LoadButton()
 
 	//--------------------------------------------------------------------------------------------------------------------------
 
-	// ��¼���水ťlogin
+	// 锟斤拷录锟斤拷锟芥按钮login
 	const int LOGIN_BUTTON_WIDTH = 130;
 	const int LOGIN_BUTTON_HEIGHT = 50;
 
 
-	// �����½��浵�����زĲ��������䷶Χ
+	// 锟斤拷锟斤拷锟铰斤拷锟芥档锟斤拷锟斤拷锟截材诧拷锟斤拷锟斤拷锟斤拷锟戒范围
 	region_login_new.left = 85;
 	region_login_new.right = region_login_new.left + ACHIEVEMENT_MODE_BUTTON_WIDTH;
 	region_login_new.top = 480;
 	region_login_new.bottom = region_login_new.top + ACHIEVEMENT_MODE_BUTTON_HEIGHT;
 
-	// �����ز�
+	// 锟斤拷锟斤拷锟截诧拷
 	btn_login_new = new LoginNewButton(region_login_new,
 		_T("resources/login_new_archive_idle.png"), _T("resources/login_new_archive_hovered.png"), _T("resources/login_new_archive_hovered.png"), LOGIN_BUTTON_WIDTH, LOGIN_BUTTON_HEIGHT);
 
 
-	// ����ɾ���浵�����زĲ��������䷶Χ
+	// 锟斤拷锟斤拷删锟斤拷锟芥档锟斤拷锟斤拷锟截材诧拷锟斤拷锟斤拷锟斤拷锟戒范围
 	region_login_delete.left = 290;
 	region_login_delete.right = region_login_delete.left + ACHIEVEMENT_MODE_BUTTON_WIDTH;
 	region_login_delete.top = 480;
 	region_login_delete.bottom = region_login_delete.top + ACHIEVEMENT_MODE_BUTTON_HEIGHT;
 
-	// �����ز�
+	// 锟斤拷锟斤拷锟截诧拷
 	btn_login_delete = new LoginDeleteButton(region_login_delete,
 		_T("resources/login_delete_archive_idle.png"), _T("resources/login_delete_archive_hovered.png"), _T("resources/login_delete_archive_hovered.png"), LOGIN_BUTTON_WIDTH, LOGIN_BUTTON_HEIGHT);
 
-	// ���뷵�ز˵������زĲ��������䷶Χ
+	// 锟斤拷锟诫返锟截菜碉拷锟斤拷锟斤拷锟截材诧拷锟斤拷锟斤拷锟斤拷锟戒范围
 	region_login_return.left = 505;
 	region_login_return.right = region_login_return.left + ACHIEVEMENT_MODE_BUTTON_WIDTH;
 	region_login_return.top = 480;
 	region_login_return.bottom = region_login_return.top + ACHIEVEMENT_MODE_BUTTON_HEIGHT;
 
-	// �����ز�
+	// 锟斤拷锟斤拷锟截诧拷
 	btn_login_return = new LoginReturnButton(region_login_return,
 		_T("resources/select_mode_return_idle.png"), _T("resources/select_mode_return_hovered.png"), _T("resources/select_mode_return_hovered.png"), LOGIN_BUTTON_WIDTH, LOGIN_BUTTON_HEIGHT);
 }
 
 
-// ��������
+// 锟斤拷锟斤拷锟斤拷锟斤拷
 void LoadMusic()
 {
-	// CG����
+	// CG锟斤拷锟斤拷
 	mciSendString(_T("open resources/cg.MP3 alias cg"), NULL, 0, NULL);
 
-	// �˵�����
+	// 锟剿碉拷锟斤拷锟斤拷
 	mciSendString(_T("open resources/bgm_menu_1.MP3 alias bgm_menu_1"), NULL, 0, NULL);
 	mciSendString(L"setaudio bgm_menu_1 volume to 500", NULL, 0, NULL);
 
-	// ��ͨģʽ
+	// 锟斤拷通模式
 	mciSendString(_T("open resources/bgm_normal_1.MP3 alias bgm_normal_1"), NULL, 0, NULL);
 	mciSendString(L"setaudio bgm_normal_1 volume to 500", NULL, 0, NULL);
 
-	// ���cg����
+	// 锟斤拷锟絚g锟斤拷锟斤拷
 	mciSendString(_T("open resources/bgm_ending_1.MP3 alias bgm_ending_1"), NULL, 0, NULL);
 
-	// ��սģʽ
+	// 锟斤拷战模式
 	mciSendString(_T("open resources/bgm_challenge_1.MP3 alias bgm_challenge_1"), NULL, 0, NULL);
 	mciSendString(L"setaudio bgm_challenge_1 volume to 500", NULL, 0, NULL);
 
-	// ��Ч
-	mciSendString(_T("open resources/������.MP3"), NULL, 0, NULL);
-	mciSendString(_T("open resources/����.mp3"), NULL, 0, NULL);
-	mciSendString(_T("open resources/��Ѫ��Ч.mp3"), NULL, 0, NULL);
-	mciSendString(_T("open resources/����.mp3"), NULL, 0, NULL);
-	mciSendString(_T("open resources/ʤ��.mp3"), NULL, 0, NULL);
-	mciSendString(_T("open resources/����.mp3"), NULL, 0, NULL);
-	mciSendString(_T("open resources/�ٶȼ���.mp3"), NULL, 0, NULL);
+	// 锟斤拷效
+	mciSendString(_T("open resources/锟斤拷锟斤拷锟斤拷.MP3"), NULL, 0, NULL);
+	mciSendString(_T("open resources/锟斤拷锟斤拷.mp3"), NULL, 0, NULL);
+	mciSendString(_T("open resources/锟斤拷血锟斤拷效.mp3"), NULL, 0, NULL);
+	mciSendString(_T("open resources/锟斤拷锟斤拷.mp3"), NULL, 0, NULL);
+	mciSendString(_T("open resources/胜锟斤拷.mp3"), NULL, 0, NULL);
+	mciSendString(_T("open resources/锟斤拷锟斤拷.mp3"), NULL, 0, NULL);
+	mciSendString(_T("open resources/锟劫度硷拷锟斤拷.mp3"), NULL, 0, NULL);
 
-	mciSendString(_T("open resources/��Ծ��Ч.mp3"), NULL, 0, NULL);
-	mciSendString(_T("setaudio resources/��Ծ��Ч.mp3 volume to 200"), NULL, 0, NULL);
+	mciSendString(_T("open resources/锟斤拷跃锟斤拷效.mp3"), NULL, 0, NULL);
+	mciSendString(_T("setaudio resources/锟斤拷跃锟斤拷效.mp3 volume to 200"), NULL, 0, NULL);
 
-	mciSendString(_T("open resources/ͨ����Ч.mp3"), NULL, 0, NULL);
-	mciSendString(_T("open resources/�Ⱦ���.mp3"), NULL, 0, NULL);
+	mciSendString(_T("open resources/通锟斤拷锟斤拷效.mp3"), NULL, 0, NULL);
+	mciSendString(_T("open resources/锟饺撅拷锟斤拷.mp3"), NULL, 0, NULL);
 	mciSendString(_T("open resources/ctrlz.MP3"), NULL, 0, NULL);
-	mciSendString(_T("open resources/DIOʱͣ.mp3"), NULL, 0, NULL);
+	mciSendString(_T("open resources/DIO时停.mp3"), NULL, 0, NULL);
 
-	mciSendString(_T("open resources/Ac��Ч.mp3"), NULL, 0, NULL);
-	mciSendString(_T("setaudio resources/Ac��Ч.mp3 volume to 100"), NULL, 0, NULL);
+	mciSendString(_T("open resources/Ac锟斤拷效.mp3"), NULL, 0, NULL);
+	mciSendString(_T("setaudio resources/Ac锟斤拷效.mp3 volume to 100"), NULL, 0, NULL);
 
-	mciSendString(_T("open resources/����.mp3"), NULL, 0, NULL);
+	mciSendString(_T("open resources/锟斤拷锟斤拷.mp3"), NULL, 0, NULL);
 
 }
 
 void LoadGameResources()
 {
-	// ����������Դ
+	// 锟斤拷锟斤拷锟斤拷锟斤拷锟斤拷源
 	AddFontResourceEx(_T("resources/IPix.ttf"), FR_PRIVATE, NULL);
 
 	game_scene = new GameScene();
@@ -738,7 +738,7 @@ void LoadGameResources()
 
 	LoadMusic();
 
-	// Ϊ��������ͼ����Դ
+	// 为锟斤拷锟斤拷锟斤拷锟斤拷图锟斤拷锟斤拷源
 	animation_player_left->SetAtlas(&atlas_player_left);
 	animation_player_right->SetAtlas(&atlas_player_right);
 	animation_player_fall_idle->SetAtlas(&atlas_player_fall_idle);

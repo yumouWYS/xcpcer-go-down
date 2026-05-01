@@ -1,4 +1,4 @@
-#include "player.h"
+ï»¿#include "player.h"
 #include "../platform/platform/platform.h"
 #pragma warning(disable:28159)
 
@@ -52,9 +52,9 @@ void Player::OnUpdate()
 {
 	DWORD start_time = GetTickCount();
 
-	// ¼ì²âÅö×²
+	// æ£€æµ‹ç¢°æ’
 	bool flag = false;
-	//Èç¹û½ÅÏÂÓĞÆ½Ì¨ÔòÖ»¼ì²âÊÇ·ñÀë¿ªÁË½ÅÏÂµÄÆ½Ì¨
+	//å¦‚æœè„šä¸‹æœ‰å¹³å°åˆ™åªæ£€æµ‹æ˜¯å¦ç¦»å¼€äº†è„šä¸‹çš„å¹³å°
 	if (down_platform != nullptr)
 	{
 		if (down_platform->CheckLeave(this))
@@ -68,7 +68,7 @@ void Player::OnUpdate()
 			down_platform->PlatformChange(this);
 		}
 	}
-	else//Èç¹ûÃ»ÓĞÔò±éÀú
+	else//å¦‚æœæ²¡æœ‰åˆ™éå†
 	{
 		for (Platform* platform : platform_list)
 		{
@@ -80,7 +80,7 @@ void Player::OnUpdate()
 		}
 	}
 
-	// ¸üĞÂÍæ¼ÒÎ»ÖÃ
+	// æ›´æ–°ç©å®¶ä½ç½®
 	UpdatePosition();
 
 	DWORD end_time = GetTickCount();
@@ -88,11 +88,11 @@ void Player::OnUpdate()
 	if (delta_time < 1000 / 144)
 		Sleep(1000 / 144 - delta_time);
 
-	// ¸üĞÂäÖÈ¾Î»ÖÃ
+	// æ›´æ–°æ¸²æŸ“ä½ç½®
 	render_position.x = (int)position.x - 20;
 	render_position.y = (int)position.y - 20;
 
-	// ¸üĞÂ¶¯»­
+	// æ›´æ–°åŠ¨ç”»
 	if (current_animation)
 	{
 		current_animation->OnUpDate(delta);
@@ -103,18 +103,18 @@ void Player::OnUpdate()
 
 void Player::OnDraw()
 {
-	// Èç¹ûÓĞ¶¯»­Ôò²¥·Å¶¯»­
+	// å¦‚æœæœ‰åŠ¨ç”»åˆ™æ’­æ”¾åŠ¨ç”»
 	if (current_animation)
 	{
 		current_animation->OnDraw((int)render_position.x, (int)render_position.y);
 	}
-	// Èç¹ûÃ»ÓĞ¶¯»­,Ôò·ÅÄ¬ÈÏÍ¼Æ¬
+	// å¦‚æœæ²¡æœ‰åŠ¨ç”»,åˆ™æ”¾é»˜è®¤å›¾ç‰‡
 	else
 	{
 		PutImage((int)render_position.x, (int)render_position.y, &img_player_idle);
 	}
 
-	// »æÖÆÑªÁ¿
+	// ç»˜åˆ¶è¡€é‡
 	if (health > 12)
 	{
 		health = 12;
@@ -138,7 +138,7 @@ void Player::OnDraw()
 		}
 	}
 
-	// µ÷ÊÔ¸¨ÖúÏß
+	// è°ƒè¯•è¾…åŠ©çº¿
 	if (is_debug)
 	{
 		setlinecolor(RGB(0, 255, 0));
@@ -176,7 +176,7 @@ void Player::OnInput(const ExMessage& msg)
 			is_right_key_down = true;
 			break;
 		case ' ':
-			if (is_on_platform)//ÖØÖÃÌøÔ¾Ê±¼ä
+			if (is_on_platform)//é‡ç½®è·³è·ƒæ—¶é—´
 			{
 				is_jumping = true;
 				jumping_time = 30;
@@ -211,12 +211,12 @@ void Player::SetPosition(int x, int y)
 
 void Player::UpdatePosition()
 {
-	// ÅĞ¶ÏÍæ¼Ò·½Ïò
+	// åˆ¤æ–­ç©å®¶æ–¹å‘
 	int direction = is_right_key_down - is_left_key_down;
 
-	// Èç¹ûdirection>0,Ôò·½ÏòÎªÓÒ
-	// Èç¹ûdirection<0,Ôò·½ÏòÎª×ó
-	// Èç¹ûdirection=0,ÔòÎŞ·½Ïò
+	// å¦‚æœdirection>0,åˆ™æ–¹å‘ä¸ºå³
+	// å¦‚æœdirection<0,åˆ™æ–¹å‘ä¸ºå·¦
+	// å¦‚æœdirection=0,åˆ™æ— æ–¹å‘
 	if (direction != 0)
 	{
 		current_animation = direction > 0 ? animation_player_right : animation_player_left;
@@ -226,7 +226,7 @@ void Player::UpdatePosition()
 		current_animation = nullptr;
 	}
 
-	//ÌøÔ¾
+	//è·³è·ƒ
 	if (is_on_platform || is_jumping)
 	{
 		if (jumping_time >= 0 && is_jumping)
@@ -253,9 +253,9 @@ void Player::UpdatePosition()
 		}
 	}
 
-	// ÊúÖ±ËÙ¶È
-	// Èç¹û²»ÔÚÆ½Ì¨ÉÏ,ÔòÊúÖ±·½ÏòÉÏ×ÔÓÉÂäÌå,
-	// Èç¹ûÔÚÆ½Ì¨ÉÏ,ÔòÊúÖ±·½ÏòÉÏËÙ¶ÈÎªÆ½Ì¨ËÙ¶È
+	// ç«–ç›´é€Ÿåº¦
+	// å¦‚æœä¸åœ¨å¹³å°ä¸Š,åˆ™ç«–ç›´æ–¹å‘ä¸Šè‡ªç”±è½ä½“,
+	// å¦‚æœåœ¨å¹³å°ä¸Š,åˆ™ç«–ç›´æ–¹å‘ä¸Šé€Ÿåº¦ä¸ºå¹³å°é€Ÿåº¦
 	if (!is_on_platform)
 	{
 		if (velocity.y < max_speed_y)
@@ -263,11 +263,11 @@ void Player::UpdatePosition()
 		else
 			velocity.y = max_speed_y;
 
-		// ²¢¸Ä±ä¶¯»­
+		// å¹¶æ”¹å˜åŠ¨ç”»
 		current_animation = animation_player_fall_idle;
 	}
 
-	// Ë®Æ½ËÙ¶È
+	// æ°´å¹³é€Ÿåº¦
 	if (direction > 0)
 	{
 		if (velocity.x <= 0)
@@ -295,11 +295,11 @@ void Player::UpdatePosition()
 			velocity.x = 0;
 	}
 
-	// Î»ÖÃËæËÙ¶È±ä»¯
-	// ÕâÀïÊÇÖØÔØÁËÏòÁ¿ÔËËã,ËùÒÔ²»ÓÃ·Ö±ğÔÚx,y·½Ïò¸ü¸Ä
+	// ä½ç½®éšé€Ÿåº¦å˜åŒ–
+	// è¿™é‡Œæ˜¯é‡è½½äº†å‘é‡è¿ç®—,æ‰€ä»¥ä¸ç”¨åˆ†åˆ«åœ¨x,yæ–¹å‘æ›´æ”¹
 	position += velocity;
 
-	// ÅĞ¶ÏÊÇ·ñ³ö½ç
+	// åˆ¤æ–­æ˜¯å¦å‡ºç•Œ
 	if (position.x < map_msg->left_limit)
 		position.x = (float)map_msg->left_limit;
 	if (position.x + 70 > map_msg->right_limit)
@@ -309,27 +309,27 @@ void Player::UpdatePosition()
 void Player::CheckCollison(Platform* platform)
 {
 	platform->is_on_platform = false;
-	// ÅĞ¶Ïx,y·½ÏòÉÏÊÇ·ñ·¢ÉúÅö×²
+	// åˆ¤æ–­x,yæ–¹å‘ä¸Šæ˜¯å¦å‘ç”Ÿç¢°æ’
 	bool is_collision_x = ((max(position.x + size.x, platform->shape.right) - min(position.x, platform->shape.left)) <= (size.x + (platform->shape.right - platform->shape.left)));
 	bool is_collision_y = (platform->shape.top >= position.y && platform->shape.top <= position.y + size.y);
 
-	// Èç¹û¶¼·¢ÉúÅö×²
+	// å¦‚æœéƒ½å‘ç”Ÿç¢°æ’
 	if (is_collision_x && is_collision_y)
 	{
-		// Èç¹ûÃ»Àë¿ª¹ıÆ½Ì¨,¼´ÊÇµÚÒ»´Î²ÈÔÚÆ½Ì¨ÉÏ
+		// å¦‚æœæ²¡ç¦»å¼€è¿‡å¹³å°,å³æ˜¯ç¬¬ä¸€æ¬¡è¸©åœ¨å¹³å°ä¸Š
 		if (!platform->is_leave)
 		{
-			// ĞŞÕıyµÄÖµ,Ê¹Íæ¼ÒÕıÈ·µØ²ÈÔÚÆ½Ì¨ÉÏ¶Ë
+			// ä¿®æ­£yçš„å€¼,ä½¿ç©å®¶æ­£ç¡®åœ°è¸©åœ¨å¹³å°ä¸Šç«¯
 			float next_pos_y = position.y + size.y + velocity.y;
 			if (next_pos_y > platform->shape.top)
 				position.y = platform->shape.top - size.y;
 
 
-			// ¸üĞÂÍæ¼ÒPlayer»ùÀàÖĞ¼ÇÂ¼µÄÆ½Ì¨ËÙ¶È
-			// ÒÔ·½±ãÍæ¼ÒÔÚÆ½Ì¨ÉÏËÙ¶ÈºÍÆ½Ì¨Í¬²½
+			// æ›´æ–°ç©å®¶PlayeråŸºç±»ä¸­è®°å½•çš„å¹³å°é€Ÿåº¦
+			// ä»¥æ–¹ä¾¿ç©å®¶åœ¨å¹³å°ä¸Šé€Ÿåº¦å’Œå¹³å°åŒæ­¥
 			platform_velocity = platform->up_velocity;
 
-			// ±ê¼ÇÍæ¼ÒÎªÔÚÆ½Ì¨ÉÏ
+			// æ ‡è®°ç©å®¶ä¸ºåœ¨å¹³å°ä¸Š
 			is_on_platform = true;
 		}
 
@@ -339,16 +339,16 @@ void Player::CheckCollison(Platform* platform)
 		platform->is_on_platform = true;
 		is_on_platform = true;
 
-		// ±ê¼ÇÆ½Ì¨Îª±»Íæ¼Ò²È¹ı
+		// æ ‡è®°å¹³å°ä¸ºè¢«ç©å®¶è¸©è¿‡
 		platform->is_visited = true;
 
 		return;
 	}
 
-	// Èç¹ûx·½ÏòÉÏ²»ÖØµş ÇÒ Æ½Ì¨±»²È¹ı
+	// å¦‚æœxæ–¹å‘ä¸Šä¸é‡å  ä¸” å¹³å°è¢«è¸©è¿‡
 	if (!is_collision_x && platform->is_visited)
 	{
-		// Ôò±ê¼ÇÍæ¼ÒÒÑÀë¿ª¸ÃÆ½Ì¨
+		// åˆ™æ ‡è®°ç©å®¶å·²ç¦»å¼€è¯¥å¹³å°
 		platform->is_leave = true;
 	}
 

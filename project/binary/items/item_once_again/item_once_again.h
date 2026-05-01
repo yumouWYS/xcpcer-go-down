@@ -1,4 +1,4 @@
-#pragma once
+﻿#pragma once
 #include"../item/item.h"
 
 class item_once_again :public item

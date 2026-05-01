@@ -1,9 +1,9 @@
-#pragma once
+ï»¿#pragma once
 #include "../button/button.h"
 
 extern bool running;
 
-// ÏÂÒ»¹Ø
+// ä¸‹ä¸€å…³
 class WinNextButton :public Button
 {
 public:
@@ -18,7 +18,7 @@ protected:
 	}
 };
 
-// ·µ»ØÖ÷²Ëµ¥
+// è¿”å›ä¸»èœå•
 class WinReturnButton :public Button
 {
 public:

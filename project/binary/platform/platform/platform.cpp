@@ -1,4 +1,4 @@
-#include "platform.h"
+ï»¿#include "platform.h"
 
 extern bool is_debug;
 
@@ -34,13 +34,13 @@ void Platform::OnDraw()
 
 	if (is_debug)
 	{
-		// ±»²È¹ýÇÒÀë¿ªÁËÔòÏÔÊ¾»ÆÏß
+		// è¢«è¸©è¿‡ä¸”ç¦»å¼€äº†åˆ™æ˜¾ç¤ºé»„çº¿
 		if (is_leave)
 		{
 			setlinecolor(RGB(0, 255, 255));
 			line((int)shape.left, (int)shape.top, (int)shape.right, (int)shape.top);
 		}
-		// ·ñÔòÏÔÊ¾ºìÏß
+		// å¦åˆ™æ˜¾ç¤ºçº¢çº¿
 		else
 		{
 			setlinecolor(RGB(255, 0, 0));
@@ -72,7 +72,7 @@ bool Platform::CheckExist()
 	return is_exist;
 }
 
-void Platform::CheckCollison(Player* player)	//Åö×²¼ì²â
+void Platform::CheckCollison(Player* player)	//ç¢°æ’žæ£€æµ‹
 {
 	float player_top = player->position.y;
 	float player_bottom = player->position.y + player->size.y;
@@ -82,13 +82,13 @@ void Platform::CheckCollison(Player* player)	//Åö×²¼ì²â
 	bool collision_up = (shape.bottom >= player_top);
 	bool collision_right = (shape.left <= player_right);
 	bool collision_left = (shape.right >= player_left);
-	if (collision_down && collision_up && collision_left && collision_right)//Á½¸öÄ£ÐÍÓÐÏà½»µÄÊ±ºò
+	if (collision_down && collision_up && collision_left && collision_right)//ä¸¤ä¸ªæ¨¡åž‹æœ‰ç›¸äº¤çš„æ—¶å€™
 	{
-		if (player_bottom <= shape.bottom)		//ÉÏ×²
+		if (player_bottom <= shape.bottom)		//ä¸Šæ’ž
 		{
 			if (!is_on_platform)
 			{
-				// ÐÞÕýyµÄÖµ,Ê¹Íæ¼ÒÕýÈ·µØ²ÈÔÚÆ½Ì¨ÉÏ¶Ë
+				// ä¿®æ­£yçš„å€¼,ä½¿çŽ©å®¶æ­£ç¡®åœ°è¸©åœ¨å¹³å°ä¸Šç«¯
 				if (player->velocity.y > 0)
 				{
 					float next_pos_y = player->position.y + player->size.y;
@@ -96,16 +96,16 @@ void Platform::CheckCollison(Player* player)	//Åö×²¼ì²â
 						player->position.y = shape.top - player->size.y;
 				}
 
-				// ¸üÐÂÍæ¼ÒPlayer»ùÀàÖÐ¼ÇÂ¼µÄÆ½Ì¨ËÙ¶È
-				// ÒÔ·½±ãÍæ¼ÒÔÚÆ½Ì¨ÉÏËÙ¶ÈºÍÆ½Ì¨Í¬²½
+				// æ›´æ–°çŽ©å®¶PlayeråŸºç±»ä¸­è®°å½•çš„å¹³å°é€Ÿåº¦
+				// ä»¥æ–¹ä¾¿çŽ©å®¶åœ¨å¹³å°ä¸Šé€Ÿåº¦å’Œå¹³å°åŒæ­¥
 				player->platform_velocity = up_velocity * map_msg->speed;
 
-				//ÐÞ¸ÄÍæ¼ÒµÄËÙ¶ÈÓëÆ½Ì¨ÏàÍ¬
+				//ä¿®æ”¹çŽ©å®¶çš„é€Ÿåº¦ä¸Žå¹³å°ç›¸åŒ
 				player->velocity.y = velocity.y;
 			}
-			is_on_platform = true;//±ê¼ÇÍæ¼ÒÔÚÆ½Ì¨ÉÏ
-			player->is_on_platform = true;//±ê¼ÇÒÑ¾­ÔÚÆ½Ì¨ÉÏ
-			player->down_platform = this;//±ê¼Ç´ËÎª½ÅÏÂÆ½Ì¨
+			is_on_platform = true;//æ ‡è®°çŽ©å®¶åœ¨å¹³å°ä¸Š
+			player->is_on_platform = true;//æ ‡è®°å·²ç»åœ¨å¹³å°ä¸Š
+			player->down_platform = this;//æ ‡è®°æ­¤ä¸ºè„šä¸‹å¹³å°
 			is_visited = true;
 			this->PlatformChange(player);
 		}

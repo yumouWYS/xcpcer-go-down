@@ -1,4 +1,4 @@
-#pragma once
+ï»¿#pragma once
 #include "../platform/platform.h"
 
 extern Data* current_data;
@@ -8,27 +8,27 @@ class CEPlatform :public Platform
 public:
 	CEPlatform(IMAGE img_platform, Map_Msg* map_msg) :Platform(img_platform, map_msg) {}
 	/*
-	¸ºÔğÈË£ºÍÁ¶¹
-	¹¦ÄÜ£º
-		1.Èç¹ûdirectionÎª0£¬ ÓÎÏ·Ê§°Ü£¬ĞŞ¸ÄÍæ¼ÒÑªÁ¿Îª0
-		2.Èç¹û²»Îª0£¬»ØÂúÍæ¼ÒµÄÑªÁ¿
-		3.Í¨¹ı±ê¼Ç£¬ÒÔÉÏÁ½¸öĞ§¹ûÖ»×Ü¹²´¥·¢Ò»´Î
-		4.ĞŞ¸ÄÌùÍ¼Îªnull
+	è´Ÿè´£äººï¼šåœŸè±†
+	åŠŸèƒ½ï¼š
+		1.å¦‚æœdirectionä¸º0ï¼Œ æ¸¸æˆå¤±è´¥ï¼Œä¿®æ”¹ç©å®¶è¡€é‡ä¸º0
+		2.å¦‚æœä¸ä¸º0ï¼Œå›æ»¡ç©å®¶çš„è¡€é‡
+		3.é€šè¿‡æ ‡è®°ï¼Œä»¥ä¸Šä¸¤ä¸ªæ•ˆæœåªæ€»å…±è§¦å‘ä¸€æ¬¡
+		4.ä¿®æ”¹è´´å›¾ä¸ºnull
 	*/
-	//´¥·¢±ê¼Ç
+	//è§¦å‘æ ‡è®°
 	bool is_platform = false;
 	void PlatformChange(Player* player, int direction = 0)
 	{
-		//¼ìÑé±ê¼Ç
+		//æ£€éªŒæ ‡è®°
 		if (is_platform == false)
 		{
 			if (is_visited)
 			{
 				current_data->num_CE++;
 
-				//ĞŞ¸ÄÌùÍ¼ÎªNULL
+				//ä¿®æ”¹è´´å›¾ä¸ºNULL
 				img_platform = img_NULL_platform;
-				//Èç¹ûdirectionÎª0ĞŞ¸ÄÍæ¼ÒÑªÁ¿Îª0,·ñÔò»ØÂúÍæ¼ÒµÄÑªÁ¿
+				//å¦‚æœdirectionä¸º0ä¿®æ”¹ç©å®¶è¡€é‡ä¸º0,å¦åˆ™å›æ»¡ç©å®¶çš„è¡€é‡
 				if (direction)
 				{
 					player->health = 12;
@@ -36,7 +36,7 @@ public:
 				}
 				else
 					player->health = 0;
-				//Í¨¹ı±ê¼ÇÊ¹Ö»ÄÜ´¥·¢Ò»´Î
+				//é€šè¿‡æ ‡è®°ä½¿åªèƒ½è§¦å‘ä¸€æ¬¡
 				is_platform = true;
 			}
 		}

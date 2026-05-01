@@ -1,4 +1,4 @@
-#include "button.h"
+ï»¿#include "button.h"
 
 extern void PutImage(int x, int y, IMAGE* img);
 
@@ -15,7 +15,7 @@ Button::Button(RECT rect, LPCTSTR path_img_idle, LPCTSTR path_img_hovered, LPCTS
 
 void Button::OnEnter()
 {
-	// ½«×´Ì¬ÖØÖÃÎªÄ¬ÈÏ
+	// å°†çŠ¶æ€é‡ç½®ä¸ºé»˜è®¤
 	status = Status::Idle;
 }
 

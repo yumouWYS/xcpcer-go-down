@@ -1,4 +1,4 @@
-#pragma once
+ï»¿#pragma once
 #include "../platform/platform.h"
 
 extern Data* current_data;
@@ -8,26 +8,26 @@ class TLEPlatform :public Platform
 public:
 	TLEPlatform(IMAGE img_platform, Map_Msg* map_msg) :Platform(img_platform, map_msg) {}
 	/*
-	¸ºÔğÈË£ºº­
-	¹¦ÄÜ£º
-		1.·ÖÊı-2£¬ĞŞ¸ÄµØÍ¼speedµÄ´óĞ¡£¬Ôö¼Ó0.2
-		2.Èç¹û·½Ïò²»Îª0£¬ËõĞ¡0.2µÄËÙ¶È£¬²»µÍÓÚ0.6
-		3.ĞŞ¸ÄÌùÍ¼ÎªNULL£¬Í¨¹ı±ê¼Ç£¬ÒÔÉÏÁ½¸öĞ§¹û×Ü¹²Ö»´¥·¢Ò»´Î£¨²»ÊÇÁ½¸ö¸÷Ò»´Î£¬Ö»ÓĞÒ»´Î£©
+	è´Ÿè´£äººï¼šæ¶µ
+	åŠŸèƒ½ï¼š
+		1.åˆ†æ•°-2ï¼Œä¿®æ”¹åœ°å›¾speedçš„å¤§å°ï¼Œå¢åŠ 0.2
+		2.å¦‚æœæ–¹å‘ä¸ä¸º0ï¼Œç¼©å°0.2çš„é€Ÿåº¦ï¼Œä¸ä½äº0.6
+		3.ä¿®æ”¹è´´å›¾ä¸ºNULLï¼Œé€šè¿‡æ ‡è®°ï¼Œä»¥ä¸Šä¸¤ä¸ªæ•ˆæœæ€»å…±åªè§¦å‘ä¸€æ¬¡ï¼ˆä¸æ˜¯ä¸¤ä¸ªå„ä¸€æ¬¡ï¼Œåªæœ‰ä¸€æ¬¡ï¼‰
 	*/
-	//´¥·¢±ê¼Ç
+	//è§¦å‘æ ‡è®°
 	bool is_platform = false;
 	void PlatformChange(Player* player, int direction = 0)
 	{
-		//¼ìÑé±ê¼Ç
+		//æ£€éªŒæ ‡è®°
 		if (is_platform == false)
 		{
 			if (is_visited)
 			{
 				current_data->num_TLE++;
 
-				//ĞŞ¸ÄÌùÍ¼ÎªNULL
+				//ä¿®æ”¹è´´å›¾ä¸ºNULL
 				img_platform = img_NULL_platform;
-				//Èç¹ûÎª0·ÖÊı-2£¬ĞŞ¸ÄµØÍ¼speedµÄ´óĞ¡£¬Ôö¼Ó0.2
+				//å¦‚æœä¸º0åˆ†æ•°-2ï¼Œä¿®æ”¹åœ°å›¾speedçš„å¤§å°ï¼Œå¢åŠ 0.2
 				if (!direction)
 				{
 					map_msg->score -= 2;
@@ -35,7 +35,7 @@ public:
 					map_msg->real_speed += 0.2f;
 					player->velocity.y -= 0.2f;
 				}
-				//Èç¹û²»Îª0ËõĞ¡0.2µÄËÙ¶È£¬²»µÍÓÚ0.6
+				//å¦‚æœä¸ä¸º0ç¼©å°0.2çš„é€Ÿåº¦ï¼Œä¸ä½äº0.6
 				else
 				{
 					map_msg->score += 2;
@@ -50,7 +50,7 @@ public:
 						map_msg->real_speed = 0.6f;
 					}
 				}
-				//Í¨¹ı±ê¼ÇÊ¹Ö»ÄÜ´¥·¢Ò»´Î
+				//é€šè¿‡æ ‡è®°ä½¿åªèƒ½è§¦å‘ä¸€æ¬¡
 				is_platform = true;
 			}
 		}

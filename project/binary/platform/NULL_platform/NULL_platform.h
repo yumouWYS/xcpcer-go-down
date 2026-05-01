@@ -1,4 +1,4 @@
-#pragma once
+ï»¿#pragma once
 #include "../platform/platform.h"
 
 class NULLPlatform :public Platform
@@ -6,9 +6,9 @@ class NULLPlatform :public Platform
 public:
 	NULLPlatform(IMAGE img_platform, Map_Msg* map_msg) :Platform(img_platform, map_msg) {}
 	/*
-	¸ºÔğÈË£ºº­
-	¹¦ÄÜ£º
-		1.ÎŞÊÂ·¢Éú£¬²»ÓÃĞ´
+	è´Ÿè´£äººï¼šæ¶µ
+	åŠŸèƒ½ï¼š
+		1.æ— äº‹å‘ç”Ÿï¼Œä¸ç”¨å†™
 	*/
 	void PlatformChange(Player* player, int direction = 0)
 	{

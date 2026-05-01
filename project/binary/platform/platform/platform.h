@@ -1,10 +1,10 @@
-#pragma once
+ï»¿#pragma once
 
 /*
-	¸ºÔğÈË:ja1u0va
-	¹¦ÄÜ:
+	è´Ÿè´£äºº:ja1u0va
+	åŠŸèƒ½:
 		1.
-	Ê¾Àı:
+	ç¤ºä¾‹:
 
 
 */
@@ -22,17 +22,17 @@ class Map_Msg;
 class Platform
 {
 private:
-	bool is_exist = true;		// Æ½Ì¨ÊÇ·ñ´æÔÚ
+	bool is_exist = true;		// å¹³å°æ˜¯å¦å­˜åœ¨
 public:
-	float up_velocity = 1.0f;	// Æ½Ì¨ÉÏÉıËÙ¶È
+	float up_velocity = 1.0f;	// å¹³å°ä¸Šå‡é€Ÿåº¦
 
-	bool is_visited = false;    // Æ½Ì¨ÊÇ·ñÓĞÍæ¼Ò²È¹ı
-	bool is_leave = false;		// Íæ¼ÒÊÇ·ñÀë¿ª¹ıÆ½Ì¨
-	bool is_on_platform = false;// Íæ¼ÒÊÇ·ñÔÚÆ½Ì¨ÉÏ
+	bool is_visited = false;    // å¹³å°æ˜¯å¦æœ‰ç©å®¶è¸©è¿‡
+	bool is_leave = false;		// ç©å®¶æ˜¯å¦ç¦»å¼€è¿‡å¹³å°
+	bool is_on_platform = false;// ç©å®¶æ˜¯å¦åœ¨å¹³å°ä¸Š
 
 	int change_times = 1;
 
-	Map_Msg* map_msg = nullptr; // ´¢´æ¹Ø¿¨ĞÅÏ¢
+	Map_Msg* map_msg = nullptr; // å‚¨å­˜å…³å¡ä¿¡æ¯
 
 	typedef struct CollisionShape
 	{
@@ -41,11 +41,11 @@ public:
 
 	}CollisionShape;
 
-	Vector2 velocity = { 0,-up_velocity };	// Æ½Ì¨ËÙ¶È
+	Vector2 velocity = { 0,-up_velocity };	// å¹³å°é€Ÿåº¦
 
 	CollisionShape shape = { 0,0 };
 
-	POINT render_position = { 0,0 }; // äÖÈ¾Î»ÖÃ
+	POINT render_position = { 0,0 }; // æ¸²æŸ“ä½ç½®
 
 	IMAGE img_platform;
 public:
@@ -61,10 +61,10 @@ public:
 
 	void SetPosition(int x, int y);
 
-	// Æ½Ì¨ÏûÊ§·½·¨
+	// å¹³å°æ¶ˆå¤±æ–¹æ³•
 	void Disappear();
 
-	// ¼ì²éÆ½Ì¨ÊÇ·ñ´æÔÚ
+	// æ£€æŸ¥å¹³å°æ˜¯å¦å­˜åœ¨
 	bool CheckExist();
 
 	void CheckCollison(Player* player);

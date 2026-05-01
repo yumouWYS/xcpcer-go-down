@@ -1,4 +1,4 @@
-#include"CG_scene.h"
+ï»¿#include"CG_scene.h"
 #include "../../button/button/button.h"
 #include "../../button/menu_button/menu_button.h"
 
@@ -32,8 +32,8 @@ void CGScene::OnDraw()
 	settextstyle(20, 0, _T("IPix"));
 	settextcolor(RGB(255, 255, 0));
 
-	outtextxy(0, 0, _T("°´EscÍË³öCG"));
-	outtextxy(0, 20, _T("°´ÆäÓà¼ü¼ÌÐøCG"));
+	outtextxy(0, 0, _T("æŒ‰Escé€€å‡ºCG"));
+	outtextxy(0, 20, _T("æŒ‰å…¶ä½™é”®ç»§ç»­CG"));
 
 	settextcolor(RGB(255, 255, 255));
 }
@@ -54,7 +54,7 @@ void CGScene::OnInput(const ExMessage& msg)
 
 	}
 
-	// Êó±ê×ó¼ü
+	// é¼ æ ‡å·¦é”®
 	if (msg.message == WM_LBUTTONDOWN)
 	{
 		current++;

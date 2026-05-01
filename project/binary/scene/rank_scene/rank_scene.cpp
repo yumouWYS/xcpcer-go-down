@@ -1,11 +1,11 @@
-#include "rank_scene.h"
+ï»¿#include "rank_scene.h"
 #include <algorithm>
 #pragma warning(disable:4996)
 
 extern SceneManager scene_manager;
 extern IMAGE img_rank_background;
 
-extern vector<Data> data_list;							// ¶¨ÒåÊı¾İÁ´±í,ÓÃÀ´´æ´¢ÏÖÓĞµÄÍæ¼ÒÊı¾İ
+extern vector<Data> data_list;							// å®šä¹‰æ•°æ®é“¾è¡¨,ç”¨æ¥å­˜å‚¨ç°æœ‰çš„ç©å®¶æ•°æ®
 extern Data* current_data;
 
 void RankScene::OnEnter()
@@ -57,43 +57,43 @@ void RankScene::OnDraw()
 	_stprintf_s(text, _T("%d"), page + 1);
 
 	outtextxy(175, 195, text);
-	outtextxy(52, 195, _T("ÆÕÍ¨Ä£Ê½:µÚ    ¹Ø"));
+	outtextxy(52, 195, _T("æ™®é€šæ¨¡å¼:ç¬¬    å…³"));
 
-	outtextxy(530, 195, _T("ÌôÕ½Ä£Ê½"));
+	outtextxy(530, 195, _T("æŒ‘æˆ˜æ¨¡å¼"));
 
 	settextstyle(18, 0, _T("IPix"));
 
-	outtextxy(490, 230, _T("ÅÅÃû"));
-	outtextxy(555, 230, _T("êÇ³Æ"));
-	outtextxy(630, 230, _T("µÃ·Ö"));
+	outtextxy(490, 230, _T("æ’å"));
+	outtextxy(555, 230, _T("æ˜µç§°"));
+	outtextxy(630, 230, _T("å¾—åˆ†"));
 
 
-	outtextxy(40, 230, _T("ÅÅÃû"));
-	outtextxy(105, 230, _T("êÇ³Æ"));
-	outtextxy(180, 230, _T("µÃ·Ö"));
-	outtextxy(535, 665, _T("EscÍË³ö"));
+	outtextxy(40, 230, _T("æ’å"));
+	outtextxy(105, 230, _T("æ˜µç§°"));
+	outtextxy(180, 230, _T("å¾—åˆ†"));
+	outtextxy(535, 665, _T("Escé€€å‡º"));
 
 	settextstyle(15, 0, _T("IPix"));
 	if (is_A_down)
 	{
 		settextcolor(RGB(255, 255, 0));
-		outtextxy(40, 665, _T("A <-ÉÏÒ»Ò³"));
+		outtextxy(40, 665, _T("A <-ä¸Šä¸€é¡µ"));
 		settextcolor(RGB(255, 255, 255));
 	}
 	else
 	{
-		outtextxy(40, 665, _T("A <-ÉÏÒ»Ò³"));
+		outtextxy(40, 665, _T("A <-ä¸Šä¸€é¡µ"));
 	}
 
 	if (is_D_down)
 	{
 		settextcolor(RGB(255, 255, 0));
-		outtextxy(135, 665, _T("ÏÂÒ»Ò³-> D"));
+		outtextxy(135, 665, _T("ä¸‹ä¸€é¡µ-> D"));
 		settextcolor(RGB(255, 255, 255));
 	}
 	else
 	{
-		outtextxy(135, 665, _T("ÏÂÒ»Ò³-> D"));
+		outtextxy(135, 665, _T("ä¸‹ä¸€é¡µ-> D"));
 	}
 	settextstyle(18, 0, _T("IPix"));
 

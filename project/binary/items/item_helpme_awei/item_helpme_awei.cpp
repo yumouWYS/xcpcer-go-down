@@ -1,11 +1,11 @@
-#include"item_helpme_awei.h"
+ï»¿#include"item_helpme_awei.h"
 
 /*
-	¸ºÔğÈË£ºÖ¸¶ËÇÙ³¤
-	²ÎÊı£ºµØÍ¼¡¢ÈËÎïÖ¸ÕëĞÅÏ¢
-	¹¦ÄÜ£º
-		1.½«Ö¸ÕëĞÅÏ¢´æ´¢µ½protectedÖĞµÄĞÅÏ¢ÖĞ
-		2.¸ù¾İÉè¼ÆÎÄµµ£¬³õÊ¼»¯time_keeper=0¡¢cd¡¢duration¡¢is_cding¡¢istriggered¡£
+	è´Ÿè´£äººï¼šæŒ‡ç«¯ç´é•¿
+	å‚æ•°ï¼šåœ°å›¾ã€äººç‰©æŒ‡é’ˆä¿¡æ¯
+	åŠŸèƒ½ï¼š
+		1.å°†æŒ‡é’ˆä¿¡æ¯å­˜å‚¨åˆ°protectedä¸­çš„ä¿¡æ¯ä¸­
+		2.æ ¹æ®è®¾è®¡æ–‡æ¡£ï¼Œåˆå§‹åŒ–time_keeper=0ã€cdã€durationã€is_cdingã€istriggeredã€‚
 */
 
 item_helpme_awei::item_helpme_awei(Player* player, Map_Msg* map_msg)
@@ -18,18 +18,18 @@ item_helpme_awei::item_helpme_awei(Player* player, Map_Msg* map_msg)
 	istriggered = 0;
 	this->player = player;
 	this->map_msg = map_msg;
-	duration_score=0;     //Ê¹ÓÃµÀ¾ßÆÚ¼äÍæ¼Ò·ÖÊı
-	duration_health=12;    //Ê¹ÓÃµÀ¾ßÆÚ¼äÍæ¼ÒÑªÁ¿
-	duration_speed=1.0;  //Ê¹ÓÃµÀ¾ßÆÚ¼äÆ½Ì¨ËÙ¶È
-	duration_help_speed=1.0;  //Ê¹ÓÃµÀ¾ßÆÚ¼äÆ½Ì¨ËÙ¶È
-	duration_left_limit = 0;  //Ê¹ÓÃµÀ¾ßÆÚ¼ä±ß½ç´óĞ¡
-	duration_right_limit = 550;  //Ê¹ÓÃµÀ¾ßÆÚ¼ä±ß½ç´óĞ¡
+	duration_score=0;     //ä½¿ç”¨é“å…·æœŸé—´ç©å®¶åˆ†æ•°
+	duration_health=12;    //ä½¿ç”¨é“å…·æœŸé—´ç©å®¶è¡€é‡
+	duration_speed=1.0;  //ä½¿ç”¨é“å…·æœŸé—´å¹³å°é€Ÿåº¦
+	duration_help_speed=1.0;  //ä½¿ç”¨é“å…·æœŸé—´å¹³å°é€Ÿåº¦
+	duration_left_limit = 0;  //ä½¿ç”¨é“å…·æœŸé—´è¾¹ç•Œå¤§å°
+	duration_right_limit = 550;  //ä½¿ç”¨é“å…·æœŸé—´è¾¹ç•Œå¤§å°
 }
 
 
 void item_helpme_awei::during_change()
 {
-	if (map_msg->score < duration_score)//·ÖÊı
+	if (map_msg->score < duration_score)//åˆ†æ•°
 	{
 		map_msg->score = duration_score;
 	}
@@ -38,7 +38,7 @@ void item_helpme_awei::during_change()
 		duration_score = map_msg->score;
 	}
 
-	if (player->health < duration_health)//ÑªÁ¿
+	if (player->health < duration_health)//è¡€é‡
 	{
 		player->health = duration_health;
 	}
@@ -54,7 +54,7 @@ void item_helpme_awei::during_change()
 			player->is_alive = false;
 	}
 
-	if (map_msg->speed > duration_help_speed)//ËÙ¶È
+	if (map_msg->speed > duration_help_speed)//é€Ÿåº¦
 	{
 		map_msg->speed = duration_help_speed;
 	}
@@ -63,7 +63,7 @@ void item_helpme_awei::during_change()
 		duration_help_speed = map_msg->speed;
 	}
 
-	if (map_msg->left_limit > duration_left_limit)//×ó±ß½ç
+	if (map_msg->left_limit > duration_left_limit)//å·¦è¾¹ç•Œ
 	{
 		map_msg->left_limit = duration_left_limit;
 	}
@@ -72,7 +72,7 @@ void item_helpme_awei::during_change()
 		duration_left_limit = map_msg->left_limit;
 	}
 
-	if (map_msg->right_limit < duration_right_limit)//ÓÒ±ß½ç
+	if (map_msg->right_limit < duration_right_limit)//å³è¾¹ç•Œ
 	{
 		map_msg->right_limit = duration_right_limit;
 	}
@@ -84,63 +84,63 @@ void item_helpme_awei::during_change()
 
 
 /*
-	¸ºÔğÈË£º
-	¹¦ÄÜ£º
-		1.»æÖÆÒ»¸ö100*100µÄµÀ¾ßÍ¼ÏñÔÚÓÒÉÏ½Ç
-		2.Èç¹ûµÀ¾ßÔÚcdÖĞ£¨is_cding == true£©£¬¸ù¾İtime_keeperÓëcdµÄ±ÈÀı»æÖÆµÀ¾ßÍ¼ÏñÉÏµÄºÚÉ«ÃÉ°æ
+	è´Ÿè´£äººï¼š
+	åŠŸèƒ½ï¼š
+		1.ç»˜åˆ¶ä¸€ä¸ª100*100çš„é“å…·å›¾åƒåœ¨å³ä¸Šè§’
+		2.å¦‚æœé“å…·åœ¨cdä¸­ï¼ˆis_cding == trueï¼‰ï¼Œæ ¹æ®time_keeperä¸cdçš„æ¯”ä¾‹ç»˜åˆ¶é“å…·å›¾åƒä¸Šçš„é»‘è‰²è’™ç‰ˆ
 */
 void item_helpme_awei::OnDarw()
 {
-	// µÀ¾ßÍ¼ÏñµÄÓÒÉÏ½Ç×ø±ê
+	// é“å…·å›¾åƒçš„å³ä¸Šè§’åæ ‡
 	int x = 550;
 	int y = 50;
-	// µÀ¾ßÍ¼ÏñµÄ¿í¶ÈºÍ¸ß¶È
+	// é“å…·å›¾åƒçš„å®½åº¦å’Œé«˜åº¦
 	int width = 100;
 	int height = 100;
 
 	IMAGE* itemImage = &image_item_helpme_awei;
-	// »æÖÆµÀ¾ßÍ¼Ïñµ½×óÉÏ½Ç
+	// ç»˜åˆ¶é“å…·å›¾åƒåˆ°å·¦ä¸Šè§’
 
 	PutImage(x, y, itemImage);
-	outtextxy(530, 150, _T("°¢Î°ÖúÎÒ£¡"));
-	outtextxy(530, 170, _T("ÃâÒßËùÓĞ¸ºÃæ"));
+	outtextxy(530, 150, _T("é˜¿ä¼ŸåŠ©æˆ‘ï¼"));
+	outtextxy(530, 170, _T("å…ç–«æ‰€æœ‰è´Ÿé¢"));
 
-	// ¼ì²éµÀ¾ßÊÇ·ñÔÚCDÖĞ
+	// æ£€æŸ¥é“å…·æ˜¯å¦åœ¨CDä¸­
 	if (is_cding) {
-		// ¼ÆËãÃÉ°æ¸²¸ÇµÄ±ÈÀı
+		// è®¡ç®—è’™ç‰ˆè¦†ç›–çš„æ¯”ä¾‹
 		float overlay_ratio = static_cast<float>(time_keeper) / cd;
-		// È·±£±ÈÀı²»»á³¬¹ı1.0
+		// ç¡®ä¿æ¯”ä¾‹ä¸ä¼šè¶…è¿‡1.0
 		if (overlay_ratio > 1.0f) {
 			overlay_ratio = 1.0f;
 		}
 
-		// ÔÚµÀ¾ßÍ¼ÏñÉÏ»æÖÆºÚÉ«ÃÉ°æ
+		// åœ¨é“å…·å›¾åƒä¸Šç»˜åˆ¶é»‘è‰²è’™ç‰ˆ
 		DrawBlackOverlay(x, y, width, height, overlay_ratio);
 	}
 }
 
 /*
-	¸ºÔğÈË£º
-	¹¦ÄÜ£º
-		1.³ÖĞøÊ±¼äÄÚ·ÖÊı²»ÔÙ½µµÍ£¬ÑªÁ¿²»ÔÙ½µµÍ¡¢map_msgÖĞµÄspeed²»ÔÙÉı¸ß¡¢limit²»ÔÙ±äĞ¡£¨Õâ¿ÉÄÜĞèÒªÄãÖØÔØOnUpdataº¯Êı£©
-		2.¸üĞÂistriggeredÎªtrue
+	è´Ÿè´£äººï¼š
+	åŠŸèƒ½ï¼š
+		1.æŒç»­æ—¶é—´å†…åˆ†æ•°ä¸å†é™ä½ï¼Œè¡€é‡ä¸å†é™ä½ã€map_msgä¸­çš„speedä¸å†å‡é«˜ã€limitä¸å†å˜å°ï¼ˆè¿™å¯èƒ½éœ€è¦ä½ é‡è½½OnUpdataå‡½æ•°ï¼‰
+		2.æ›´æ–°istriggeredä¸ºtrue
 */
 void item_helpme_awei::triggering()
 {
-	mciSendString(_T("play resources/¾È¾ÈÎÒ.mp3 from 0"), NULL, 0, NULL);
+	mciSendString(_T("play resources/æ•‘æ•‘æˆ‘.mp3 from 0"), NULL, 0, NULL);
 	istriggered = 1;
 	duration_score = map_msg->score;
 	duration_help_speed = map_msg->speed;
 	duration_left_limit = map_msg->left_limit;
 	duration_right_limit = map_msg->right_limit;
 	duration_health = player->health;
-	//¼ÇÏÂÊ¹ÓÃµÀ¾ßÊ±µÄĞÅÏ¢
+	//è®°ä¸‹ä½¿ç”¨é“å…·æ—¶çš„ä¿¡æ¯
 }
 
 /*
-	¸ºÔğÈË£º
-	¹¦ÄÜ£º
-		1.µÖÏûtriggeringµÄĞ§¹û
+	è´Ÿè´£äººï¼š
+	åŠŸèƒ½ï¼š
+		1.æŠµæ¶ˆtriggeringçš„æ•ˆæœ
 */
 void item_helpme_awei::end_trigger()
 {

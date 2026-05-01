@@ -1,4 +1,4 @@
-#include "atlas.h"
+﻿#include "atlas.h"
 
 extern const int PLAYER_WIDTH;
 extern const int PLAYER_HEIGHT;

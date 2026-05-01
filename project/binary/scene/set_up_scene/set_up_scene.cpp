@@ -1,4 +1,4 @@
-#include "set_up_scene.h"
+ï»¿#include "set_up_scene.h"
 #include "../scene_manager/scene_manager.h"
 #include "../../button/music_control_button/set_up_button.h"
 #include "../menu_scene/menu_scene.h"
@@ -34,59 +34,59 @@ void SetUpScene::OnUpdate()
 {
 	static TCHAR text[64];
 
-	// CGÒôÀÖ
+	// CGéŸ³ä¹
 	_stprintf_s(text, _T("setaudio cg volume to %d"), volume_bgm);
 	mciSendString(text, NULL, 0, NULL);
 
-	// ²Ëµ¥ÒôÀÖ
+	// èœå•éŸ³ä¹
 	_stprintf_s(text, _T("setaudio bgm_menu_1 volume to %d"), volume_bgm);
 	mciSendString(text, NULL, 0, NULL);
 
-	// ÆÕÍ¨Ä£Ê½
+	// æ™®é€šæ¨¡å¼
 	_stprintf_s(text, _T("setaudio bgm_normal_1 volume to %d"), volume_bgm);
 	mciSendString(text, NULL, 0, NULL);
 
-	// ½á¾ÖcgÒôÀÖ
+	// ç»“å±€cgéŸ³ä¹
 	_stprintf_s(text, _T("setaudio bgm_ending_1 volume to %d"), volume_bgm);
 	mciSendString(text, NULL, 0, NULL);
 
-	// ÌôÕ½Ä£Ê½
+	// æŒ‘æˆ˜æ¨¡å¼
 	_stprintf_s(text, _T("setaudio bgm_challenge_1 volume to %d"), volume_bgm);
 	mciSendString(text, NULL, 0, NULL);
 
 
-	// ÒôĞ§
-	_stprintf_s(text, _T("setaudio resources/·ÉÀ×Éñ.MP3 volume to %d"), volume_sound);
+	// éŸ³æ•ˆ
+	_stprintf_s(text, _T("setaudio resources/é£é›·ç¥.MP3 volume to %d"), volume_sound);
 	mciSendString(text, NULL, 0, NULL);
 
-	_stprintf_s(text, _T("setaudio resources/¸´»î.mp3 volume to %d"), volume_sound);
+	_stprintf_s(text, _T("setaudio resources/å¤æ´».mp3 volume to %d"), volume_sound);
 	mciSendString(text, NULL, 0, NULL);
 
-	_stprintf_s(text, _T("setaudio resources/Ê¤Àû.mp3 volume to %d"), volume_sound);
+	_stprintf_s(text, _T("setaudio resources/èƒœåˆ©.mp3 volume to %d"), volume_sound);
 	mciSendString(text, NULL, 0, NULL);
 
-	_stprintf_s(text, _T("setaudio resources/ËÀÍö.mp3 volume to %d"), (int)(volume_sound * 1.2));
+	_stprintf_s(text, _T("setaudio resources/æ­»äº¡.mp3 volume to %d"), (int)(volume_sound * 1.2));
 	mciSendString(text, NULL, 0, NULL);
 
-	_stprintf_s(text, _T("setaudio resources/ËÙ¶È¼õ»º.mp3 volume to %d"), volume_sound);
+	_stprintf_s(text, _T("setaudio resources/é€Ÿåº¦å‡ç¼“.mp3 volume to %d"), volume_sound);
 	mciSendString(text, NULL, 0, NULL);
 
-	_stprintf_s(text, _T("setaudio resources/ÌøÔ¾ÒôĞ§.mp3 volume to %d"), volume_sound);
+	_stprintf_s(text, _T("setaudio resources/è·³è·ƒéŸ³æ•ˆ.mp3 volume to %d"), volume_sound);
 	mciSendString(text, NULL, 0, NULL);
 
-	_stprintf_s(text, _T("setaudio resources/Í¨¹ØÒôĞ§.mp3 volume to %d"), volume_sound);
+	_stprintf_s(text, _T("setaudio resources/é€šå…³éŸ³æ•ˆ.mp3 volume to %d"), volume_sound);
 	mciSendString(text, NULL, 0, NULL);
 
-	_stprintf_s(text, _T("setaudio resources/¾È¾ÈÎÒ.mp3 volume to %d"), volume_sound);
+	_stprintf_s(text, _T("setaudio resources/æ•‘æ•‘æˆ‘.mp3 volume to %d"), volume_sound);
 	mciSendString(text, NULL, 0, NULL);
 
 	_stprintf_s(text, _T("setaudio resources/ctrlz.MP3 volume to %d"), volume_sound);
 	mciSendString(text, NULL, 0, NULL);
 
-	_stprintf_s(text, _T("setaudio resources/DIOÊ±Í£.mp3 volume to %d"), volume_sound);
+	_stprintf_s(text, _T("setaudio resources/DIOæ—¶åœ.mp3 volume to %d"), volume_sound);
 	mciSendString(text, NULL, 0, NULL);
 
-	_stprintf_s(text, _T("setaudio resources/AcÒôĞ§.mp3 volume to %d"), (int)(volume_sound * 0.3));
+	_stprintf_s(text, _T("setaudio resources/AcéŸ³æ•ˆ.mp3 volume to %d"), (int)(volume_sound * 0.3));
 	mciSendString(text, NULL, 0, NULL);
 
 
@@ -103,8 +103,8 @@ void SetUpScene::OnDraw()
 	settextcolor(RGB(255, 255, 255));
 	setbkmode(TRANSPARENT);
 
-	outtextxy(50, 320, _T("±³¾°ÒôÀÖ´óĞ¡:"));
-	outtextxy(50, 380, _T("ÓÎÏ·ÒôĞ§´óĞ¡:"));
+	outtextxy(50, 320, _T("èƒŒæ™¯éŸ³ä¹å¤§å°:"));
+	outtextxy(50, 380, _T("æ¸¸æˆéŸ³æ•ˆå¤§å°:"));
 
 	_stprintf_s(text, _T("%d"), volume_bgm / 10);
 	outtextxy(400, 320, text);
@@ -116,7 +116,7 @@ void SetUpScene::OnDraw()
 	btn_musiceffup->OnDraw();
 	btn_musiceffdown->OnDraw();
 
-	outtextxy(200, 600, _T("°´ÈÎÒâ¼ü·µ»Ø"));
+	outtextxy(200, 600, _T("æŒ‰ä»»æ„é”®è¿”å›"));
 
 }
 

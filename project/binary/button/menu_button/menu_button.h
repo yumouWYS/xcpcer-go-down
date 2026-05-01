@@ -1,10 +1,10 @@
-#pragma once
+ï»¿#pragma once
 
 #include "../button/button.h"
 
 extern bool running;
 
-// ¿ªÊ¼ÓÎÏ·
+// å¼€å§‹æ¸¸æˆ
 class MenuStartButton :public Button
 {
 public:
@@ -20,7 +20,7 @@ protected:
 };
 
 
-// ÓÎÏ·ËµÃ÷
+// æ¸¸æˆè¯´æ˜
 class MenuShowDetailButton :public Button
 {
 public:
@@ -35,7 +35,7 @@ protected:
 	}
 };
 
-// ÓÎÏ·ÉèÖÃ
+// æ¸¸æˆè®¾ç½®
 class MenuSetUpButton :public Button
 {
 public:
@@ -50,7 +50,7 @@ protected:
 	}
 };
 
-// ÅÅĞĞ°ñ
+// æ’è¡Œæ¦œ
 class MenuRankButton :public Button
 {
 public:
@@ -65,7 +65,7 @@ protected:
 	}
 };
 
-// ³É¾Í
+// æˆå°±
 class MenuAchievementButton :public Button
 {
 public:

@@ -1,4 +1,4 @@
-#pragma once
+﻿#pragma once
 #include "../platform/platform.h"
 
 extern IMAGE img_NULL_platform;
@@ -10,31 +10,31 @@ class ACPlatform :public Platform
 public:
 	ACPlatform(IMAGE img_platform, Map_Msg* map_msg) :Platform(img_platform, map_msg) {}
 	/*
-	�����ˣ�����
-	���ܣ�
-		1.�޸���ͼΪNULLƽ̨
-		2.�޸�map_msg�ķ�����directionΪ0����+3������+6������Ѫ��+1��ͨ�����ʹֻ�ܴ���һ��
+	负责人：土豆
+	功能：
+		1.修改贴图为NULL平台
+		2.修改map_msg的分数，direction为0分数+3，否则+6，并且血量+1，通过标记使只能触发一次
 	*/
 
-	// �������
+	// 触发标记
 	bool is_platform = false;
 
 	void PlatformChange(Player* player, int direction = 0)
 	{
-		// ������
+		// 检验标记
 		if (is_platform == false)
 		{
 			if (is_visited)
 			{
-				// ���ֲ���
-				mciSendString(_T("play resources/Ac��Ч.mp3 from 0"), NULL, 0, NULL);
+				// 音乐播放
+				mciSendString(_T("play resources/Ac音效.mp3 from 0"), NULL, 0, NULL);
 
-				// ����
+				// 计数
 				current_data->num_AC++;
 
-				// �޸���ͼΪNULL
+				// 修改贴图为NULL
 				img_platform = img_NULL_platform;
-				// directionΪ1����+6����Ѫ����һ���������+3
+				// direction为1分数+6并且血量加一，否则分数+3
 				if (direction)
 				{
 					map_msg->score += 6;
@@ -42,7 +42,7 @@ public:
 				}
 				else
 					map_msg->score += 3;
-				// ͨ�����ʹֻ�ܴ���һ��
+				// 通过标记使只能触发一次
 				is_platform = true;
 			}
 		}

@@ -1,4 +1,4 @@
-#include "login_scene.h"
+ï»¿#include "login_scene.h"
 #include "../../button/button/button.h"
 #include "../../button/login_button/login_button.h"
 #include "../../data.h"
@@ -62,7 +62,7 @@ void LoginScene::OnDraw()
 		outtextxy(70, 255 + i * 50, text1);
 
 		static TCHAR text2[64];
-		_stprintf_s(text2, _T("µÚ%d¹Ø"), data_list[i].unlocked_level + 1);
+		_stprintf_s(text2, _T("ç¬¬%då…³"), data_list[i].unlocked_level + 1);
 		outtextxy(320, 255 + i * 50, text2);
 
 
@@ -134,9 +134,9 @@ void LoginScene::OnInput(const ExMessage& msg)
 			else
 			{
 				static TCHAR text[64];
-				_stprintf_s(text, _T("ÇëÑ¡ÔñÍæ¼Ò!"));
+				_stprintf_s(text, _T("è¯·é€‰æ‹©ç©å®¶!"));
 
-				MessageBox(GetHWnd(), text, _T("½øÈëÓÎÏ·Ê§°Ü"), MB_OK);
+				MessageBox(GetHWnd(), text, _T("è¿›å…¥æ¸¸æˆå¤±è´¥"), MB_OK);
 			}
 			break;
 		case VK_ESCAPE:

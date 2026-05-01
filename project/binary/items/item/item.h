@@ -1,4 +1,4 @@
-#pragma once
+ï»¿#pragma once
 #include "../../player/player.h"
 #include "../../scene/game_scene/game_scene.h"
 #include"../../map/map.h"
@@ -15,12 +15,12 @@ extern IMAGE image_item_the_world;
 class item
 {
 protected:
-	int id;//µÀ¾ßid
-	int time_keeper;//¼ÆÊ±Æ÷
-	int cd;//µÀ¾ßcd
-	int duration;//µÀ¾ß³ÖĞøÊ±¼ä
-	bool is_cding;//ÊÇ·ñÔÚcdÖĞ
-	bool istriggered;//ÊÇ·ñ±»Ê¹ÓÃ
+	int id;//é“å…·id
+	int time_keeper;//è®¡æ—¶å™¨
+	int cd;//é“å…·cd
+	int duration;//é“å…·æŒç»­æ—¶é—´
+	bool is_cding;//æ˜¯å¦åœ¨cdä¸­
+	bool istriggered;//æ˜¯å¦è¢«ä½¿ç”¨
 	Player* player;
 	Map_Msg* map_msg;
 public:

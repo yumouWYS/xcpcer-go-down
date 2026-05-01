@@ -1,9 +1,9 @@
-#pragma once
+ï»¿#pragma once
 #include "../button/button.h"
 
 extern bool pause_back;
 
-//·µ»ØÓÎÏ·
+//è¿”å›æ¸¸æˆ
 class PauseBackGameButton :public Button
 {
 public:
@@ -18,7 +18,7 @@ protected:
 	}
 };
 
-//ÓÎÏ·ÉèÖÃ
+//æ¸¸æˆè®¾ç½®
 class PauseSetUpButton :public Button
 {
 public:
@@ -33,7 +33,7 @@ protected:
 	}
 };
 
-//·µ»Ø²Ëµ¥
+//è¿”å›èœå•
 class PauseBackMenuButton :public Button
 {
 public:

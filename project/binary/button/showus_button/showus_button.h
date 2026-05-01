@@ -1,9 +1,9 @@
-#pragma once
+ï»¿#pragma once
 
 
 #include "../button/button.h"
 
-// ¹ØÓÚÎÒÃÇµÄ·µ»Ø°´Å¥
+// å…³äºæˆ‘ä»¬çš„è¿”å›æŒ‰é’®
 class ShowUsButton :public Button
 {
 public:

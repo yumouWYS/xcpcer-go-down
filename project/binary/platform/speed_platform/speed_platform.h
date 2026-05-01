@@ -1,4 +1,4 @@
-#pragma once
+ï»¿#pragma once
 #include "../platform/platform.h"
 
 extern Data* current_data;
@@ -8,9 +8,9 @@ class speed_Platform :public Platform
 public:
 	speed_Platform(IMAGE img_platform, Map_Msg* map_msg) :Platform(img_platform, map_msg) {}
 	/*
-	¸ºÔğÈË£ºº­
-	¹¦ÄÜ£º
-		1.Íæ¼ÒÏòÓÒµÄËÙ¶È + 1.0
+	è´Ÿè´£äººï¼šæ¶µ
+	åŠŸèƒ½ï¼š
+		1.ç©å®¶å‘å³çš„é€Ÿåº¦ + 1.0
 	*/
 	void PlatformChange(Player* player, int direction = 0)
 	{

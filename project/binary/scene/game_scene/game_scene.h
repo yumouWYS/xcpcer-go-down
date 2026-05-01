@@ -1,4 +1,4 @@
-#pragma once
+ï»¿#pragma once
 
 #include "../scene/scene.h"
 #include "../../platform/platform/platform.h"
@@ -18,10 +18,10 @@ class GameScene :public Scene
 private:
 
 public:
-	//¹Ø¿¨ĞÅÏ¢
+	//å…³å¡ä¿¡æ¯
 	Map_Msg* map_msg = nullptr;
 	Player* player = nullptr;
-	//µÀ¾ßĞÅÏ¢
+	//é“å…·ä¿¡æ¯
 	std::vector<item*> item_list;
 	item* current_item = nullptr;
 	int current_item_num = 0;

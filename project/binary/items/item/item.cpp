@@ -1,10 +1,10 @@
-#include"item.h"
+ï»¿#include"item.h"
 
 /*
-	¸ºÔğÈË£ºÓàÄ³
-	¹¦ÄÜ£º
-		1.Èç¹ûistriggeredÎªtrue ¸üĞÂ¼ÆÊ±Æ÷time_keeper
-		2.Èç¹ûtime_keeper==duration £¬ĞŞ¸ÄistriggeredÎªfause£¬²¢µ÷ÓÃend
+	è´Ÿè´£äººï¼šä½™æŸ
+	åŠŸèƒ½ï¼š
+		1.å¦‚æœistriggeredä¸ºtrue æ›´æ–°è®¡æ—¶å™¨time_keeper
+		2.å¦‚æœtime_keeper==duration ï¼Œä¿®æ”¹istriggeredä¸ºfauseï¼Œå¹¶è°ƒç”¨end
 */
 void item::OnUpdate()
 {
@@ -51,22 +51,22 @@ void item::OnInput(const ExMessage& msg)
 	}
 }
 
-// »æÖÆ´øÓĞÍ¸Ã÷¶ÈµÄºÚÉ«ÃÉ°æº¯Êı
+// ç»˜åˆ¶å¸¦æœ‰é€æ˜åº¦çš„é»‘è‰²è’™ç‰ˆå‡½æ•°
 void item::DrawBlackOverlay(int x, int y, int width, int height, float overlay_ratio) {
 
-	// Éè¶¨ÃÉ°æµÄÑÕÉ«£¬Í¨¹ıµ÷Õû»Ò¶ÈÖµÀ´Ä£ÄâÍ¸Ã÷¶È
-	COLORREF overlayColor = RGB(0, 0, 0); // ³õÊ¼Îª´¿ºÚÉ«
+	// è®¾å®šè’™ç‰ˆçš„é¢œè‰²ï¼Œé€šè¿‡è°ƒæ•´ç°åº¦å€¼æ¥æ¨¡æ‹Ÿé€æ˜åº¦
+	COLORREF overlayColor = RGB(0, 0, 0); // åˆå§‹ä¸ºçº¯é»‘è‰²
 	if (overlay_ratio < 1.0f) {
-		// Í¨¹ıoverlay_ratioµ÷Õû»Ò¶ÈÖµ£¬Ä£ÄâÍ¸Ã÷¶ÈĞ§¹û
-		// Ê¹ÓÃoverlay_ratio³ËÒÔ255À´µÃµ½Ò»¸ö»Ò¶ÈÖµ£¨0-255£©
+		// é€šè¿‡overlay_ratioè°ƒæ•´ç°åº¦å€¼ï¼Œæ¨¡æ‹Ÿé€æ˜åº¦æ•ˆæœ
+		// ä½¿ç”¨overlay_ratioä¹˜ä»¥255æ¥å¾—åˆ°ä¸€ä¸ªç°åº¦å€¼ï¼ˆ0-255ï¼‰
 		BYTE grayValue = static_cast<BYTE>(overlay_ratio * 255);
 		overlayColor = RGB(grayValue, grayValue, grayValue);
 	}
 
-	// »æÖÆ¾ØĞÎÃÉ°æ
-	setfillcolor(overlayColor); // ÉèÖÃÌî³äÑÕÉ«
-	bar(x, y, x + width, y + height); // »æÖÆ¾ØĞÎ
+	// ç»˜åˆ¶çŸ©å½¢è’™ç‰ˆ
+	setfillcolor(overlayColor); // è®¾ç½®å¡«å……é¢œè‰²
+	bar(x, y, x + width, y + height); // ç»˜åˆ¶çŸ©å½¢
 }
-// Ê¾Àıµ÷ÓÃ
-// ¼ÙÉèÔÚ(50, 50)Î»ÖÃ»æÖÆÒ»¸ö100x100´óĞ¡µÄ¾ØĞÎÃÉ°æ£¬Í¸Ã÷¶ÈÎª50%£¨overlay_ratio=0.5£©
+// ç¤ºä¾‹è°ƒç”¨
+// å‡è®¾åœ¨(50, 50)ä½ç½®ç»˜åˆ¶ä¸€ä¸ª100x100å¤§å°çš„çŸ©å½¢è’™ç‰ˆï¼Œé€æ˜åº¦ä¸º50%ï¼ˆoverlay_ratio=0.5ï¼‰
 // DrawBlackOverlay(50, 50, 100, 100, 0.5f);

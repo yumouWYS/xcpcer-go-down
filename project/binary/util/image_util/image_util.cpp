@@ -1,7 +1,7 @@
-/*
-	������:ja1u0va
-	ʹ��˵��:һЩ����ͼƬ�ļ��ĺ���
-	����:
+﻿/*
+	负责人:ja1u0va
+	使用说明:一些处理图片文件的函数
+	例子:
 
 
 
@@ -12,11 +12,11 @@
 #include <graphics.h>
 #include "../../atlas/atlas.h"
 
-#pragma comment(lib,"MSIMG32.LIB")// ���ӵ��ض��Ŀ�
+#pragma comment(lib,"MSIMG32.LIB")// 链接到特定的库
 
-// ��תͼƬ�ĺ���
-// Ӧ�ô˺���,ֻ����Ⱦһ�������ͼƬ�ز�
-// src��תǰ��ԭͼƬ  dst��ת���Ŀ��ͼƬ
+// 翻转图片的函数
+// 应用此函数,只需渲染一个方向的图片素材
+// src翻转前的原图片  dst翻转后的目标图片
 void FlipImage(IMAGE* src, IMAGE* dst)
 {
 	int w = src->getwidth();
@@ -35,7 +35,7 @@ void FlipImage(IMAGE* src, IMAGE* dst)
 	}
 }
 
-// ��תͼ������
+// 翻转图集函数
 void FlipAtlas(Atlas& src, Atlas& dst)
 {
 	dst.Clear();
@@ -48,7 +48,7 @@ void FlipAtlas(Atlas& src, Atlas& dst)
 
 }
 
-// ����������Ⱦ��͸��ͼ���ͼƬ�ĺ���
+// 用来正常渲染含透明图层的图片的函数
 void PutImage(int x, int y, IMAGE* img)
 {
 	int w = img->getwidth();

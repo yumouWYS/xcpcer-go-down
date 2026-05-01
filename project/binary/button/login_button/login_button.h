@@ -1,15 +1,15 @@
-#pragma once
+ï»¿#pragma once
 
 #include "../button/button.h"
 #include "../../data.h"
-#pragma warning(disable:4996) // ½ûÓÃÊ¹ÓÃwstombs´øÀ´µÄ¾¯¸æ
+#pragma warning(disable:4996) // ç¦ç”¨ä½¿ç”¨wstombså¸¦æ¥çš„è­¦å‘Š
 
 extern vector<Data> data_list;
 extern Data* current_data;
 
 extern bool running;
 
-// ĞÂ½¨´æµµ
+// æ–°å»ºå­˜æ¡£
 class LoginNewButton :public Button
 {
 public:
@@ -23,9 +23,9 @@ protected:
 		if (data_list.size() >= 3)
 		{
 			static TCHAR text[64];
-			_stprintf_s(text, _T("Íæ¼ÒÊıÁ¿³¬³öÉÏÏŞ!"));
+			_stprintf_s(text, _T("ç©å®¶æ•°é‡è¶…å‡ºä¸Šé™!"));
 
-			MessageBox(GetHWnd(), text, _T("´´½¨ĞÂÓÃ»§Ê§°Ü"), MB_OK);
+			MessageBox(GetHWnd(), text, _T("åˆ›å»ºæ–°ç”¨æˆ·å¤±è´¥"), MB_OK);
 
 			OnEnter();
 
@@ -34,29 +34,29 @@ protected:
 
 		Data new_data;
 		wchar_t s[12];
-		InputBox(s, 12, L"ÊäÈëÍæ¼ÒĞÕÃû\nÇëÊäÈëÓ¢ÎÄÃûÅ¶");
+		InputBox(s, 12, L"è¾“å…¥ç©å®¶å§“å\nè¯·è¾“å…¥è‹±æ–‡åå“¦");
 
 		wcstombs(new_data.name, s, sizeof(new_data.name));
 
 		if (strcmp(new_data.name, "") == 0)
 		{
 			static TCHAR text[64];
-			_stprintf_s(text, _T("Ãû³Æ²»ÄÜÎª¿Õ!"));
+			_stprintf_s(text, _T("åç§°ä¸èƒ½ä¸ºç©º!"));
 
-			MessageBox(GetHWnd(), text, _T("´´½¨ĞÂÓÃ»§Ê§°Ü"), MB_OK);
+			MessageBox(GetHWnd(), text, _T("åˆ›å»ºæ–°ç”¨æˆ·å¤±è´¥"), MB_OK);
 		}
 		else
 		{
 			data_list.push_back(new_data);
 		}
 
-		// ÊÇ°´Å¥±ä»ØÄ¬ÈÏ×´Ì¬
+		// æ˜¯æŒ‰é’®å˜å›é»˜è®¤çŠ¶æ€
 		OnEnter();
 	}
 };
 
 
-// É¾³ı´æµµ
+// åˆ é™¤å­˜æ¡£
 class LoginDeleteButton :public Button
 {
 public:
@@ -68,16 +68,16 @@ protected:
 	void OnClick()
 	{
 		wchar_t delete_num[5];
-		InputBox(delete_num, 5, L"ÇëÎÊÒªÉ¾³ıµÚ¼¸Î»Íæ¼Ò");
+		InputBox(delete_num, 5, L"è¯·é—®è¦åˆ é™¤ç¬¬å‡ ä½ç©å®¶");
 
 		int num = _wtoi(delete_num);
 
 		if (num<1 || num>data_list.size())
 		{
 			static TCHAR text[64];
-			_stprintf_s(text, _T("ÇëÊäÈëÕıÈ·µÄÊı×Ö!"));
+			_stprintf_s(text, _T("è¯·è¾“å…¥æ­£ç¡®çš„æ•°å­—!"));
 
-			MessageBox(GetHWnd(), text, _T("É¾³ıÓÃ»§Ê§°Ü"), MB_OK);
+			MessageBox(GetHWnd(), text, _T("åˆ é™¤ç”¨æˆ·å¤±è´¥"), MB_OK);
 
 		}
 		else
@@ -93,12 +93,12 @@ protected:
 				current_data = nullptr;
 		}
 
-		// ÊÇ°´Å¥±ä»ØÄ¬ÈÏ×´Ì¬
+		// æ˜¯æŒ‰é’®å˜å›é»˜è®¤çŠ¶æ€
 		OnEnter();
 	}
 };
 
-// ·µ»Ø²Ëµ¥
+// è¿”å›èœå•
 class LoginReturnButton :public Button
 {
 public:

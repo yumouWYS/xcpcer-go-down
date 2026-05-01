@@ -1,4 +1,4 @@
-#pragma once
+ï»¿#pragma once
 #include "../platform/platform.h"
 
 extern Data* current_data;
@@ -8,24 +8,24 @@ class bounce_Platform :public Platform
 public:
 	bounce_Platform(IMAGE img_platform, Map_Msg* map_msg) :Platform(img_platform, map_msg) {}
 	/*
-	¸ºÔðÈË£ºÍÁ¶¹
-	¹¦ÄÜ£º
-		1.direction = 1Íæ¼ÒyÖáµÄËÙ¶ÈÐÞ¸ÄÎª10(ÏÂÎªÕý
-		2.·ñÔòÍæ¼ÒyÖáµÄËÙ¶ÈÐÞ¸ÄÎª-10
+	è´Ÿè´£äººï¼šåœŸè±†
+	åŠŸèƒ½ï¼š
+		1.direction = 1çŽ©å®¶yè½´çš„é€Ÿåº¦ä¿®æ”¹ä¸º10(ä¸‹ä¸ºæ­£
+		2.å¦åˆ™çŽ©å®¶yè½´çš„é€Ÿåº¦ä¿®æ”¹ä¸º-10
 	*/
 	void PlatformChange(Player* player, int direction = 0)
 	{
-		mciSendString(_T("play resources/ÌøÔ¾ÒôÐ§.mp3 from 0"), NULL, 0, NULL);
+		mciSendString(_T("play resources/è·³è·ƒéŸ³æ•ˆ.mp3 from 0"), NULL, 0, NULL);
 
 		current_data->num_bounce++;
 
 		if (is_visited) {
 			if (direction) {
-				//Íæ¼ÒyÖáµÄËÙ¶ÈÐÞ¸ÄÎª10
+				//çŽ©å®¶yè½´çš„é€Ÿåº¦ä¿®æ”¹ä¸º10
 				player->velocity.y = 10;
 			}
 			else {
-				//Íæ¼ÒyÖáµÄËÙ¶ÈÐÞ¸ÄÎª-15
+				//çŽ©å®¶yè½´çš„é€Ÿåº¦ä¿®æ”¹ä¸º-15
 				player->velocity.y = -14;
 				player->is_on_platform = false;
 				player->down_platform = nullptr;

@@ -1,4 +1,4 @@
-#include "../../data.h"
+ï»¿#include "../../data.h"
 #include "select_level_scene.h"
 #include "../scene_manager/scene_manager.h"
 #include "../../player/player.h"
@@ -27,8 +27,8 @@ void SelectLevelScene::OnDraw()
 	setbkmode(TRANSPARENT);
 
 	settextstyle(35, 0, _T("IPix"));
-	outtextxy(205, 190, _T("¹Ø¿¨"));
-	outtextxy(545, 190, _T("ËµÃ÷"));
+	outtextxy(205, 190, _T("å…³å¡"));
+	outtextxy(545, 190, _T("è¯´æ˜"));
 
 
 	if (is_A_down)
@@ -60,23 +60,23 @@ void SelectLevelScene::OnDraw()
 	if (is_enter_down)
 	{
 		settextcolor(RGB(255, 255, 0));
-		outtextxy(80, 410, _T("¿ªÊ¼"));
+		outtextxy(80, 410, _T("å¼€å§‹"));
 		settextcolor(RGB(255, 255, 255));
 	}
 	else
 	{
-		outtextxy(80, 410, _T("¿ªÊ¼"));
+		outtextxy(80, 410, _T("å¼€å§‹"));
 	}
 
 	if (is_esc_down)
 	{
 		settextcolor(RGB(255, 255, 0));
-		outtextxy(300, 410, _T("·µ»Ø"));
+		outtextxy(300, 410, _T("è¿”å›"));
 		settextcolor(RGB(255, 255, 255));
 	}
 	else
 	{
-		outtextxy(300, 410, _T("·µ»Ø"));
+		outtextxy(300, 410, _T("è¿”å›"));
 	}
 
 	static TCHAR text[64];
@@ -87,71 +87,71 @@ void SelectLevelScene::OnDraw()
 	{
 	case 0:
 		settextstyle(30, 0, _T("IPix"));
-		outtextxy(480, 250, _T("ÄãÃ²ËÆĞèÒªÍ¨¹ı"));
-		outtextxy(480, 300, _T("ËùÓĞÑùÀı¡£"));
+		outtextxy(480, 250, _T("ä½ è²Œä¼¼éœ€è¦é€šè¿‡"));
+		outtextxy(480, 300, _T("æ‰€æœ‰æ ·ä¾‹ã€‚"));
 		break;
 	case 1:
 		settextstyle(30, 0, _T("IPix"));
-		outtextxy(480, 250, _T("½èÓÃµÀ¾ßÀ´Í¨¹Ø"));
-		outtextxy(480, 300, _T("°´ÏÂQ»òEÊ¹ÓÃ"));
+		outtextxy(480, 250, _T("å€Ÿç”¨é“å…·æ¥é€šå…³"));
+		outtextxy(480, 300, _T("æŒ‰ä¸‹Qæˆ–Eä½¿ç”¨"));
 		break;
 	case 2:
 		settextstyle(30, 0, _T("IPix"));
-		outtextxy(480, 250, _T("Ğ¡ĞÄTLEÆ½Ì¨"));
-		outtextxy(480, 300, _T("Òª¿ªÊ¼¼ÓËÙÁË"));
-		outtextxy(480, 350, _T("£¨¶¥ËüÓĞÆæĞ§£©"));
+		outtextxy(480, 250, _T("å°å¿ƒTLEå¹³å°"));
+		outtextxy(480, 300, _T("è¦å¼€å§‹åŠ é€Ÿäº†"));
+		outtextxy(480, 350, _T("ï¼ˆé¡¶å®ƒæœ‰å¥‡æ•ˆï¼‰"));
 		break;
 	case 3:
 		settextstyle(30, 0, _T("IPix"));
-		outtextxy(480, 250, _T("Ğ¡ĞÄMLEÆ½Ì¨"));
-		outtextxy(480, 300, _T("Äã»ñµÃÁËĞÂµÀ¾ß"));
-		outtextxy(480, 350, _T("Õ¦ÍßÂ³¶à£¡"));
-		outtextxy(480, 400, _T("°´CTRLÇĞ»»µÀ¾ß"));
+		outtextxy(480, 250, _T("å°å¿ƒMLEå¹³å°"));
+		outtextxy(480, 300, _T("ä½ è·å¾—äº†æ–°é“å…·"));
+		outtextxy(480, 350, _T("å’‹ç“¦é²å¤šï¼"));
+		outtextxy(480, 400, _T("æŒ‰CTRLåˆ‡æ¢é“å…·"));
 		break;
 	case 4:
 		settextstyle(30, 0, _T("IPix"));
-		outtextxy(480, 250, _T("È¥ÊÔÒ»ÏÂCEÆ½Ì¨"));
-		outtextxy(480, 300, _T("£¨ÊÔÊÔ¾ÍÊÅÊÀ"));
-		outtextxy(480, 350, _T("ĞÂµÀ¾ß£º¸´»î¼×"));
+		outtextxy(480, 250, _T("å»è¯•ä¸€ä¸‹CEå¹³å°"));
+		outtextxy(480, 300, _T("ï¼ˆè¯•è¯•å°±é€ä¸–"));
+		outtextxy(480, 350, _T("æ–°é“å…·ï¼šå¤æ´»ç”²"));
 		break;
 	case 5:
 		settextstyle(30, 0, _T("IPix"));
-		outtextxy(480, 250, _T("¿Õ¼äÓĞÏŞ"));
-		outtextxy(480, 300, _T("ºÃ¶àµÄMLE£¡"));
-		outtextxy(480, 350, _T("ĞÂµÀ¾ß£º"));
-		outtextxy(480, 400, _T("Ê±¼ä»ØËİ"));
+		outtextxy(480, 250, _T("ç©ºé—´æœ‰é™"));
+		outtextxy(480, 300, _T("å¥½å¤šçš„MLEï¼"));
+		outtextxy(480, 350, _T("æ–°é“å…·ï¼š"));
+		outtextxy(480, 400, _T("æ—¶é—´å›æº¯"));
 		break;
 	case 6:
 		settextstyle(30, 0, _T("IPix"));
-		outtextxy(480, 250, _T("Ê±¼äÓĞÏŞ"));
-		outtextxy(480, 300, _T("±©Á¦ÊÇÓĞ¼«ÏŞµÄ"));
-		outtextxy(480, 350, _T("ĞÂµÀ¾ß£º"));
-		outtextxy(480, 400, _T("×ĞÏ¸ÉÕ¿¾"));
+		outtextxy(480, 250, _T("æ—¶é—´æœ‰é™"));
+		outtextxy(480, 300, _T("æš´åŠ›æ˜¯æœ‰æé™çš„"));
+		outtextxy(480, 350, _T("æ–°é“å…·ï¼š"));
+		outtextxy(480, 400, _T("ä»”ç»†çƒ§çƒ¤"));
 		break;
 	case 7:
 		settextstyle(30, 0, _T("IPix"));
-		outtextxy(480, 250, _T("Õ¹Ê¾Éí·¨"));
-		outtextxy(480, 300, _T("ĞÂµÀ¾ß£º·ÉÀ×Éñ"));
-		outtextxy(480, 350, _T("¼ç¸º»ğÓ°Ö®Ãû"));
-		outtextxy(480, 400, _T("ÎÒ²»ÄÜÊä£¡"));
+		outtextxy(480, 250, _T("å±•ç¤ºèº«æ³•"));
+		outtextxy(480, 300, _T("æ–°é“å…·ï¼šé£é›·ç¥"));
+		outtextxy(480, 350, _T("è‚©è´Ÿç«å½±ä¹‹å"));
+		outtextxy(480, 400, _T("æˆ‘ä¸èƒ½è¾“ï¼"));
 		break;
 	case 8:
 		settextstyle(30, 0, _T("IPix"));
-		outtextxy(480, 250, _T("ËÀÍöµØ´ø"));
-		outtextxy(480, 300, _T("Ğ¡ĞÄÃ¿Ò»¸öCE"));
+		outtextxy(480, 250, _T("æ­»äº¡åœ°å¸¦"));
+		outtextxy(480, 300, _T("å°å¿ƒæ¯ä¸€ä¸ªCE"));
 		break;
 	case 9:
 		settextstyle(30, 0, _T("IPix"));
-		outtextxy(480, 250, _T("×îºóÒ»Õ½"));
-		outtextxy(480, 300, _T("ÄãÒªÌÓ³öÕâÀïÁË"));
-		outtextxy(480, 350, _T("ÕæµÄÂğ£¿"));
+		outtextxy(480, 250, _T("æœ€åä¸€æˆ˜"));
+		outtextxy(480, 300, _T("ä½ è¦é€ƒå‡ºè¿™é‡Œäº†"));
+		outtextxy(480, 350, _T("çœŸçš„å—ï¼Ÿ"));
 		break;
 	case 10:
 		settextstyle(30, 0, _T("IPix"));
-		outtextxy(480, 250, _T("ÄãÃ²ËÆÀ´µ½ÁË"));
-		outtextxy(480, 300, _T("²»¸ÃÀ´µÄµØ·½"));
-		outtextxy(480, 350, _T("ÄãÌÓ×ßÁËÂğ£¿"));
-		outtextxy(480, 400, _T("ÈçÌÓ"));
+		outtextxy(480, 250, _T("ä½ è²Œä¼¼æ¥åˆ°äº†"));
+		outtextxy(480, 300, _T("ä¸è¯¥æ¥çš„åœ°æ–¹"));
+		outtextxy(480, 350, _T("ä½ é€ƒèµ°äº†å—ï¼Ÿ"));
+		outtextxy(480, 400, _T("å¦‚é€ƒ"));
 		break;
 	}
 }
@@ -174,9 +174,9 @@ void SelectLevelScene::OnInput(const ExMessage& msg)
 			if (level > current_data->unlocked_level + 1)
 			{
 				static TCHAR text[64];
-				_stprintf_s(text, _T("½¨ÒéÍ¨¹ıÇ°ÃæµÄ¹Ø¿¨Ö®ºó,ÔÙÀ´ÌôÕ½!"));
+				_stprintf_s(text, _T("å»ºè®®é€šè¿‡å‰é¢çš„å…³å¡ä¹‹å,å†æ¥æŒ‘æˆ˜!"));
 
-				MessageBox(GetHWnd(), text, _T("ÎÂÜ°ÌáÊ¾"), MB_OK);
+				MessageBox(GetHWnd(), text, _T("æ¸©é¦¨æç¤º"), MB_OK);
 			}
 			scene_manager.SwitchTo(SceneManager::SceneType::Game);
 			break;
@@ -237,9 +237,9 @@ void SelectLevelScene::OnInput(const ExMessage& msg)
 				if (level > current_data->unlocked_level + 1)
 				{
 					static TCHAR text[64];
-					_stprintf_s(text, _T("½¨ÒéÍ¨¹ıÇ°ÃæµÄ¹Ø¿¨Ö®ºó,ÔÙÀ´ÌôÕ½!"));
+					_stprintf_s(text, _T("å»ºè®®é€šè¿‡å‰é¢çš„å…³å¡ä¹‹å,å†æ¥æŒ‘æˆ˜!"));
 
-					MessageBox(GetHWnd(), text, _T("ÎÂÜ°ÌáÊ¾"), MB_OK);
+					MessageBox(GetHWnd(), text, _T("æ¸©é¦¨æç¤º"), MB_OK);
 				}
 
 				scene_manager.SwitchTo(SceneManager::SceneType::Game);

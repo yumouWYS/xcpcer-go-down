@@ -1,11 +1,11 @@
-#include"item_carefully_BBQ.h"
+ï»¿#include"item_carefully_BBQ.h"
 
 /*
-	¸ºÔğÈË£ºMinato
-	²ÎÊı£ºµØÍ¼¡¢ÈËÎïÖ¸ÕëĞÅÏ¢
-	¹¦ÄÜ£º
-		1.½«Ö¸ÕëĞÅÏ¢´æ´¢µ½protectedÖĞµÄĞÅÏ¢ÖĞ
-		2.¸ù¾İdocÉè¼ÆÎÄµµ£¬³õÊ¼»¯time_keeper¡¢cd¡¢duration¡¢is_cding¡¢istriggered¡£
+	è´Ÿè´£äººï¼šMinato
+	å‚æ•°ï¼šåœ°å›¾ã€äººç‰©æŒ‡é’ˆä¿¡æ¯
+	åŠŸèƒ½ï¼š
+		1.å°†æŒ‡é’ˆä¿¡æ¯å­˜å‚¨åˆ°protectedä¸­çš„ä¿¡æ¯ä¸­
+		2.æ ¹æ®docè®¾è®¡æ–‡æ¡£ï¼Œåˆå§‹åŒ–time_keeperã€cdã€durationã€is_cdingã€istriggeredã€‚
 */
 extern IMAGE image_item_carefully_BBQ;
 item_carefully_BBQ::item_carefully_BBQ(Player* player, Map_Msg* map_msg)
@@ -22,50 +22,50 @@ item_carefully_BBQ::item_carefully_BBQ(Player* player, Map_Msg* map_msg)
 }
 
 /*
-	¸ºÔğÈË£º
-	¹¦ÄÜ£º
-		1.»æÖÆÒ»¸ö100*100µÄµÀ¾ßÍ¼ÏñÔÚ×óÉÏ½Ç
-		2.Èç¹ûµÀ¾ßÔÚcdÖĞ£¨is_cding == true£©£¬¸ù¾İtime_keeperÓëcdµÄ±ÈÀı»æÖÆµÀ¾ßÍ¼ÏñÉÏµÄºÚÉ«ÃÉ°æ
+	è´Ÿè´£äººï¼š
+	åŠŸèƒ½ï¼š
+		1.ç»˜åˆ¶ä¸€ä¸ª100*100çš„é“å…·å›¾åƒåœ¨å·¦ä¸Šè§’
+		2.å¦‚æœé“å…·åœ¨cdä¸­ï¼ˆis_cding == trueï¼‰ï¼Œæ ¹æ®time_keeperä¸cdçš„æ¯”ä¾‹ç»˜åˆ¶é“å…·å›¾åƒä¸Šçš„é»‘è‰²è’™ç‰ˆ
 */
 void item_carefully_BBQ::OnDarw()
 {
-	// µÀ¾ßÍ¼ÏñµÄÓÒÉÏ½Ç×ø±ê
+	// é“å…·å›¾åƒçš„å³ä¸Šè§’åæ ‡
 	int x = 550;
 	int y = 50;
-	// µÀ¾ßÍ¼ÏñµÄ¿í¶ÈºÍ¸ß¶È
+	// é“å…·å›¾åƒçš„å®½åº¦å’Œé«˜åº¦
 	int width = 100;
 	int height = 100;
 
 	IMAGE* itemImage = &image_item_carefully_BBQ;
-	// »æÖÆµÀ¾ßÍ¼Ïñµ½×óÉÏ½Ç
+	// ç»˜åˆ¶é“å…·å›¾åƒåˆ°å·¦ä¸Šè§’
 
 	PutImage(x, y, itemImage);
-	outtextxy(530, 150, _T("×ĞÏ¸ÉÕ¿¾"));
-	outtextxy(530, 170, _T("»ºËÙ+»º½µ"));
+	outtextxy(530, 150, _T("ä»”ç»†çƒ§çƒ¤"));
+	outtextxy(530, 170, _T("ç¼“é€Ÿ+ç¼“é™"));
 
-	// ¼ì²éµÀ¾ßÊÇ·ñÔÚCDÖĞ
+	// æ£€æŸ¥é“å…·æ˜¯å¦åœ¨CDä¸­
 	if (is_cding) {
-		// ¼ÆËãÃÉ°æ¸²¸ÇµÄ±ÈÀı
+		// è®¡ç®—è’™ç‰ˆè¦†ç›–çš„æ¯”ä¾‹
 		float overlay_ratio = static_cast<float>(time_keeper) / cd;
-		// È·±£±ÈÀı²»»á³¬¹ı1.0
+		// ç¡®ä¿æ¯”ä¾‹ä¸ä¼šè¶…è¿‡1.0
 		if (overlay_ratio > 1.0f) {
 			overlay_ratio = 1.0f;
 		}
 
-		// ÔÚµÀ¾ßÍ¼ÏñÉÏ»æÖÆºÚÉ«ÃÉ°æ
+		// åœ¨é“å…·å›¾åƒä¸Šç»˜åˆ¶é»‘è‰²è’™ç‰ˆ
 		DrawBlackOverlay(x, y, width, height, overlay_ratio);
 	}
 }
 
 /*
-	¸ºÔğÈË£º
-	¹¦ÄÜ£º
-		1.speed½µµÍµ½ 0.5
-		2.¸üĞÂistriggeredÎªtrue
+	è´Ÿè´£äººï¼š
+	åŠŸèƒ½ï¼š
+		1.speedé™ä½åˆ° 0.5
+		2.æ›´æ–°istriggeredä¸ºtrue
 */
 void item_carefully_BBQ::triggering()
 {
-	mciSendString(_T("play resources/ËÙ¶È¼õ»º.mp3 from 0"), NULL, 0, NULL);
+	mciSendString(_T("play resources/é€Ÿåº¦å‡ç¼“.mp3 from 0"), NULL, 0, NULL);
 	istriggered = 1;
 	player->max_speed_y = 2.5;
 	map_msg->speed = 0.5f;
@@ -76,9 +76,9 @@ void item_carefully_BBQ::triggering()
 }
 
 /*
-	¸ºÔğÈË£º
-	¹¦ÄÜ£º
-		1.µÖÏûtriggeringµÄĞ§¹û
+	è´Ÿè´£äººï¼š
+	åŠŸèƒ½ï¼š
+		1.æŠµæ¶ˆtriggeringçš„æ•ˆæœ
 */
 void item_carefully_BBQ::end_trigger()
 {

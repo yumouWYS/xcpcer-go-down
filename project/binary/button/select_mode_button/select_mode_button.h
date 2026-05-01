@@ -1,11 +1,11 @@
-#pragma once
+ï»¿#pragma once
 
 #include "../../data.h"
 #include "../button/button.h"
 extern int level;
 extern Data* current_data;
 
-// ÆÕÍ¨Ä£Ê½
+// æ™®é€šæ¨¡å¼
 class SelectModeNormalButton :public Button
 {
 public:
@@ -21,7 +21,7 @@ protected:
 };
 
 
-// ÌôÕ½Ä£Ê½
+// æŒ‘æˆ˜æ¨¡å¼
 class SelectModeChallengeButton :public Button
 {
 public:
@@ -36,15 +36,15 @@ protected:
 		if (current_data->unlocked_level < 10)
 		{
 			static TCHAR text[64];
-			_stprintf_s(text, _T("½¨ÒéÍ¨¹ýÇ°ÃæµÄ¹Ø¿¨Ö®ºó,ÔÙÀ´ÌôÕ½!"));
+			_stprintf_s(text, _T("å»ºè®®é€šè¿‡å‰é¢çš„å…³å¡ä¹‹åŽ,å†æ¥æŒ‘æˆ˜!"));
 
-			MessageBox(GetHWnd(), text, _T("ÎÂÜ°ÌáÊ¾"), MB_OK);
+			MessageBox(GetHWnd(), text, _T("æ¸©é¦¨æç¤º"), MB_OK);
 		}
 		scene_manager.SwitchTo(SceneManager::SceneType::SelectItem);
 	}
 };
 
-// ·µ»Ø²Ëµ¥
+// è¿”å›žèœå•
 class SelectModeReturnButton :public Button
 {
 public:

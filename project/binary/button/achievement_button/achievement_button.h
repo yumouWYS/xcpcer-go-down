@@ -1,13 +1,13 @@
-
+ï»¿
 #pragma once
 #include "../../button/button/button.h"
 
-#include "../../scene/scene_manager/scene_manager.h" // ¼ÙÉèÕâÊÇÄãµÄSceneManagerÀàµÄÍ·ÎÄ¼ş
+#include "../../scene/scene_manager/scene_manager.h" // å‡è®¾è¿™æ˜¯ä½ çš„SceneManagerç±»çš„å¤´æ–‡ä»¶
 
-extern bool running; // Íâ²¿ÉùÃ÷µÄÈ«¾Ö±äÁ¿£¬ÓÃÓÚ¿ØÖÆÓÎÏ·ÔËĞĞ
-extern SceneManager scene_manager; // Íâ²¿ÉùÃ÷µÄSceneManager¶ÔÏó£¬ÓÃÓÚ³¡¾°ÇĞ»»
+extern bool running; // å¤–éƒ¨å£°æ˜çš„å…¨å±€å˜é‡ï¼Œç”¨äºæ§åˆ¶æ¸¸æˆè¿è¡Œ
+extern SceneManager scene_manager; // å¤–éƒ¨å£°æ˜çš„SceneManagerå¯¹è±¡ï¼Œç”¨äºåœºæ™¯åˆ‡æ¢
 
-// ·µ»Ø²Ëµ¥°´Å¥
+// è¿”å›èœå•æŒ‰é’®
 class AchievementReturnMenuButton : public Button {
 public:
     AchievementReturnMenuButton(RECT rect, LPCTSTR path_img_idle, LPCTSTR path_img_hovered, LPCTSTR path_img_pushed, int width, int height)
@@ -16,11 +16,11 @@ public:
 
 protected:
     void OnClick() override {
-        scene_manager.SwitchTo(SceneManager::SceneType::Menu); // ÇĞ»»µ½Ö÷²Ëµ¥³¡¾°
+        scene_manager.SwitchTo(SceneManager::SceneType::Menu); // åˆ‡æ¢åˆ°ä¸»èœå•åœºæ™¯
     }
 };
 
-// ²é¿´³É¾ÍÏêÏ¸ĞÅÏ¢°´Å¥£¨ÕâÀï¼ÙÉèÃ¿¸ö³É¾Í¶¼ÓĞÒ»¸öÎ¨Ò»µÄID£©
+// æŸ¥çœ‹æˆå°±è¯¦ç»†ä¿¡æ¯æŒ‰é’®ï¼ˆè¿™é‡Œå‡è®¾æ¯ä¸ªæˆå°±éƒ½æœ‰ä¸€ä¸ªå”¯ä¸€çš„IDï¼‰
 class AchievementDetailButton : public Button {
 public:
     AchievementDetailButton(RECT rect, LPCTSTR path_img_idle, LPCTSTR path_img_hovered, LPCTSTR path_img_pushed, int width, int height, int achievementId)
@@ -30,15 +30,15 @@ public:
 protected:
     void OnClick() override 
     {
-        // ÕâÀï¿ÉÒÔÌí¼Ó²é¿´³É¾ÍÏêÏ¸ĞÅÏ¢µÄÂß¼­£¬±ÈÈç´ò¿ªÒ»¸ö¶Ô»°¿ò»òÇĞ»»µ½ÁíÒ»¸ö½çÃæÏÔÊ¾ÏêÏ¸ĞÅÏ¢
-        // ¼ÙÉèÎÒÃÇÓĞÒ»¸öº¯ÊıShowAchievementDetailÀ´ÏÔÊ¾ÏêÏ¸ĞÅÏ¢
+        // è¿™é‡Œå¯ä»¥æ·»åŠ æŸ¥çœ‹æˆå°±è¯¦ç»†ä¿¡æ¯çš„é€»è¾‘ï¼Œæ¯”å¦‚æ‰“å¼€ä¸€ä¸ªå¯¹è¯æ¡†æˆ–åˆ‡æ¢åˆ°å¦ä¸€ä¸ªç•Œé¢æ˜¾ç¤ºè¯¦ç»†ä¿¡æ¯
+        // å‡è®¾æˆ‘ä»¬æœ‰ä¸€ä¸ªå‡½æ•°ShowAchievementDetailæ¥æ˜¾ç¤ºè¯¦ç»†ä¿¡æ¯
         //ShowAchievementDetail(achievementId_);
     }
 
 private:
-    int achievementId_; // ³É¾ÍµÄID£¬ÓÃÓÚ±êÊ¶Òª²é¿´µÄ³É¾Í
+    int achievementId_; // æˆå°±çš„IDï¼Œç”¨äºæ ‡è¯†è¦æŸ¥çœ‹çš„æˆå°±
 
-    // ¼ÙÉèÕâÊÇÒ»¸öÔÚÆäËûµØ·½¶¨ÒåµÄº¯Êı£¬ÓÃÓÚÏÔÊ¾³É¾ÍµÄÏêÏ¸ĞÅÏ¢
+    // å‡è®¾è¿™æ˜¯ä¸€ä¸ªåœ¨å…¶ä»–åœ°æ–¹å®šä¹‰çš„å‡½æ•°ï¼Œç”¨äºæ˜¾ç¤ºæˆå°±çš„è¯¦ç»†ä¿¡æ¯
     //void ShowAchievementDetail(int achievementId);
 };
 

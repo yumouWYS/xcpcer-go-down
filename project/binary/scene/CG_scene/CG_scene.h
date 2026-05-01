@@ -1,7 +1,7 @@
-/*
-CG½çÃæ
-¸ºÔğÈË£ºÖ¸¶ÌÇÙ³¤
-	¹¦ÄÜ£º
+ï»¿/*
+CGç•Œé¢
+è´Ÿè´£äººï¼šæŒ‡çŸ­ç´é•¿
+	åŠŸèƒ½ï¼š
 */
 
 
@@ -15,8 +15,8 @@ class CGScene :public Scene
 {
 
 private:
-	int current = 0;     // ¼ÇÂ¼µ±Ç°²¥·Åµ½µÚ¼¸ÕÅCG
-	int len;            // ¼ÇÂ¼CG³¤¶È
+	int current = 0;     // è®°å½•å½“å‰æ’­æ”¾åˆ°ç¬¬å‡ å¼ CG
+	int len;            // è®°å½•CGé•¿åº¦
 
 public:
 	CGScene() = default;

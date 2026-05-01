@@ -1,9 +1,9 @@
-#pragma once
+ï»¿#pragma once
 #include "../scene/scene.h"
 
 /*
-ËÀÍö½çÃæ
-¸ºÔğÈË£º°¢·ú
+æ­»äº¡ç•Œé¢
+è´Ÿè´£äººï¼šé˜¿æ°Ÿ
 */
 
 class DeathScene :public Scene

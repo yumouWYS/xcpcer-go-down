@@ -1,4 +1,4 @@
-#pragma once
+ï»¿#pragma once
 #include "../scene/scene.h"
 #include "../scene_manager/scene_manager.h"
 #include "../../button/button/button.h"
@@ -6,9 +6,9 @@
 #include <iostream>	
 
 /*
-³É¾Í½çÃæ
-	¸ºÔğÈË£ºminato
-	¹¦ÄÜ£º¸ù¾İĞèÇóÎÄµµ£¬Íê³É¹¦ÄÜ£¬Ìî³äËØ²Ä
+æˆå°±ç•Œé¢
+	è´Ÿè´£äººï¼šminato
+	åŠŸèƒ½ï¼šæ ¹æ®éœ€æ±‚æ–‡æ¡£ï¼Œå®ŒæˆåŠŸèƒ½ï¼Œå¡«å……ç´ æ
 */
 
 class AchievementScene :public Scene
@@ -17,7 +17,7 @@ private:
 	const int PAGE_NUM = 12;
 	bool is_A_down = false;
 	bool is_D_down = false;
-	bool is_peek = false;	// ÊÇ·ñÍµÍµ²é¿´³É¾Í
+	bool is_peek = false;	// æ˜¯å¦å·å·æŸ¥çœ‹æˆå°±
 	int current_page = 0;
 public:
 	AchievementScene() = default;

@@ -1,33 +1,33 @@
-#pragma once
+ï»¿#pragma once
 /*
-	¸ºÔğÈË:ja1u0va
-	¹¦ÄÜ:
-		1.µ¼Èë°´Å¥ËØ²Ä
-		2.»æÖÆ°´Å¥ËØ²Ä
-		3.¸üĞÂ°´Å¥×´Ì¬
-		4.ÊµÏÖÌø×ª¹¦ÄÜ
-	Ê¾Àı:
+	è´Ÿè´£äºº:ja1u0va
+	åŠŸèƒ½:
+		1.å¯¼å…¥æŒ‰é’®ç´ æ
+		2.ç»˜åˆ¶æŒ‰é’®ç´ æ
+		3.æ›´æ–°æŒ‰é’®çŠ¶æ€
+		4.å®ç°è·³è½¬åŠŸèƒ½
+	ç¤ºä¾‹:
 		StartButton* btn_menu_start = nullptr;
-		RECT region_menu_start;					// ¶¨Òå°´¼üµÄÇøÓò±äÁ¿
+		RECT region_menu_start;					// å®šä¹‰æŒ‰é”®çš„åŒºåŸŸå˜é‡
 
-		// ÉèÖÃÇøÓò´óĞ¡
+		// è®¾ç½®åŒºåŸŸå¤§å°
 		region_menu_start.left = 300;
 		region_menu_start.right = region_menu_start.left + BUTTON_WIDTH;
 		region_menu_start.top = 235;
 		region_menu_start.bottom = region_menu_start.top + BUTTON_HEIGHT;
 
-		// µ¼ÈëÍ¼Æ¬ËØ²Ä
+		// å¯¼å…¥å›¾ç‰‡ç´ æ
 		btn_menu_start = new StartButton(region_menu_start,
 			_T("resources/menu_start_idle.png"), _T("resources/menu_start_hovered.png"), _T("resources/menu_start_pushed.png"));
 
-		// Enter½×¶Î»áÖØÖÃ°´Å¥×´Ì¬
+		// Enteré˜¶æ®µä¼šé‡ç½®æŒ‰é’®çŠ¶æ€
 		btn_menu_start->OnEnter();
 
-		// ¸ù¾İÊäÈëĞÅÏ¢¸Ä±ä×´Ì¬,»òÊµÏÖÌø×ª
-		// OnClick()¾ÍÊÇÔÚÕâÀïÃæÊµÏÖÌø×ª½çÃæµÄº¯Êı
+		// æ ¹æ®è¾“å…¥ä¿¡æ¯æ”¹å˜çŠ¶æ€,æˆ–å®ç°è·³è½¬
+		// OnClick()å°±æ˜¯åœ¨è¿™é‡Œé¢å®ç°è·³è½¬ç•Œé¢çš„å‡½æ•°
 		btn_menu_start->OnInput(msg);
 
-		// »æÖÆ°´Å¥
+		// ç»˜åˆ¶æŒ‰é’®
 		btn_menu_start->OnDraw();
 
 */
@@ -40,18 +40,18 @@ extern SceneManager scene_manager;
 class Button
 {
 private:
-	// °´Å¥×´Ì¬
+	// æŒ‰é’®çŠ¶æ€
 	enum class Status
 	{
-		Idle = 0,		// Ä¬ÈÏ×´Ì¬
-		Hovered,		// ±»Ñ¡ÖĞ
-		Pushed			// ±»°´ÏÂ
+		Idle = 0,		// é»˜è®¤çŠ¶æ€
+		Hovered,		// è¢«é€‰ä¸­
+		Pushed			// è¢«æŒ‰ä¸‹
 	};
 
 
 private:
 	Status status = Status::Idle;
-	RECT region;					// °´Å¥µÄÇøÓò
+	RECT region;					// æŒ‰é’®çš„åŒºåŸŸ
 	IMAGE img_idle;
 	IMAGE img_hovered;
 	IMAGE img_pushed;

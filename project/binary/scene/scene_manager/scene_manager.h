@@ -1,10 +1,10 @@
-#pragma once
+ï»¿#pragma once
 /*
-	¸ºÔğÈË:
-	¹¦ÄÜ:
+	è´Ÿè´£äºº:
+	åŠŸèƒ½:
 		1.
 		2.
-	Ê¾Àı:
+	ç¤ºä¾‹:
 		1.
 
 
@@ -22,7 +22,7 @@ private:
 	Scene* current_scene = nullptr;
 
 public:
-	// Ã¶¾Ù½çÃæÀàĞÍ
+	// æšä¸¾ç•Œé¢ç±»å‹
 	enum class SceneType
 	{
 		Menu,
@@ -46,18 +46,18 @@ public:
 	SceneManager() = default;
 	~SceneManager() = default;
 
-	// ÉèÖÃµ±Ç°µÄ³¡¾°
+	// è®¾ç½®å½“å‰çš„åœºæ™¯
 	void SetCurrentScene(Scene* scene);
 
-	// ÊµÏÖ³¡¾°¼äµÄÇĞ»»
+	// å®ç°åœºæ™¯é—´çš„åˆ‡æ¢
 	void SwitchTo(SceneType type);
 
-	// ¸üĞÂ³¡¾°µÄº¯Êı
+	// æ›´æ–°åœºæ™¯çš„å‡½æ•°
 	void OnUpdate();
 
-	// »æÖÆ³¡¾°µÄº¯Êı
+	// ç»˜åˆ¶åœºæ™¯çš„å‡½æ•°
 	void OnDraw();
 
-	// ½ÓÊÜÊäÈëµÄº¯Êı
+	// æ¥å—è¾“å…¥çš„å‡½æ•°
 	void OnInput(const ExMessage& msg);
 };

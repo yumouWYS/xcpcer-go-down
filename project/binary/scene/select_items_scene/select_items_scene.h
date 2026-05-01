@@ -1,4 +1,4 @@
-#pragma once
+ï»¿#pragma once
 
 
 #include "../scene/scene.h"
@@ -12,7 +12,7 @@ class SelectItemsScene :public Scene
 {
 
 private:
-	int items_num;   //¼ÇÂ¼Íæ¼ÒÑ¡ÔñµÄµÀ¾ßÊı
+	int items_num;   //è®°å½•ç©å®¶é€‰æ‹©çš„é“å…·æ•°
 	std::vector<bool>* items = &map_massage[10].item_choice;
 public:
 	SelectItemsScene() = default;

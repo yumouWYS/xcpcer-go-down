@@ -1,4 +1,4 @@
-#pragma once
+﻿#pragma once
 #include "../button/button.h"
 
 extern Scene* setup_scene;

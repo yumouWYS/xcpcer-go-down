@@ -1,4 +1,4 @@
-#pragma once
+ï»¿#pragma once
 #include "../../player/player.h"
 #include "../../scene/game_scene/game_scene.h"
 
@@ -38,22 +38,22 @@ public:
 	}
 	~Map_Msg() {}
 	/*
-	* ¸ºÔğÈË£ºÓàÄ³
-	* ¹¦ÄÜ£º
-		1.»æÖÆ·ÖÊı£¬»æÖÆÄ¿±ê·ÖÊı£¬»æÖÆÁ½Ìõ±ß½çlimitµÄÏß£¬»æÖÆµ±Ç°ËÙ¶È±¶ÂÊ£¬»æÖÆ¹Ø¿¨Êı
+	* è´Ÿè´£äººï¼šä½™æŸ
+	* åŠŸèƒ½ï¼š
+		1.ç»˜åˆ¶åˆ†æ•°ï¼Œç»˜åˆ¶ç›®æ ‡åˆ†æ•°ï¼Œç»˜åˆ¶ä¸¤æ¡è¾¹ç•Œlimitçš„çº¿ï¼Œç»˜åˆ¶å½“å‰é€Ÿåº¦å€ç‡ï¼Œç»˜åˆ¶å…³å¡æ•°
 	*/
 	void OnDraw()
 	{
 		if (level != 10)
 		{
 			TCHAR level_msg[64];
-			_stprintf_s(level_msg, _T("µÚ%d¹Ø"), level + 1);
+			_stprintf_s(level_msg, _T("ç¬¬%då…³"), level + 1);
 			TCHAR target_msg[64];
-			_stprintf_s(target_msg, _T("Ä¿±ê·ÖÊı£º%d"), target_score);
+			_stprintf_s(target_msg, _T("ç›®æ ‡åˆ†æ•°ï¼š%d"), target_score);
 			TCHAR score_msg[64];
-			_stprintf_s(score_msg, _T("µ±Ç°·ÖÊı£º%d"), score);
+			_stprintf_s(score_msg, _T("å½“å‰åˆ†æ•°ï¼š%d"), score);
 			TCHAR speed_msg[64];
-			_stprintf_s(speed_msg, _T("µ±Ç°ËÙ¶È£ºx%.2f"), speed);
+			_stprintf_s(speed_msg, _T("å½“å‰é€Ÿåº¦ï¼šx%.2f"), speed);
 			outtextxy(530, 250, level_msg);
 			outtextxy(530, 300, target_msg);
 			outtextxy(530, 350, score_msg);
@@ -65,13 +65,13 @@ public:
 		else
 		{
 			TCHAR level_msg[64];
-			_stprintf_s(level_msg, _T("ÌôÕ½Ä£Ê½£¡£¡"));
+			_stprintf_s(level_msg, _T("æŒ‘æˆ˜æ¨¡å¼ï¼ï¼"));
 			TCHAR target_msg[64];
-			_stprintf_s(target_msg, _T("Ä¿±ê·ÖÊı£ºÎŞ¾¡"));
+			_stprintf_s(target_msg, _T("ç›®æ ‡åˆ†æ•°ï¼šæ— å°½"));
 			TCHAR score_msg[64];
-			_stprintf_s(score_msg, _T("µ±Ç°·ÖÊı£º%d"), score);
+			_stprintf_s(score_msg, _T("å½“å‰åˆ†æ•°ï¼š%d"), score);
 			TCHAR speed_msg[64];
-			_stprintf_s(speed_msg, _T("µ±Ç°ËÙ¶È£ºx%.2f"), speed);
+			_stprintf_s(speed_msg, _T("å½“å‰é€Ÿåº¦ï¼šx%.2f"), speed);
 			outtextxy(530, 250, level_msg);
 			outtextxy(530, 300, target_msg);
 			outtextxy(530, 350, score_msg);

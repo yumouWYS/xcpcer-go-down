@@ -1,4 +1,4 @@
-#include "death_scene.h"  
+ï»¿#include "death_scene.h"  
 #include "../scene_manager/scene_manager.h"  
 #include "../../player/player.h"  
 #include "../../data.h"
@@ -7,11 +7,11 @@ extern SceneManager scene_manager;
 extern IMAGE img_death_background;
 
 
-extern int current_level;//±¾ÂÖ¹Ø¿¨Êı
+extern int current_level;//æœ¬è½®å…³å¡æ•°
 
 
 
-//ÔÚ±¾ÂÖÓÎÏ·½áÊøºó¾Í½«ÅÅĞĞ°ñ¸üĞÂ£¬current_score,current_level£¬±ÜÃâµ½ÅÅĞĞ°ñ½çÃæ¸ü¸Ä³öÏÖ²»±ØÒªµÄÂé
+//åœ¨æœ¬è½®æ¸¸æˆç»“æŸåå°±å°†æ’è¡Œæ¦œæ›´æ–°ï¼Œcurrent_score,current_levelï¼Œé¿å…åˆ°æ’è¡Œæ¦œç•Œé¢æ›´æ”¹å‡ºç°ä¸å¿…è¦çš„éº»
 void DeathScene::OnEnter()
 {
 }
@@ -31,10 +31,10 @@ void DeathScene::OnDraw()
 
 void DeathScene::OnInput(const ExMessage& msg)
 {
-	// ¼üÅÌ°´¼ü
+	// é”®ç›˜æŒ‰é”®
 	if (msg.message == WM_KEYUP)
 	{
-		// ÇĞ»»µ½Ö÷²Ëµ¥³¡¾°
+		// åˆ‡æ¢åˆ°ä¸»èœå•åœºæ™¯
 		if (level == 10)
 		{
 			scene_manager.SwitchTo(SceneManager::SceneType::SelectItem);
@@ -45,10 +45,10 @@ void DeathScene::OnInput(const ExMessage& msg)
 		}
 	}
 
-	// Êó±ê×ó¼ü
+	// é¼ æ ‡å·¦é”®
 	if (msg.message == WM_LBUTTONDOWN)
 	{
-		// ÇĞ»»µ½Ö÷²Ëµ¥³¡¾°
+		// åˆ‡æ¢åˆ°ä¸»èœå•åœºæ™¯
 		if (level == 10)
 		{
 			scene_manager.SwitchTo(SceneManager::SceneType::SelectItem);

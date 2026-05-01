@@ -1,4 +1,4 @@
-#include <graphics.h>
+ï»¿#include <graphics.h>
 #include "animation/animation.h"
 #include "atlas/atlas.h"
 #include "platform/platform/platform.h"
@@ -8,7 +8,7 @@
 #include "scene/pause_scene/pause_scene.h"
 #include "scene/set_up_scene/set_up_scene.h"
 
-// È¥³ıGetTickCount()º¯ÊıµÄ¾¯¸æ
+// å»é™¤GetTickCount()å‡½æ•°çš„è­¦å‘Š
 #pragma warning(disable:28159)
 
 // mciSendString
@@ -28,41 +28,41 @@ int main()
 	ExMessage msg;
 	const int FPS = 144;
 
-	// µ¼ÈëÓÎÏ·ËØ²Ä×ÊÔ´
+	// å¯¼å…¥æ¸¸æˆç´ æèµ„æº
 	LoadGameResources();
-	// ¶ÁÈ¡ÓÎÏ·´æ´¢Êı¾İ
+	// è¯»å–æ¸¸æˆå­˜å‚¨æ•°æ®
 	ReadData();
 
 	initgraph(700, 700);
 
-	// ³õÊ¼»¯³¡¾°Îª²Ëµ¥
+	// åˆå§‹åŒ–åœºæ™¯ä¸ºèœå•
 	scene_manager.SetCurrentScene(CG_scene);
 
-	// äÖÈ¾¸¨Öúº¯Êı,ÓëEndBatchDraw(),FlushBatchDraw()´îÅäÒ»ÆğÊ¹ÓÃ
+	// æ¸²æŸ“è¾…åŠ©å‡½æ•°,ä¸EndBatchDraw(),FlushBatchDraw()æ­é…ä¸€èµ·ä½¿ç”¨
 	BeginBatchDraw();
 
 	while (running)
 	{
 		DWORD start_time = GetTickCount();
 
-		// ½ÓÊÜÊäÈë
+		// æ¥å—è¾“å…¥
 		while (peekmessage(&msg))
 		{
 			scene_manager.OnInput(msg);
 		}
 
-		// ¸ù¾İÊäÈëÄÚÈİ,¸üĞÂÊı¾İ
+		// æ ¹æ®è¾“å…¥å†…å®¹,æ›´æ–°æ•°æ®
 		scene_manager.OnUpdate();
 
-		// Çå¿ÕÔ­Ê¼»­Ãæ
+		// æ¸…ç©ºåŸå§‹ç”»é¢
 		cleardevice();
-		// ¸ù¾İ¸üĞÂÄÚÈİ,»æÖÆĞÂ»­Ãæ
+		// æ ¹æ®æ›´æ–°å†…å®¹,ç»˜åˆ¶æ–°ç”»é¢
 		scene_manager.OnDraw();
 
 
 		FlushBatchDraw();
 
-		// ÎÈ¶¨Ö¡Êı
+		// ç¨³å®šå¸§æ•°
 		DWORD end_time = GetTickCount();
 		DWORD delta_time = end_time - start_time;
 		if (delta_time < 1000 / FPS)
@@ -71,7 +71,7 @@ int main()
 
 	EndBatchDraw();
 	
-	// Ğ´ÈëÓÎÏ·Êı¾İ
+	// å†™å…¥æ¸¸æˆæ•°æ®
 	WriteData();
 
 	return 0;

@@ -1,12 +1,12 @@
-#pragma once
+ï»¿#pragma once
 #include <vector>
 
 struct Data 
 {
-	char name[12] = "xcpcer";					// Íæ¼ÒÃû×Ö
-	int unlocked_level = 0;						// ½âËøµÄ¹Ø¿¨Êı
-	bool unlocked_achievement[12] = { false };	// ½âËø³É¾Í
-	int level_score[11][3] = { 0 };				// ¶ÔÓ¦Ã¿¹ØµÄ·ÖÊı,Ã¿¸öÍæ¼ÒÃ¿Ò»¹Ø¼ÇÂ¼Èı´Î
+	char name[12] = "xcpcer";					// é”Ÿæ–¤æ‹·é”Ÿæ–¤æ‹·é”Ÿæ–¤æ‹·é”Ÿ?
+	int unlocked_level = 0;						// é”Ÿæ–¤æ‹·é”Ÿæ–¤æ‹·é”Ÿä¾¥å…³åŒ¡æ‹·é”Ÿæ–¤æ‹·
+	bool unlocked_achievement[12] = { false };	// é”Ÿæ–¤æ‹·é”Ÿæ–¤æ‹·é”Ÿç¼´æ’…æ‹·
+	int level_score[11][3] = { 0 };				// é”Ÿæ–¤æ‹·åº”æ¯é”Ÿæˆªçš„å‡¤æ‹·é”Ÿæ–¤æ‹·,æ¯é”Ÿæ–¤æ‹·é”Ÿæ–¤æ‹·é”ŸçŸ«æ³ä¼™æ‹·ä¸¶é”Ÿé“°ç¡·æ‹·é”Ÿæ–¤æ‹·é”Ÿ?
 
 	int num_AC = 0;
 	int num_WA = 0;
@@ -18,76 +18,76 @@ struct Data
 	int num_bounce = 0;
 	int num_speed = 0;
 
-	// ÖØÔØ==ÔËËã·û
+	// é”Ÿæ–¤æ‹·é”Ÿæ–¤æ‹·==é”Ÿæ–¤æ‹·é”Ÿæ–¤æ‹·é”Ÿ?
 	bool operator==(const Data& other) const
 	{
-		if (strcmp(name, other.name) != 0)		       // ±È½ÏÃû×Ö
+		if (strcmp(name, other.name) != 0)		       // é”Ÿé¥ºæ–¤æ‹·é”Ÿæ–¤æ‹·é”Ÿæ–¤æ‹·
 			return false;
 
-		if (unlocked_level != other.unlocked_level)    // ±È½Ï½âËøµÄ¹Ø¿¨Êı
+		if (unlocked_level != other.unlocked_level)    // é”Ÿé¥ºè¾ƒæ–¤æ‹·é”Ÿæ–¤æ‹·é”Ÿä¾¥å…³åŒ¡æ‹·é”Ÿæ–¤æ‹·
 			return false;
 
 		return true;
 	}
 
-	// ¸üĞÂ³É¾Í
+	// é”Ÿæ–¤æ‹·é”Ÿé“°æˆæ’…æ‹·
 	void UpdateAchievement()
 	{
-		// 0 ×ÔÓÉÂäÌå          ´Óµ×²¿ÍÑÀëÁËÕâ¸öÊÀ½ç
+		// 0 é”Ÿæ–¤æ‹·é”Ÿæ–¤æ‹·é”Ÿæ–¤æ‹·é”Ÿæ–¤æ‹·          é”Ÿæ¥åº•è¯§æ‹·é”Ÿæ–¤æ‹·é”Ÿæ–¤æ‹·é”Ÿæ–¤æ‹·é”Ÿæ–¤æ‹·é”Ÿæ–¤æ‹·é”Ÿæ–¤æ‹·é”Ÿ?
 		if (num_death >= 1)
 		{
 			unlocked_achievement[0] = true;
 		}
 
-		// 1 ÎÒÊÇË­£¬ÎÒÔÚÄÄ     ³öÕ»(¼´µÚÒ»´ÎËÀÍö)
+		// 1 é”Ÿæ–¤æ‹·é”Ÿæ–¤æ‹·è°é”Ÿæ–¤æ‹·é”Ÿæ–¤æ‹·é”Ÿæ–¤æ‹·é”Ÿæ–¤æ‹·     é”Ÿæ–¤æ‹·æ ˆ(é”Ÿæ–¤æ‹·é”Ÿæ–¤æ‹·ä¸€é”Ÿæ–¤æ‹·é”Ÿæ–¤æ‹·é”Ÿæ–¤æ‹·)
 		if (num_death >= 1)
 		{
 			unlocked_achievement[1] = true;
 		}
 
-		// 2 ¸ÇÑÇ£¡£¡          ²ÈÉÏCE
+		// 2 é”Ÿæ–¤æ‹·é”Ÿè§’ï½æ‹·é”Ÿæ–¤æ‹·          é”Ÿæ–¤æ‹·é”Ÿæ–¤æ‹·CE
 		if (num_CE >= 1)
 		{
 			unlocked_achievement[2] = true;
 		}
 
-		// 3 made in heaven   ÌøÉÏ3´Î[TLE]
+		// 3 made in heaven   é”Ÿæ–¤æ‹·é”Ÿæ–¤æ‹·3é”Ÿæ–¤æ‹·[TLE]
 		if (num_TLE >= 3)
 		{
 			unlocked_achievement[3] = true;
 		}
 
-		// 4 ÊÀ½çÕæĞ¡          ÌøÉÏ3´Î[MLE]
+		// 4 é”Ÿæ–¤æ‹·é”Ÿæ–¤æ‹·é”Ÿæ–¤æ‹·å°          é”Ÿæ–¤æ‹·é”Ÿæ–¤æ‹·3é”Ÿæ–¤æ‹·[MLE]
 		if (num_MLE >= 3)
 		{
 			unlocked_achievement[4] = true;
 		}
 
-		// 5 ×óÓÒ»¥²©          ÌøÉÏ3´Î[opposite]
+		// 5 é”Ÿæ–¤æ‹·é”Ÿæ­ä¼™æ‹·é”Ÿæ–¤æ‹·          é”Ÿæ–¤æ‹·é”Ÿæ–¤æ‹·3é”Ÿæ–¤æ‹·[opposite]
 		if (num_opposite >= 3)
 		{
 			unlocked_achievement[5] = true;
 		}
 
-		// 6 ÎßºşÆğ·É          ÌøÉÏ3´Î[bounce]
+		// 6 é”Ÿç«­çŒ´æ‹·é”Ÿæ–¤æ‹·é”Ÿ?         é”Ÿæ–¤æ‹·é”Ÿæ–¤æ‹·3é”Ÿæ–¤æ‹·[bounce]
 		if (num_bounce >= 3)
 		{
 			unlocked_achievement[6] = true;
 		}
 
-		// 7 ÉÁµçÉñ¾­          ÌøÉÏ3´Î[speed]
+		// 7 é”Ÿæ–¤æ‹·é”Ÿæ–¤æ‹·é”Ÿæ–¤æ‹·          é”Ÿæ–¤æ‹·é”Ÿæ–¤æ‹·3é”Ÿæ–¤æ‹·[speed]
 		if (num_speed >= 3)
 		{
 			unlocked_achievement[7] = true;
 		}
 
-		// 8 Âå¹È¼¯ÓÊ          ²È¹ıÁËËùÓĞ±¨´íÆ½Ì¨
+		// 8 é”Ÿæ–¤æ‹·ç‡ƒé”Ÿæ–¤æ‹·é”Ÿ?         é”Ÿé¥ºç™¸æ‹·é”Ÿæ–¤æ‹·é”Ÿæ–¤æ‹·é”Ÿå«æ†‹æ‹·é”Ÿæ–¤æ‹·å¹³å°
 		if (num_TLE && num_MLE && num_CE && num_WA)
 		{
 			unlocked_achievement[8] = true;
 		}
 
-		// 9 GrandMaster      »ñµÃÈ«²¿³É¾Í
+		// 9 GrandMaster      é”Ÿæ–¤æ‹·é”Ÿé¥ºî‚¬æ‹·é”Ÿæ–¤æ‹·åˆ é”Ÿ?
 		unlocked_achievement[9] = true;
 		for (int i = 0;i < 20;i++)
 		{
@@ -98,15 +98,15 @@ struct Data
 			}
 		}
 
-		// 10 ÌìÑ¡²»ËÀÈË       ËÀÍöÁË20´Î
+		// 10 é”Ÿæ–¤æ‹·é€‰é”Ÿæ–¤æ‹·é”Ÿæ–¤æ‹·é”Ÿæ–¤æ‹·       é”Ÿæ–¤æ‹·é”Ÿæ–¤æ‹·é”Ÿæ–¤æ‹·20é”Ÿæ–¤æ‹·
 		if (num_death >= 20)
 		{
 			unlocked_achievement[10] = true;
 		}
 
 
-		// 11 ²¿·ÖÕıÈ·         ÌøÉÏ20´ÎWA
-		if (num_death >= 20)
+		// 11 ç»›æ—€î”é–¿æ¬’î‡¤         éŸªâ•åŸŒ20å¨†î“A
+		if (num_WA >= 20)
 		{
 			unlocked_achievement[11] = true;
 		}
@@ -114,30 +114,3 @@ struct Data
 	}
 };
 
-
-
-// -----³É¾ÍÓëÊı×ÖµÄ¶ÔÓ¦-----
-// 0 ×ÔÓÉÂäÌå          ´Óµ×²¿ÍÑÀëÁËÕâ¸öÊÀ½ç
-// 1 ÎÒÊÇË­£¬ÎÒÔÚÄÄ     ³öÕ»(¼´µÚÒ»´ÎËÀÍö)
-// 2 ¸ÇÑÇ£¡£¡          ²ÈÉÏCE
-// 3 made in heaven   ÌøÉÏ3´Î[TLE]
-// 4 ÊÀ½çÕæĞ¡          ÌøÉÏ3´Î[MLE]
-// 5 ×óÓÒ»¥²©          ÌøÉÏ3´Î[opposite]
-// 6 ÎßºşÆğ·É          ÌøÉÏ3´Î[bounce]
-// 7 ÉÁµçÉñ¾­          ÌøÉÏ3´Î[speed]
-// 8 Âå¹È¼¯ÓÊ          ²È¹ıÁËËùÓĞÆ½Ì¨
-// 9 GrandMaster      »ñµÃÈ«²¿³É¾Í
-// 10 ÌìÑ¡²»ËÀÈË       ËÀÍöÁË20´Î
-// 11 ²¿·ÖÕıÈ·         ÌøÉÏ20´ÎWA
-// 12 ³ÉÎª´úÂë         »ñµÃ»ı·Ö1000
-
-
-
-/*
-	for (int i = rank[page].size();i >= 0;i--)
-	{
-		int idx = rank[page].size() - i;
-		_stprintf_s(text, _T("%d"), rank[page][i].score);
-		outtextxy(115, idx*20+235, text);
-	}
-*/
