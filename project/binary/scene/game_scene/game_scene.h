@@ -8,6 +8,8 @@
 #include "../../platform/platform/platform.h"
 #include "../../map/map.h"
 #include "../../items/item/item.h"
+#include "../../core/game_events.h"
+#include "../../core/platform_pool.h"
 
 class item;
 class Platform;
@@ -28,8 +30,11 @@ public:
     GameScene() = default;
     ~GameScene() = default;
 
-    void GeneratePlatform(std::vector<std::unique_ptr<Platform>>& platform_list);
-    void DeletePlatform(std::vector<std::unique_ptr<Platform>>& platform_list);
+    void GeneratePlatform(PlatformPool& platform_pool);
+    void DeletePlatform(PlatformPool& platform_pool);
+
+    // 委托系统: 订阅所有游戏事件
+    void BindEvents();
 
     void OnEnter() override;
     void OnUpdate() override;

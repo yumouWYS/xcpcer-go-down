@@ -2,11 +2,22 @@
 #include "../../core/game_context.h"
 
 
-Platform::Platform(IMAGE img_platform, Map_Msg* map_msg)
+Platform::Platform(IMAGE& img_platform, Map_Msg* map_msg)
 {
-	this->img_platform = img_platform;
+	this->img_platform = &img_platform;
 	velocity.y = -up_velocity;
 	this->map_msg = map_msg;
+}
+
+void Platform::Reset()
+{
+	is_exist = true;
+	is_visited = false;
+	is_leave = false;
+	is_on_platform = false;
+	change_times = 1;
+	velocity = { 0, -up_velocity };
+	shape = { 0, 0 };
 }
 
 void Platform::OnUpdate()
@@ -29,7 +40,7 @@ void Platform::OnUpdate()
 
 void Platform::OnDraw()
 {
-	PutImage(render_position.x, render_position.y, &img_platform);
+	PutImage(render_position.x, render_position.y, img_platform);
 
 	if (GameContext::Instance().is_debug)
 	{
@@ -106,7 +117,7 @@ void Platform::CheckCollison(Player* player)	//碰撞检测
 			player->is_on_platform = true;//标记已经在平台上
 			player->down_platform = this;//标记此为脚下平台
 			is_visited = true;
-			this->PlatformChange(player);
+			GameContext::Instance().game_events.OnPlayerLanded.Broadcast(player, this, 0);
 		}
 		if (player_right-2>shape.left&&player_left+2<shape.right&&player_top + 1 >= shape.top)
 		{
@@ -118,7 +129,7 @@ void Platform::CheckCollison(Player* player)	//碰撞检测
 			}
 			player->is_jumping = false;
 			is_visited = true;
-			this->PlatformChange(player, 1);
+			GameContext::Instance().game_events.OnPlayerLanded.Broadcast(player, this, 1);
 		}
 		if ((player_bottom>shape.bottom || player_top<shape.top)&&player_left < shape.left)
 		{

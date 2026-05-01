@@ -1,12 +1,6 @@
 ﻿#include"item_carefully_BBQ.h"
+#include "../../core/game_context.h"
 
-/*
-	负责人：Minato
-	参数：地图、人物指针信息
-	功能：
-		1.将指针信息存储到protected中的信息中
-		2.根据doc设计文档，初始化time_keeper、cd、duration、is_cding、istriggered。
-*/
 extern IMAGE image_item_carefully_BBQ;
 item_carefully_BBQ::item_carefully_BBQ(Player* player, Map_Msg* map_msg)
 {
@@ -67,12 +61,18 @@ void item_carefully_BBQ::triggering()
 {
 	mciSendString(_T("play resources/速度减缓.mp3 from 0"), NULL, 0, NULL);
 	istriggered = 1;
-	player->max_speed_y = 2.5;
-	map_msg->speed = 0.5f;
+
+	ItemEffect effect;
+	effect.set_speed = true;
+	effect.speed = 0.5f;
+	effect.set_max_speed_y = true;
+	effect.max_speed_y = 2.5f;
 	if (player->is_on_platform)
 	{
-		player->velocity.y = -0.5f;
+		effect.set_player_vy = true;
+		effect.player_vy = -0.5f;
 	}
+	GameContext::Instance().game_events.OnItemEffect.Broadcast(effect);
 }
 
 /*
@@ -83,12 +83,17 @@ void item_carefully_BBQ::triggering()
 void item_carefully_BBQ::end_trigger()
 {
 	istriggered = 0;
-	player->max_speed_y = 10;
-	map_msg->speed = map_msg->real_speed;
+
+	ItemEffect effect;
+	effect.reset_speed = true;
+	effect.set_max_speed_y = true;
+	effect.max_speed_y = 10;
 	if (player->is_on_platform)
 	{
-		player->velocity.y = -map_msg->speed;
+		effect.set_player_vy = true;
+		effect.player_vy = -map_msg->real_speed;
 	}
+	GameContext::Instance().game_events.OnItemEffect.Broadcast(effect);
 }
 
 void  item_carefully_BBQ::during_change()

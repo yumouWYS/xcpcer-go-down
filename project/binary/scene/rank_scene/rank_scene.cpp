@@ -10,7 +10,7 @@ extern Data* current_data;
 
 void RankScene::OnEnter()
 {
-	page = 0;
+	page_nav_.Init(PAGE_SUM);
 
 	for (int i = 0;i < 11;i++)
 	{
@@ -54,7 +54,7 @@ void RankScene::OnDraw()
 	settextstyle(20, 0, _T("IPix"));
 
 	static TCHAR text[64];
-	_stprintf_s(text, _T("%d"), page + 1);
+	_stprintf_s(text, _T("%d"), page_nav_.current_page + 1);
 
 	outtextxy(175, 195, text);
 	outtextxy(52, 195, _T("普通模式:第    关"));
@@ -74,7 +74,7 @@ void RankScene::OnDraw()
 	outtextxy(535, 665, _T("Esc退出"));
 
 	settextstyle(15, 0, _T("IPix"));
-	if (is_A_down)
+	if (page_nav_.is_A_down)
 	{
 		settextcolor(RGB(255, 255, 0));
 		outtextxy(40, 665, _T("A <-上一页"));
@@ -85,7 +85,7 @@ void RankScene::OnDraw()
 		outtextxy(40, 665, _T("A <-上一页"));
 	}
 
-	if (is_D_down)
+	if (page_nav_.is_D_down)
 	{
 		settextcolor(RGB(255, 255, 0));
 		outtextxy(135, 665, _T("下一页-> D"));
@@ -99,18 +99,18 @@ void RankScene::OnDraw()
 
 
 
-	for (int i = rank[page].size() - 1;i >= 0;i--)
+	for (int i = rank[page_nav_.current_page].size() - 1;i >= 0;i--)
 	{
-		int idx = rank[page].size() - i;
+		int idx = rank[page_nav_.current_page].size() - i;
 
 		_stprintf_s(text, _T("%d"), idx);
 
 		outtextxy(55, idx * 20 + 235, text);
 
-		MultiByteToWideChar(CP_ACP, 0, rank[page][i].name, -1, text, 64);
+		MultiByteToWideChar(CP_ACP, 0, rank[page_nav_.current_page][i].name, -1, text, 64);
 		outtextxy(85, idx * 20 + 235, text);
 
-		_stprintf_s(text, _T("%d"), rank[page][i].score);
+		_stprintf_s(text, _T("%d"), rank[page_nav_.current_page][i].score);
 		outtextxy(195, idx * 20 + 235, text);
 	}
 
@@ -133,36 +133,11 @@ void RankScene::OnDraw()
 
 void RankScene::OnInput(const ExMessage& msg)
 {
-	if (msg.message == WM_KEYDOWN)
-	{
-		switch (msg.vkcode)
-		{
-		case 'A':
-			page = (page - 1 + PAGE_SUM) % PAGE_SUM;
-			is_A_down = true;
-			break;
-		case 'D':
-			page = (page + 1) % PAGE_SUM;
-			is_D_down = true;
-			break;
-		case VK_ESCAPE:
-			scene_manager.SwitchTo(SceneManager::SceneType::Menu);
-			break;
-		}
-	}
-	if (msg.message == WM_KEYUP)
-	{
-		switch (msg.vkcode)
-		{
-		case 'A':
-			is_A_down = false;
-			break;
-		case 'D':
-			is_D_down = false;
-			break;
-		}
-	}
+	if (page_nav_.HandleInput(msg))
+		return;
 
+	if (msg.message == WM_KEYDOWN && msg.vkcode == VK_ESCAPE)
+		scene_manager.SwitchTo(SceneManager::SceneType::Menu);
 }
 
 void RankScene::OnUpdate()

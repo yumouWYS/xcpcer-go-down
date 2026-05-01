@@ -131,6 +131,7 @@
     <ClCompile Include="animation\animation.cpp" />
     <ClCompile Include="atlas\atlas.cpp" />
     <ClCompile Include="button\button\button.cpp" />
+    <ClCompile Include="core\platform_pool.cpp" />
     <ClCompile Include="global.cpp" />
     <ClCompile Include="items\item\item.cpp" />
     <ClCompile Include="items\item_carefully_BBQ\item_carefully_BBQ.cpp" />

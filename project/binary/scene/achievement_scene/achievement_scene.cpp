@@ -1,14 +1,13 @@
 ﻿
 #include "achievement_scene.h"
 #include "../scene_manager/scene_manager.h"
-#include"../../button/achievement_button/achievement_button.h"
-#include "../../button/button/button.h"
+#include"../../button/button/button.h"
 #include "../../data.h"
 #include <vector>
 
 extern SceneManager scene_manager;
 
-extern std::unique_ptr<AchievementReturnMenuButton> btn_achievement_rtmenu;
+extern ButtonGroup achievement_btn_group;
 extern IMAGE img_achievement_background;
 
 extern vector<Data> data_list;
@@ -18,9 +17,10 @@ extern IMAGE img_achievement[20];
 
 void AchievementScene::OnEnter()
 {
-	btn_achievement_rtmenu->OnEnter();
+	page_nav_.Init(PAGE_NUM);
+	achievement_btn_group.OnEnter();
 
-	if (current_data) 
+	if (current_data)
 	{
 		current_data->UpdateAchievement();
 	}
@@ -36,18 +36,18 @@ void AchievementScene::OnDraw() {
 	// 背景图
 	putimage(0, 0, &img_achievement_background);
 	// 按钮
-	btn_achievement_rtmenu->OnDraw();
+	achievement_btn_group.OnDraw();
 	// 透明打印字体
 	setbkmode(TRANSPARENT);
 	// 字体
 	settextstyle(30, 0, _T("IPix"));
 
 	static TCHAR text[64];
-	_stprintf_s(text, _T("第%d页"), current_page + 1);
+	_stprintf_s(text, _T("第%d页"), page_nav_.current_page + 1);
 	outtextxy(195, 520, text);
 
 	// 页面切换效果
-	if (is_A_down)
+	if (page_nav_.is_A_down)
 	{
 		settextcolor(RGB(255, 255, 0));
 		outtextxy(100, 520, _T("A"));
@@ -60,7 +60,7 @@ void AchievementScene::OnDraw() {
 		outtextxy(150, 520, _T("<"));
 	}
 
-	if (is_D_down)
+	if (page_nav_.is_D_down)
 	{
 		settextcolor(RGB(255, 255, 0));
 		outtextxy(340, 520, _T("D"));
@@ -85,7 +85,7 @@ void AchievementScene::OnDraw() {
 	}
 
 	// 如果玩家没解锁本关成就,就显示未知状态
-	if (!current_data->unlocked_achievement[current_page] && !is_peek)
+	if (!current_data->unlocked_achievement[page_nav_.current_page] && !is_peek)
 	{
 		settextstyle(45, 0, _T("IPix"));
 		outtextxy(50, 260, _T("???"));
@@ -96,7 +96,7 @@ void AchievementScene::OnDraw() {
 		return;
 	}
 
-	switch (current_page)
+	switch (page_nav_.current_page)
 	{
 	case 0:
 		settextstyle(45, 0, _T("IPix"));
@@ -246,17 +246,17 @@ void AchievementScene::OnDraw() {
 		break;
 	}
 
-	putimage(470, 290, &img_achievement[current_page]);
+	putimage(470, 290, &img_achievement[page_nav_.current_page]);
 
 }
 
 
 void AchievementScene::OnInput(const ExMessage& msg) {
-	btn_achievement_rtmenu->OnInput(msg);
+	achievement_btn_group.OnInput(msg);
 
-	//btn_achievement_detail->OnInput(msg);
+	if (page_nav_.HandleInput(msg))
+		return;
 
-	// 处理用户输入，比如按键事件
 	if (msg.message == WM_KEYDOWN)
 	{
 		switch (msg.vkcode)
@@ -264,34 +264,9 @@ void AchievementScene::OnInput(const ExMessage& msg) {
 		case VK_ESCAPE:
 			scene_manager.SwitchTo(SceneManager::SceneType::Menu);
 			break;
-		case 'A':
-			current_page = (current_page - 1 + PAGE_NUM) % PAGE_NUM;
-			is_A_down = true;
-			break;
-		case 'D':
-			current_page = (current_page + 1) % PAGE_NUM;
-			is_D_down = true;
-			break;
 		case 'Z':
-			if (!is_peek)
-				is_peek = true;
-			else
-				is_peek = false;
-		}
-
-
-	}
-	if (msg.message == WM_KEYUP)
-	{
-		switch (msg.vkcode)
-		{
-		case 'A':
-			is_A_down = false;
-			break;
-		case 'D':
-			is_D_down = false;
+			is_peek = !is_peek;
 			break;
 		}
 	}
-
 }

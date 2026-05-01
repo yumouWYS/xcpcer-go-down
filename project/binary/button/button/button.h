@@ -76,6 +76,18 @@ private:
 	bool CheckCursorHit(int x, int y);
 };
 
+#include <vector>
+
+class ButtonGroup {
+private:
+	std::vector<Button*> buttons_;
+public:
+	void Add(Button* btn) { buttons_.push_back(btn); }
+	void OnEnter() { for (auto* btn : buttons_) btn->OnEnter(); }
+	void OnDraw() { for (auto* btn : buttons_) btn->OnDraw(); }
+	void OnInput(const ExMessage& msg) { for (auto* btn : buttons_) btn->OnInput(msg); }
+};
+
 
 
 

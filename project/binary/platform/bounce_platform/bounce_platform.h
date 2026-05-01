@@ -1,35 +1,31 @@
 ﻿#pragma once
 #include "../platform/platform.h"
-
-extern Data* current_data;
+#include "../../core/game_context.h"
 
 class bounce_Platform :public Platform
 {
 public:
-	bounce_Platform(IMAGE img_platform, Map_Msg* map_msg) :Platform(img_platform, map_msg) {}
-	/*
-	负责人：土豆
-	功能：
-		1.direction = 1玩家y轴的速度修改为10(下为正
-		2.否则玩家y轴的速度修改为-10
-	*/
-	void PlatformChange(Player* player, int direction = 0)
+	bounce_Platform(IMAGE& img_platform, Map_Msg* map_msg) :Platform(img_platform, map_msg) {}
+
+	void PlatformChange(int direction = 0) override
 	{
-		mciSendString(_T("play resources/跳跃音效.mp3 from 0"), NULL, 0, NULL);
+		PlatformEffect effect;
+		effect.sound = _T("play resources/跳跃音效.mp3 from 0");
+		effect.counter_type = 6;   // bounce统计
 
-		current_data->num_bounce++;
-
-		if (is_visited) {
-			if (direction) {
-				//玩家y轴的速度修改为10
-				player->velocity.y = 10;
+		if (is_visited)
+		{
+			if (direction)
+			{
+				effect.bounce_vy = 10;
 			}
-			else {
-				//玩家y轴的速度修改为-15
-				player->velocity.y = -14;
-				player->is_on_platform = false;
-				player->down_platform = nullptr;
+			else
+			{
+				effect.bounce_vy = -14;
 			}
 		}
+		GameContext::Instance().game_events.OnPlatformEffect.Broadcast(effect);
 	}
+
+	void Reset() override { Platform::Reset(); }
 };

@@ -26,7 +26,7 @@ extern IMAGE image_item_the_world;
 
 void ShowDetailScene::OnEnter() 
 {
-	page = 0;
+	page_nav_.Init(PAGE_SUM);
 }
 
 void ShowDetailScene::OnDraw()
@@ -39,7 +39,7 @@ void ShowDetailScene::OnDraw()
 	outtextxy(285, 430, _T("第"));
 	outtextxy(375, 430, _T("页"));
 
-	if (is_A_down)
+	if (page_nav_.is_A_down)
 	{
 		settextcolor(RGB(255, 255, 0));
 		outtextxy(100, 430, _T("A <- 上一页"));
@@ -50,7 +50,7 @@ void ShowDetailScene::OnDraw()
 		outtextxy(100, 430, _T("A <- 上一页"));
 	}
 
-	if (is_D_down)
+	if (page_nav_.is_D_down)
 	{
 		settextcolor(RGB(255, 255, 0));
 		outtextxy(440, 430, _T("下一页 - > D"));
@@ -64,10 +64,10 @@ void ShowDetailScene::OnDraw()
 
 
 	static TCHAR text[64];
-	_stprintf_s(text, _T("%d"), page + 1);
+	_stprintf_s(text, _T("%d"), page_nav_.current_page + 1);
 	outtextxy(335, 430, text);
 
-	switch (page)
+	switch (page_nav_.current_page)
 	{
 	case 0:
 		settextstyle(25, 0, _T("IPix"));
@@ -188,39 +188,13 @@ void ShowDetailScene::OnDraw()
 
 void ShowDetailScene::OnInput(const ExMessage& msg)
 {
-	if (msg.message == WM_KEYDOWN)
-	{
-		switch (msg.vkcode)
-		{
-		case 'A':
-			page = (page - 1 + PAGE_SUM) % PAGE_SUM;
-			is_A_down = true;
-			break;
-		case 'D':
-			page = (page + 1) % PAGE_SUM;
-			is_D_down = true;
-			break;
-		case VK_ESCAPE:
-			scene_manager.SwitchTo(SceneManager::SceneType::Menu);
-			break;
-		}
-	}
-	if (msg.message == WM_KEYUP)
-	{
-		switch (msg.vkcode)
-		{
-		case 'A':
-			is_A_down = false;
-			break;
-		case 'D':
-			is_D_down = false;
-			break;
-		case VK_ESCAPE:
-			scene_manager.SwitchTo(SceneManager::SceneType::Menu);
-			break;
-		}
-	}
+	if (page_nav_.HandleInput(msg))
+		return;
 
+	if (msg.message == WM_KEYDOWN && msg.vkcode == VK_ESCAPE)
+		scene_manager.SwitchTo(SceneManager::SceneType::Menu);
+	if (msg.message == WM_KEYUP && msg.vkcode == VK_ESCAPE)
+		scene_manager.SwitchTo(SceneManager::SceneType::Menu);
 }
 
 void ShowDetailScene::OnUpdate()

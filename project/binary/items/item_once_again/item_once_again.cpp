@@ -1,14 +1,8 @@
 ﻿#include"item_once_again.h"
+#include "../../core/game_context.h"
 
 extern IMAGE img_NULL_platform;
 
-/*
-	负责人：yuuki
-	参数：地图、人物指针信息
-	功能：
-		1.将指针信息存储到protected中的信息中
-		2.根据设计文档，初始化time_keeper、cd、duration、is_cding、istriggered。
-*/
 item_once_again::item_once_again(Player* player, Map_Msg* map_msg)
 {
 	this->id = 5;
@@ -72,10 +66,18 @@ void item_once_again::triggering()
 {
 	mciSendString(_T("play resources/复活.mp3 from 0"), NULL, 0, NULL);
 	istriggered = true;
-	player->health = 9;
-	player->SetPosition(250, 300);
-	player->is_alive = true;
-	player->is_on_platform = true;
+
+	ItemEffect effect;
+	effect.set_health = true;
+	effect.health = 9;
+	effect.set_position = true;
+	effect.pos_x = 250;
+	effect.pos_y = 300;
+	effect.set_player_alive = true;
+	effect.alive = true;
+	effect.set_on_platform = true;
+	effect.on_platform = true;
+	GameContext::Instance().game_events.OnItemEffect.Broadcast(effect);
 }
 void item_once_again::OnUpdate()
 {

@@ -8,9 +8,7 @@ extern SceneManager scene_manager;
 
 extern IMAGE img_login_background;
 
-extern std::unique_ptr<LoginNewButton> btn_login_new;
-extern std::unique_ptr<LoginDeleteButton> btn_login_delete;
-extern std::unique_ptr<LoginReturnButton> btn_login_return;
+extern ButtonGroup login_btn_group;
 
 extern vector<Data> data_list;
 extern Data* current_data;
@@ -18,9 +16,7 @@ extern int current_idx;
 
 void LoginScene::OnEnter()
 {
-	btn_login_new->OnEnter();
-	btn_login_delete->OnEnter();
-	btn_login_return->OnEnter();
+	login_btn_group.OnEnter();
 
 	for(int i=0;i<data_list.size();i++)
 	{
@@ -80,16 +76,12 @@ void LoginScene::OnDraw()
 		settextcolor(RGB(255, 255, 255));
 	}
 
-	btn_login_new->OnDraw();
-	btn_login_delete->OnDraw();
-	btn_login_return->OnDraw();
+	login_btn_group.OnDraw();
 }
 
 void LoginScene::OnInput(const ExMessage& msg)
 {
-	btn_login_new->OnInput(msg);
-	btn_login_delete->OnInput(msg);
-	btn_login_return->OnInput(msg);
+	login_btn_group.OnInput(msg);
 
 
 	if (msg.message == WM_KEYDOWN)

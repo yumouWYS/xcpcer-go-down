@@ -2,6 +2,7 @@
 #include <memory>
 #include "../platform/platform/platform.h"
 #include "../core/game_config.h"
+#include "../core/platform_pool.h"
 #pragma warning(disable:28159)
 
 #include "../core/game_context.h"
@@ -14,7 +15,7 @@ extern IMAGE img_player_idle;
 extern IMAGE img_player_health;
 
 extern Platform* AC_platform;
-extern std::vector<std::unique_ptr<Platform>> platform_list;
+extern PlatformPool platform_pool;
 
 extern void PutImage(int x, int y, IMAGE* img);
 
@@ -47,32 +48,6 @@ void Player::OnEnter()
 void Player::OnUpdate()
 {
 	DWORD start_time = GetTickCount();
-
-	// 检测碰撞
-	bool flag = false;
-	//如果脚下有平台则只检测是否离开了脚下的平台
-	if (down_platform != nullptr)
-	{
-		if (down_platform->CheckLeave(this))
-		{
-			is_on_platform = false;
-			this->down_platform->is_on_platform = false;
-			this->down_platform = nullptr;
-		}
-		else
-		{
-			down_platform->PlatformChange(this);
-		}
-	}
-	else//如果没有则遍历
-	{
-		for (auto& platform : platform_list)
-		{
-			platform->CheckCollison(this);
-			if (is_on_platform)
-				break;
-		}
-	}
 
 	// 更新玩家位置
 	UpdatePosition();
@@ -351,6 +326,7 @@ void Player::CheckCollison(Platform* platform)
 
 void Player::CheckAlive()
 {
+	bool was_alive = is_alive;
 	if (position.y < 0 || position.y>700)
 	{
 		is_alive = false;
@@ -358,5 +334,8 @@ void Player::CheckAlive()
 	if (health < 1)
 	{
 		is_alive = false;
+	}
+	if (!is_alive && was_alive) {
+		GameContext::Instance().game_events.OnPlayerDied.Broadcast();
 	}
 }

@@ -1,14 +1,8 @@
 ﻿#include"item_hiraijin.h"
+#include "../../core/game_context.h"
 
 extern IMAGE item_hiraijin_sign;
 
-/*
-	负责人：指端琴长
-	参数：地图、人物指针信息
-	功能：
-		1.将指针信息存储到protected中的信息中
-		2.根据设计文档，初始化time_keeper、cd、duration、is_cding、istriggered。
-*/
 item_hiraijin::item_hiraijin(Player* player, Map_Msg* map_msg)
 {
 	this->id = 4;
@@ -81,7 +75,13 @@ void item_hiraijin::triggering()
 		break;
 	case 2:
 		trigger_time = 0;
-		player->SetPosition((int)memory_x, (int)memory_y);
+		{
+			ItemEffect effect;
+			effect.set_position = true;
+			effect.pos_x = memory_x;
+			effect.pos_y = memory_y;
+			GameContext::Instance().game_events.OnItemEffect.Broadcast(effect);
+		}
 		istriggered = true;
 		break;
 	default:
@@ -96,5 +96,8 @@ void item_hiraijin::triggering()
 */
 void item_hiraijin::end_trigger()
 {
-	player->is_on_platform = false;
+	ItemEffect effect;
+	effect.set_on_platform = true;
+	effect.on_platform = false;
+	GameContext::Instance().game_events.OnItemEffect.Broadcast(effect);
 }

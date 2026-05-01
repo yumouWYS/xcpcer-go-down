@@ -22,14 +22,11 @@
 #include "../../platform/MLE_platform/MLE_platform.h"
 
 // 道具
-#include "../../items/item_carefully_BBQ/item_carefully_BBQ.h"
-#include "../../items/item_ctrl_Z/item_ctrl_Z.h"
-#include "../../items/item_helpme_awei/item_helpme_awei.h"
-#include "../../items/item_hiraijin/item_hiraijin.h"
-#include "../../items/item_once_again/item_once_again.h"
-#include "../../items/item_the_world/item_the_world.h"
+#include "../../core/item_factory.h"
 
 #include "../../core/game_context.h"
+#include "../../core/platform_pool.h"
+#include "../../core/platform_factory.h"
 // GameContext::Instance().level migrated to GameContext
 // GameContext::Instance().pause_back migrated to GameContext
 
@@ -46,7 +43,7 @@ extern IMAGE img_TLE_platform;
 extern IMAGE img_MLE_platform;
 
 extern SceneManager scene_manager;
-extern std::vector<std::unique_ptr<Platform>> platform_list;
+extern PlatformPool platform_pool;
 
 extern std::vector<Data> data_list;
 extern Data* current_data;
@@ -62,6 +59,9 @@ void GameScene::OnEnter()
 
     srand((unsigned)time(NULL));
 
+    // 订阅事件
+    BindEvents();
+
     if (!GameContext::Instance().pause_back) {
         // 初始化关卡信息
         map_msg = std::make_unique<Map_Msg>(GameContext::Instance().level);
@@ -75,27 +75,9 @@ void GameScene::OnEnter()
         current_item = nullptr;
         for (int i = 0; i < map_msg->item_choice.size(); i++) {
             if (map_msg->item_choice[i]) {
-                switch (i) {
-                    case 0:
-                        item_list.push_back(std::make_unique<item_carefully_BBQ>(player.get(), map_msg.get()));
-                        break;
-                    case 1:
-                        item_list.push_back(std::make_unique<item_ctrl_Z>(player.get(), map_msg.get()));
-                        break;
-                    case 2:
-                        item_list.push_back(std::make_unique<item_helpme_awei>(player.get(), map_msg.get()));
-                        break;
-                    case 3:
-                        item_list.push_back(std::make_unique<item_hiraijin>(player.get(), map_msg.get()));
-                        break;
-                    case 4:
-                        item_list.push_back(std::make_unique<item_once_again>(player.get(), map_msg.get()));
-                        break;
-                    case 5:
-                        item_list.push_back(std::make_unique<item_the_world>(player.get(), map_msg.get()));
-                        break;
-                    default:
-                        break;
+                auto item_ptr = ItemFactory::Create(i, player.get(), map_msg.get());
+                if (item_ptr) {
+                    item_list.push_back(std::move(item_ptr));
                 }
             }
         }
@@ -105,19 +87,20 @@ void GameScene::OnEnter()
         }
 
         // 重置平台参数
-        platform_list.clear();
+        platform_pool.ReleaseAll();
 
         // 放置初始的几个平台
-        platform_list.push_back(std::make_unique<ACPlatform>(img_AC_platform, map_msg.get()));
-        platform_list.back()->SetPosition(0, 514 + 100);
-        platform_list.push_back(std::make_unique<NULLPlatform>(img_NULL_platform, map_msg.get()));
-        platform_list.back()->SetPosition(114, 414 + 100);
-        platform_list.push_back(std::make_unique<WAPlatform>(img_WA_platform, map_msg.get()));
-        platform_list.back()->SetPosition(100, 314 + 100);
-        platform_list.push_back(std::make_unique<NULLPlatform>(img_NULL_platform, map_msg.get()));
-        platform_list.back()->SetPosition(330, 214 + 100);
-        platform_list.push_back(std::make_unique<NULLPlatform>(img_NULL_platform, map_msg.get()));
-        platform_list.back()->SetPosition(214, 114 + 100);
+        Platform* plat;
+        plat = platform_pool.Acquire<ACPlatform>(img_AC_platform, map_msg.get());
+        plat->SetPosition(0, 514 + 100);
+        plat = platform_pool.Acquire<NULLPlatform>(img_NULL_platform, map_msg.get());
+        plat->SetPosition(114, 414 + 100);
+        plat = platform_pool.Acquire<WAPlatform>(img_WA_platform, map_msg.get());
+        plat->SetPosition(100, 314 + 100);
+        plat = platform_pool.Acquire<NULLPlatform>(img_NULL_platform, map_msg.get());
+        plat->SetPosition(330, 214 + 100);
+        plat = platform_pool.Acquire<NULLPlatform>(img_NULL_platform, map_msg.get());
+        plat->SetPosition(214, 114 + 100);
     }
 }
 
@@ -125,11 +108,38 @@ void GameScene::OnUpdate()
 {
     if (!player || !map_msg) return;
 
-    GeneratePlatform(platform_list);
+    GeneratePlatform(platform_pool);
 
-    if (!platform_list.empty()) {
-        for (auto& platform : platform_list) {
-            platform->OnUpdate();
+    if (!platform_pool.empty()) {
+        platform_pool.ForEach([](Platform& platform) {
+            platform.OnUpdate();
+        });
+    }
+
+    // === 碰撞检测(从Player::OnUpdate迁移至此) ===
+    if (player->down_platform != nullptr)
+    {
+        if (player->down_platform->CheckLeave(player.get()))
+        {
+            player->is_on_platform = false;
+            player->down_platform->is_on_platform = false;
+            player->down_platform = nullptr;
+        }
+        else
+        {
+            // 持续效果: 每帧触发(仅speed平台有实际效果)
+            player->down_platform->PlatformChange();
+        }
+    }
+    else
+    {
+        for (size_t i = 0; i < platform_pool.Capacity(); ++i) {
+            Platform* plat = platform_pool[i];
+            if (plat) {
+                plat->CheckCollison(player.get());
+                if (player->is_on_platform)
+                    break;
+            }
         }
     }
 
@@ -142,7 +152,7 @@ void GameScene::OnUpdate()
     }
 
     // 删除出界的平台
-    DeletePlatform(platform_list);
+    DeletePlatform(platform_pool);
 
     // 判断胜利
     if (map_msg->score >= map_msg->target_score) {
@@ -213,9 +223,9 @@ void GameScene::OnDraw()
         putimage(0, 0, &img_game_background_2);
     }
 
-    for (auto& platform : platform_list) {
-        platform->OnDraw();
-    }
+    platform_pool.ForEach([](Platform& platform) {
+        platform.OnDraw();
+    });
 
     player->OnDraw();
 
@@ -258,6 +268,9 @@ void GameScene::OnInput(const ExMessage& msg)
 
 void GameScene::OnExit()
 {
+    // 清理事件订阅
+    GameContext::Instance().game_events.ClearAll();
+
     if (!GameContext::Instance().pause_back) {
         player.reset();
         map_msg.reset();
@@ -266,7 +279,102 @@ void GameScene::OnExit()
     }
 }
 
-void GameScene::GeneratePlatform(std::vector<std::unique_ptr<Platform>>& platform_list)
+void GameScene::BindEvents()
+{
+    auto& events = GameContext::Instance().game_events;
+
+    // ── 玩家着陆事件: 触发平台一次性效果 ──
+    events.OnPlayerLanded.Add([this](Player* /*p*/, Platform* plat, int direction) {
+        plat->PlatformChange(direction);
+    });
+
+    // ── 平台效果事件: 统一修改Player/Map_Msg/Data ──
+    events.OnPlatformEffect.Add([this](const PlatformEffect& e) {
+        // 分数
+        map_msg->score += e.score_delta;
+
+        // 血量
+        if (e.health_delta != 0) {
+            player->health += e.health_delta;
+            if (player->health > 12) player->health = 12;
+            if (player->health < 0)  player->health = 0;
+        }
+
+        // 地图速度
+        if (e.speed_delta != 0) {
+            map_msg->speed += e.speed_delta;
+            map_msg->real_speed += e.speed_delta;
+            if (map_msg->real_speed < 0.6f) {
+                map_msg->speed = 0.6f;
+                map_msg->real_speed = 0.6f;
+            }
+        }
+
+        // 边界范围
+        if (e.left_delta != 0) {
+            map_msg->left_limit += e.left_delta;
+            if (map_msg->left_limit < 0) map_msg->left_limit = 0;
+        }
+        if (e.right_delta != 0) {
+            map_msg->right_limit += e.right_delta;
+            if (map_msg->right_limit > 550) map_msg->right_limit = 550;
+        }
+
+        // 弹跳 (设置玩家竖直速度)
+        if (e.bounce_vy != 0) {
+            player->velocity.y = e.bounce_vy;
+            if (e.bounce_vy < 0) {
+                // 向上弹跳 → 离开平台
+                player->is_on_platform = false;
+                player->down_platform = nullptr;
+            }
+        }
+
+        // 玩家竖直速度增量 (TLE平台)
+        if (e.player_vy_delta != 0) {
+            player->velocity.y += e.player_vy_delta;
+        }
+
+        // 玩家水平位移 (speed平台)
+        if (e.position_x_delta != 0) {
+            player->position.x += e.position_x_delta;
+        }
+
+        // 音效
+        if (e.sound != nullptr) {
+            mciSendString(e.sound, NULL, 0, NULL);
+        }
+
+        // 统计计数
+        if (e.counter_type >= 0) {
+            switch (e.counter_type) {
+                case 0: current_data->num_AC++;     break;
+                case 1: current_data->num_WA++;     break;
+                case 2: current_data->num_CE++;     break;
+                case 3: current_data->num_TLE++;    break;
+                case 4: current_data->num_MLE++;    break;
+                case 5: current_data->num_speed++;  break;
+                case 6: current_data->num_bounce++; break;
+            }
+        }
+    });
+
+    // ── 道具效果事件: 统一修改Player/Map_Msg ──
+    events.OnItemEffect.Add([this](const ItemEffect& e) {
+        if (e.set_speed)          map_msg->speed = e.speed;
+        if (e.negate_speed)       map_msg->speed = -map_msg->speed;
+        if (e.reset_speed)        map_msg->speed = map_msg->real_speed;
+        if (e.set_max_speed_y)    player->max_speed_y = e.max_speed_y;
+        if (e.set_player_vy)      player->velocity.y = e.player_vy;
+        if (e.negate_player_vy)   player->velocity.y = -player->velocity.y;
+        if (e.set_health)         player->health = e.health;
+        if (e.set_position)       player->SetPosition((int)e.pos_x, (int)e.pos_y);
+        if (e.set_player_alive)   player->is_alive = e.alive;
+        if (e.set_on_platform)    player->is_on_platform = e.on_platform;
+    });
+}
+
+void GameScene::GeneratePlatform(PlatformPool& pool)
 {
     const int MOD = 100;
     int INTERVAL = 100;
@@ -303,57 +411,36 @@ void GameScene::GeneratePlatform(std::vector<std::unique_ptr<Platform>>& platfor
         }
 
         int generater_x = rand() % (500 - 100);
-        switch (type) {
-            case 0:  // AC
-                platform_list.push_back(std::make_unique<ACPlatform>(img_AC_platform, map_msg.get()));
-                platform_list.back()->SetPosition(generater_x, 720);
-                break;
-            case 1:  // WA
-                platform_list.push_back(std::make_unique<WAPlatform>(img_WA_platform, map_msg.get()));
-                platform_list.back()->SetPosition(generater_x, 720);
-                break;
-            case 2:  // NULL
-                platform_list.push_back(std::make_unique<NULLPlatform>(img_NULL_platform, map_msg.get()));
-                platform_list.back()->SetPosition(generater_x, 720);
-                break;
-            case 3:  // speed
-                platform_list.push_back(std::make_unique<speed_Platform>(img_SPEED_RIGHT_platform, map_msg.get()));
-                platform_list.back()->SetPosition(generater_x, 720);
-                break;
-            case 4:  // bounce
-                platform_list.push_back(std::make_unique<bounce_Platform>(img_SPEED_LEFT_platform, map_msg.get()));
-                platform_list.back()->SetPosition(generater_x, 720);
-                break;
-            case 5:  // MLE
-                platform_list.push_back(std::make_unique<MLEPlatform>(img_MLE_platform, map_msg.get()));
-                platform_list.back()->SetPosition(generater_x, 720);
-                break;
-            case 6:  // TLE
-                platform_list.push_back(std::make_unique<TLEPlatform>(img_TLE_platform, map_msg.get()));
-                platform_list.back()->SetPosition(generater_x, 720);
-                break;
-            case 7:  // CE
-                platform_list.push_back(std::make_unique<CEPlatform>(img_CE_platform, map_msg.get()));
-                platform_list.back()->SetPosition(generater_x, 720);
-                break;
-            default:
-                break;
+
+        // 每种平台类型对应的IMAGE
+        static IMAGE* images[] = {
+            &img_AC_platform, &img_WA_platform, &img_NULL_platform,
+            &img_SPEED_RIGHT_platform, &img_SPEED_LEFT_platform,
+            &img_MLE_platform, &img_TLE_platform, &img_CE_platform
+        };
+
+        Platform* plat = PlatformFactory::Create(type, *images[type], map_msg.get(), pool);
+        if (plat) {
+            plat->SetPosition(generater_x, 720);
         }
     }
 }
 
-void GameScene::DeletePlatform(std::vector<std::unique_ptr<Platform>>& platform_list)
+void GameScene::DeletePlatform(PlatformPool& pool)
 {
-    for (auto& platform : platform_list) {
-        if (platform->shape.top < -500 || platform->shape.top > 721) {
-            platform->Disappear();
+    // 标记出界平台
+    for (size_t i = 0; i < pool.Capacity(); ++i) {
+        Platform* plat = pool[i];
+        if (plat && (plat->shape.top < -500 || plat->shape.top > 721)) {
+            plat->Disappear();
         }
     }
 
-    for (size_t i = 0; i < platform_list.size(); i++) {
-        if (!platform_list[i]->CheckExist()) {
-            std::swap(platform_list[i], platform_list.back());
-            platform_list.pop_back();
+    // 回收不存在的平台 (修复原swap-and-pop中 i++ 跳过新元素的bug)
+    for (size_t i = 0; i < pool.Capacity(); ++i) {
+        Platform* plat = pool[i];
+        if (plat && !plat->CheckExist()) {
+            pool.Release(plat);
         }
     }
 }

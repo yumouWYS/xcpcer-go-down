@@ -14,11 +14,11 @@
 class ShowDetailScene : public Scene
 {
 
+#include "../../core/page_navigator.h"
+
 private:
-	bool is_A_down = false;
-	bool is_D_down = false;
-	int page = 0;
-	const int PAGE_SUM = 10;
+	PageNavigator page_nav_;
+	static const int PAGE_SUM = 10;
 
 public:
 	ShowDetailScene() = default;

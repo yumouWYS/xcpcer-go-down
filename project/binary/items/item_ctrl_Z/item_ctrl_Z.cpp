@@ -1,12 +1,7 @@
 ﻿#include"item_ctrl_Z.h"
+#include "../../core/game_context.h"
+
 extern Atlas atlas_item_help;
-/*
-	负责人：Minato
-	参数：地图、人物指针信息
-	功能：
-		1.将指针信息存储到protected中的信息中
-		2.根据设计文档，初始化time_keeper、cd、duration、is_cding、istriggered。
-*/
 
 item_ctrl_Z::item_ctrl_Z(Player* player, Map_Msg* map_msg)
 {
@@ -64,13 +59,15 @@ void item_ctrl_Z::OnDraw()
 void item_ctrl_Z::triggering()
 {
 	mciSendString(_T("play resources/ctrlz.MP3 from 0"), NULL, 0, NULL);
-
 	istriggered = 1;
-	map_msg->speed = -map_msg->speed;
+
+	ItemEffect effect;
+	effect.negate_speed = true;
 	if (player->is_on_platform)
 	{
-		player->velocity.y = -player->velocity.y;
+		effect.negate_player_vy = true;
 	}
+	GameContext::Instance().game_events.OnItemEffect.Broadcast(effect);
 }
 
 /*
@@ -81,11 +78,14 @@ void item_ctrl_Z::triggering()
 void item_ctrl_Z::end_trigger()
 {
 	istriggered = 0;
-	map_msg->speed = map_msg->real_speed;
+
+	ItemEffect effect;
+	effect.reset_speed = true;
 	if (player->is_on_platform)
 	{
-		player->velocity.y = -player->velocity.y;
+		effect.negate_player_vy = true;
 	}
+	GameContext::Instance().game_events.OnItemEffect.Broadcast(effect);
 }
 
 void item_ctrl_Z::during_change()

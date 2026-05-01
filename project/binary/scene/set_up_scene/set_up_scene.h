@@ -14,13 +14,13 @@
 #include<iostream>
 #include<fstream>
 #include <string>
-using namespace std;
+
 class SetUpScene :public Scene
 {
 
 private:
-	string m_bk;
-	string m_eff;
+	std::string m_bk;
+	std::string m_eff;
 
 public:
 	SetUpScene() = default;

@@ -2,6 +2,7 @@
 
 #include "../scene/scene.h"
 #include "../scene_manager/scene_manager.h"
+#include "../../core/page_navigator.h"
 #include "easyx.h"
 #include <iostream>
 #include "../../data.h"
@@ -17,11 +18,8 @@ private:
 		char name[12] = "xcpcer";
 	};
 
-	bool is_A_down = false;
-	bool is_D_down = false;
-
-	int page = 0;
-	const int PAGE_SUM = 10;
+	PageNavigator page_nav_;
+	static const int PAGE_SUM = 10;
 
 	vector<RankDetail>rank[11];
 

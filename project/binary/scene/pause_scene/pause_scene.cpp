@@ -6,18 +6,13 @@
 
 extern SceneManager scene_manager;
 
-extern std::unique_ptr<PauseBackGameButton> btn_pause_backgame;//返回游戏按钮
-extern std::unique_ptr<PauseBackMenuButton> btn_pause_backmenu;//返回菜单
-extern std::unique_ptr<PauseSetUpButton> btn_pause_setup;//设置按钮
+extern ButtonGroup pause_btn_group;
 
 extern IMAGE img_pause_background;//暂停界面背景图
 
 void PauseScene::OnEnter()
 {
-	btn_pause_backgame->OnEnter();
-	btn_pause_backmenu->OnEnter();
-	btn_pause_setup->OnEnter();
-
+	pause_btn_group.OnEnter();
 }
 
 void PauseScene::OnUpdate()
@@ -27,21 +22,13 @@ void PauseScene::OnUpdate()
 
 void PauseScene::OnDraw()
 {
-	//outtextxy(10, 10, _T("施工中..."));
-	//outtextxy(10, 30, _T("ESC返回游戏"));
-
 	putimage(0, 0, &img_pause_background);
-	btn_pause_backgame->OnDraw();
-	btn_pause_backmenu->OnDraw();
-	btn_pause_setup->OnDraw();
-
+	pause_btn_group.OnDraw();
 }
 
 void PauseScene::OnInput(const ExMessage& msg)
 {
-	btn_pause_backgame->OnInput(msg);
-	btn_pause_backmenu->OnInput(msg);
-	btn_pause_setup->OnInput(msg);
+	pause_btn_group.OnInput(msg);
 
 	if (msg.message == WM_KEYDOWN) {
 		switch (msg.vkcode)

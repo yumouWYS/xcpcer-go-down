@@ -1,44 +1,37 @@
 ﻿#pragma once
 #include "../platform/platform.h"
-
-extern Data* current_data;
+#include "../../core/game_context.h"
 
 class CEPlatform :public Platform
 {
 public:
-	CEPlatform(IMAGE img_platform, Map_Msg* map_msg) :Platform(img_platform, map_msg) {}
-	/*
-	负责人：土豆
-	功能：
-		1.如果direction为0， 游戏失败，修改玩家血量为0
-		2.如果不为0，回满玩家的血量
-		3.通过标记，以上两个效果只总共触发一次
-		4.修改贴图为null
-	*/
+	CEPlatform(IMAGE& img_platform, Map_Msg* map_msg) :Platform(img_platform, map_msg) {}
+
 	//触发标记
 	bool is_platform = false;
-	void PlatformChange(Player* player, int direction = 0)
-	{
-		//检验标记
-		if (is_platform == false)
-		{
-			if (is_visited)
-			{
-				current_data->num_CE++;
 
-				//修改贴图为NULL
-				img_platform = img_NULL_platform;
-				//如果direction为0修改玩家血量为0,否则回满玩家的血量
-				if (direction)
-				{
-					player->health = 12;
-					map_msg->score += 2;
-				}
-				else
-					player->health = 0;
-				//通过标记使只能触发一次
-				is_platform = true;
+	void PlatformChange(int direction = 0) override
+	{
+		if (!is_platform && is_visited)
+		{
+			// 修改自身贴图
+			img_platform = &img_NULL_platform;
+
+			PlatformEffect effect;
+			effect.counter_type = 2;   // CE统计
+			if (direction)
+			{
+				effect.health_delta = 100;   // 回满（处理器钳位到12）
+				effect.score_delta = 2;
 			}
+			else
+			{
+				effect.health_delta = -100;  // 杀死（处理器钳位到0）
+			}
+			is_platform = true;
+			GameContext::Instance().game_events.OnPlatformEffect.Broadcast(effect);
 		}
 	}
+
+	void Reset() override { is_platform = false; Platform::Reset(); }
 };

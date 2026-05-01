@@ -1,12 +1,5 @@
 ﻿#include"item_helpme_awei.h"
-
-/*
-	负责人：指端琴长
-	参数：地图、人物指针信息
-	功能：
-		1.将指针信息存储到protected中的信息中
-		2.根据设计文档，初始化time_keeper=0、cd、duration、is_cding、istriggered。
-*/
+#include "../../core/game_context.h"
 
 item_helpme_awei::item_helpme_awei(Player* player, Map_Msg* map_msg)
 {
@@ -134,7 +127,8 @@ void item_helpme_awei::triggering()
 	duration_left_limit = map_msg->left_limit;
 	duration_right_limit = map_msg->right_limit;
 	duration_health = player->health;
-	//记下使用道具时的信息
+
+	// "阿伟助我"效果全由during_change()持续维护，triggering只记录初始状态
 }
 
 /*

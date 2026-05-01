@@ -5,23 +5,13 @@
 
 extern SceneManager scene_manager;
 
-extern std::unique_ptr<MenuStartButton> btn_menu_start;
-extern std::unique_ptr<MenuSetUpButton> btn_menu_setup;
-extern std::unique_ptr<MenuShowDetailButton> btn_menu_show_detail;
-extern std::unique_ptr<MenuRankButton> btn_menu_rank;
-extern std::unique_ptr<MenuAchievementButton> btn_menu_achievement;
-extern std::unique_ptr<MenuExitButton> btn_menu_exit;
+extern ButtonGroup menu_btn_group;
 
 extern IMAGE img_menu_background;
 
 void MenuScene::OnEnter()
 {
-	btn_menu_start->OnEnter();
-	btn_menu_show_detail->OnEnter();
-	btn_menu_setup->OnEnter();
-	btn_menu_rank->OnEnter();
-	btn_menu_achievement->OnEnter();
-	btn_menu_exit->OnEnter();
+	menu_btn_group.OnEnter();
 
 	mciSendString(_T("stop bgm_normal_1 "), NULL, 0, NULL);
 	mciSendString(_T("stop bgm_challenge_1 "), NULL, 0, NULL);
@@ -35,24 +25,12 @@ void MenuScene::OnUpdate()
 void MenuScene::OnDraw()
 {
 	putimage(0, 0, &img_menu_background);
-
-	btn_menu_start->OnDraw();
-	btn_menu_show_detail->OnDraw();
-	btn_menu_setup->OnDraw();
-	btn_menu_rank->OnDraw();
-	btn_menu_achievement->OnDraw();
-	btn_menu_exit->OnDraw();
-
+	menu_btn_group.OnDraw();
 }
 
 void MenuScene::OnInput(const ExMessage& msg)
 {
-	btn_menu_start->OnInput(msg);
-	btn_menu_show_detail->OnInput(msg);
-	btn_menu_setup->OnInput(msg);
-	btn_menu_rank->OnInput(msg);
-	btn_menu_achievement->OnInput(msg);
-	btn_menu_exit->OnInput(msg);
+	menu_btn_group.OnInput(msg);
 
 	if (msg.message == WM_KEYDOWN)
 	{

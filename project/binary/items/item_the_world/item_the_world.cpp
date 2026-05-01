@@ -1,12 +1,6 @@
 ﻿#include"item_the_world.h"
+#include "../../core/game_context.h"
 
-/*
-	负责人：yuuki
-	参数：地图、人物指针信息
-	功能：
-		1.将指针信息存储到protected中的信息中
-		2.根据设计文档，初始化time_keeper、cd、duration、is_cding、istriggered。
-*/
 item_the_world::item_the_world(Player* player, Map_Msg* map_msg)
 {
 	this->id = 6;
@@ -64,12 +58,17 @@ void item_the_world::OnDraw()
 void item_the_world::triggering()
 {
 	mciSendString(_T("play resources/DIO时停.mp3 from 0"), NULL, 0, NULL);
-	map_msg->speed = 0;
+	istriggered = true;
+
+	ItemEffect effect;
+	effect.set_speed = true;
+	effect.speed = 0;
 	if (player->is_on_platform)
 	{
-		player->velocity.y = 0;
+		effect.set_player_vy = true;
+		effect.player_vy = 0;
 	}
-	istriggered = true;
+	GameContext::Instance().game_events.OnItemEffect.Broadcast(effect);
 }
 
 /*
@@ -79,11 +78,14 @@ void item_the_world::triggering()
 */
 void item_the_world::end_trigger()
 {
-	map_msg->speed = map_msg->real_speed;
+	ItemEffect effect;
+	effect.reset_speed = true;
 	if (player->is_on_platform)
 	{
-		player->velocity.y = -map_msg->real_speed;
+		effect.set_player_vy = true;
+		effect.player_vy = -map_msg->real_speed;
 	}
+	GameContext::Instance().game_events.OnItemEffect.Broadcast(effect);
 }
 
 void item_the_world::during_change()

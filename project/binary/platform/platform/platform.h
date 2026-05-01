@@ -47,13 +47,14 @@ public:
 
 	POINT render_position = { 0,0 }; // 渲染位置
 
-	IMAGE img_platform;
+	IMAGE* img_platform = nullptr;
 public:
-	Platform(IMAGE img_platform, Map_Msg* map_msg);
+	Platform(IMAGE& img_platform, Map_Msg* map_msg);
 
 	~Platform() = default;
 
-	virtual void PlatformChange(Player* player, int direction = 0) = 0;
+	virtual void PlatformChange(int direction = 0) = 0;
+	virtual void Reset();
 
 	void OnUpdate();
 

@@ -1,39 +1,29 @@
 ﻿#include <memory>
 #include "select_mode_scene.h"
 #include "../scene_manager/scene_manager.h"
-#include "../../button/select_mode_button/select_mode_button.h"
+#include "../../button/button/button.h"
 
 extern SceneManager scene_manager;
 
-extern std::unique_ptr<SelectModeNormalButton> btn_select_mode_normal;
-extern std::unique_ptr<SelectModeChallengeButton> btn_select_mode_challenge;
-extern std::unique_ptr<SelectModeReturnButton> btn_select_mode_return;
+extern ButtonGroup select_mode_btn_group;
 
 extern IMAGE img_select_mode_background;
 
-void SelectModeScene::OnEnter() 
+void SelectModeScene::OnEnter()
 {
-	btn_select_mode_normal->OnEnter();
-	btn_select_mode_challenge->OnEnter();
-	btn_select_mode_return->OnEnter();
+	select_mode_btn_group.OnEnter();
 }
 
 // 绘制模式选择界面
-void SelectModeScene::OnDraw() 
+void SelectModeScene::OnDraw()
 {
 	putimage(0, 0, &img_select_mode_background);
-	
-	btn_select_mode_normal->OnDraw();
-	btn_select_mode_challenge->OnDraw();
-	btn_select_mode_return->OnDraw();
-
+	select_mode_btn_group.OnDraw();
 }
 
-void SelectModeScene::OnInput(const ExMessage& msg) 
+void SelectModeScene::OnInput(const ExMessage& msg)
 {
-	btn_select_mode_normal->OnInput(msg);
-	btn_select_mode_challenge->OnInput(msg);
-	btn_select_mode_return->OnInput(msg);
+	select_mode_btn_group.OnInput(msg);
 
 	if (msg.message == WM_KEYDOWN)
 	{
