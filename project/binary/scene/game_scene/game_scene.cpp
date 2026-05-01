@@ -123,6 +123,8 @@ void GameScene::OnEnter()
 
 void GameScene::OnUpdate()
 {
+    if (!player || !map_msg) return;
+
     GeneratePlatform(platform_list);
 
     if (!platform_list.empty()) {
@@ -203,6 +205,8 @@ void GameScene::OnUpdate()
 
 void GameScene::OnDraw()
 {
+    if (!player || !map_msg) return;
+
     putimage(0, 0, &img_game_background_1);
 
     if (GameContext::Instance().level == 10) {
@@ -225,6 +229,8 @@ void GameScene::OnDraw()
 
 void GameScene::OnInput(const ExMessage& msg)
 {
+    if (!player || !map_msg) return;
+
     player->OnInput(msg);
 
     if (!map_msg->item_choice.empty() && current_item != nullptr) {
