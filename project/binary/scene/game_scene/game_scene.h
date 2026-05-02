@@ -18,6 +18,10 @@ class Map_Msg;
 
 class GameScene : public Scene {
 public:
+    // 游戏状态(死亡/胜利时不切换场景, 改为在游戏内展示)
+    enum class GameState { Playing, Dead, Win };
+    GameState state_ = GameState::Playing;
+
     // 关卡信息
     std::unique_ptr<Map_Msg> map_msg;
     std::unique_ptr<Player> player;

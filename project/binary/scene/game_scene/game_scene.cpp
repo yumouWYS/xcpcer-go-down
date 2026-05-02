@@ -50,6 +50,7 @@ extern Data* current_data;
 
 void GameScene::OnEnter()
 {
+    state_ = GameState::Playing;
     mciSendString(_T("stop bgm_menu_1 "), NULL, 0, NULL);
     if (GameContext::Instance().level == 10) {
         mciSendString(_T("play bgm_challenge_1 repeat"), NULL, 0, NULL);
@@ -108,6 +109,9 @@ void GameScene::OnUpdate()
 {
     if (!player || !map_msg) return;
 
+    // 非Playing状态跳过游戏逻辑
+    if (state_ != GameState::Playing) return;
+
     GeneratePlatform(platform_pool);
 
     if (!platform_pool.empty()) {
@@ -159,21 +163,24 @@ void GameScene::OnUpdate()
     if (map_msg->score >= map_msg->target_score) {
         mciSendString(_T("stop bgm_normal_1"), NULL, 0, NULL);
         mciSendString(_T("stop bgm_challenge_1"), NULL, 0, NULL);
+        mciSendString(_T("play resources/胜利.mp3 from 0"), NULL, 0, NULL);
 
-        static TCHAR text[64];
-        _stprintf_s(text, _T("你通关了!"));
-        MessageBox(GetHWnd(), text, _T("Win"), MB_OK);
+        // 解锁下一关
+        if (GameContext::Instance().level < 10)
+            GameContext::Instance().level++;
+        else
+            GameContext::Instance().level = 10;
 
         if (GameContext::Instance().level >= current_data->unlocked_level) {
-            current_data->unlocked_level = GameContext::Instance().level + 1;
+            current_data->unlocked_level = GameContext::Instance().level;
         }
 
-        if (map_msg->score >= current_data->level_score[GameContext::Instance().level][0]) {
-            current_data->level_score[GameContext::Instance().level][0] = map_msg->score;
-            sort(current_data->level_score[GameContext::Instance().level], current_data->level_score[GameContext::Instance().level] + 3);
+        if (map_msg->score >= current_data->level_score[GameContext::Instance().level - 1][0]) {
+            current_data->level_score[GameContext::Instance().level - 1][0] = map_msg->score;
+            sort(current_data->level_score[GameContext::Instance().level - 1], current_data->level_score[GameContext::Instance().level - 1] + 3);
         }
 
-        scene_manager.SwitchTo(SceneManager::SceneType::Win);
+        state_ = GameState::Win;
         return;
     }
 
@@ -198,10 +205,6 @@ void GameScene::OnUpdate()
             mciSendString(_T("stop bgm_normal_1"), NULL, 0, NULL);
             mciSendString(_T("stop bgm_challenge_1"), NULL, 0, NULL);
 
-            static TCHAR text[64];
-            _stprintf_s(text, _T("最终得分:%d !"), map_msg->score);
-            MessageBox(GetHWnd(), text, _T("Game Over"), MB_OK);
-
             if (map_msg->score > current_data->level_score[GameContext::Instance().level][0]) {
                 current_data->level_score[GameContext::Instance().level][0] = map_msg->score;
                 sort(current_data->level_score[GameContext::Instance().level], current_data->level_score[GameContext::Instance().level] + 3);
@@ -209,7 +212,7 @@ void GameScene::OnUpdate()
 
             current_data->num_death++;
             GameContext::Instance().pause_back = 0;
-            scene_manager.SwitchTo(SceneManager::SceneType::Death);
+            state_ = GameState::Dead;
         }
     }
 }
@@ -236,11 +239,67 @@ void GameScene::OnDraw()
 
     map_msg->OnDraw();
     settextstyle(20, 0, _T("IPix"));
+
+    // 游戏内死亡/胜利展示
+    if (state_ != GameState::Playing)
+    {
+        // 半透明遮罩(用黑底+白色半透明混合模拟)
+        setfillcolor(RGB(30, 30, 30));
+        solidrectangle(100, 180, 600, 550);
+
+        settextstyle(60, 0, _T("IPix"));
+        setbkmode(TRANSPARENT);
+
+        if (state_ == GameState::Win)
+        {
+            settextcolor(RGB(255, 215, 0));
+            outtextxy(200, 220, _T("通关!"));
+            settextcolor(RGB(255, 255, 255));
+        }
+        else
+        {
+            settextcolor(RGB(255, 50, 50));
+            outtextxy(150, 220, _T("Game Over"));
+            settextcolor(RGB(255, 255, 255));
+        }
+
+        settextstyle(40, 0, _T("IPix"));
+        static TCHAR score_text[64];
+        _stprintf_s(score_text, _T("最终得分: %d"), map_msg->score);
+        outtextxy(210, 320, score_text);
+
+        settextstyle(25, 0, _T("IPix"));
+        outtextxy(250, 480, _T("按任意键继续"));
+    }
 }
 
 void GameScene::OnInput(const ExMessage& msg)
 {
     if (!player || !map_msg) return;
+
+    // 死亡/胜利时按任意键导航
+    if (state_ != GameState::Playing)
+    {
+        if (msg.message == WM_KEYUP || msg.message == WM_LBUTTONDOWN)
+        {
+            if (state_ == GameState::Win)
+            {
+                int lvl = GameContext::Instance().level;
+                if (lvl == 10)
+                    scene_manager.SwitchTo(SceneManager::SceneType::SelectMode);
+                else
+                    scene_manager.SwitchTo(SceneManager::SceneType::SelectLevel);
+            }
+            else // Dead
+            {
+                if (GameContext::Instance().level == 10)
+                    scene_manager.SwitchTo(SceneManager::SceneType::SelectItem);
+                else
+                    scene_manager.SwitchTo(SceneManager::SceneType::SelectLevel);
+            }
+        }
+        return;
+    }
 
     player->OnInput(msg);
 
