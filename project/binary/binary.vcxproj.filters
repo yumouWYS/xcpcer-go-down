@@ -175,6 +175,9 @@
     <Filter Include="头文件\data">
       <UniqueIdentifier>{c59ab5c7-b679-458c-bb58-1a5bf83dd585}</UniqueIdentifier>
     </Filter>
+    <Filter Include="头文件\core">
+      <UniqueIdentifier>{73852b10-8637-4f60-8895-b86e99fe93b5}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="main.cpp">
@@ -278,6 +281,9 @@
     </ClCompile>
     <ClCompile Include="scene\rank_scene\rank_scene.cpp">
       <Filter>头文件\scene\rank_scene</Filter>
+    </ClCompile>
+    <ClCompile Include="core\platform_pool.cpp">
+      <Filter>头文件\core</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -424,6 +430,33 @@
     </ClInclude>
     <ClInclude Include="data.h">
       <Filter>头文件\data</Filter>
+    </ClInclude>
+    <ClInclude Include="core\delegate.h">
+      <Filter>头文件\core</Filter>
+    </ClInclude>
+    <ClInclude Include="core\game_config.h">
+      <Filter>头文件\core</Filter>
+    </ClInclude>
+    <ClInclude Include="core\game_context.h">
+      <Filter>头文件\core</Filter>
+    </ClInclude>
+    <ClInclude Include="core\game_events.h">
+      <Filter>头文件\core</Filter>
+    </ClInclude>
+    <ClInclude Include="button\generic_scene_button\generic_scene_button.h">
+      <Filter>头文件\core</Filter>
+    </ClInclude>
+    <ClInclude Include="core\item_factory.h">
+      <Filter>头文件\core</Filter>
+    </ClInclude>
+    <ClInclude Include="core\page_navigator.h">
+      <Filter>头文件\core</Filter>
+    </ClInclude>
+    <ClInclude Include="core\platform_factory.h">
+      <Filter>头文件\core</Filter>
+    </ClInclude>
+    <ClInclude Include="core\platform_pool.h">
+      <Filter>头文件\core</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>
