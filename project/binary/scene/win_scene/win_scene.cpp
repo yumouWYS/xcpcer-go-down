@@ -53,8 +53,6 @@ void WinScene::OnInput(const ExMessage& msg)
 	// 鼠标左键
 	if (msg.message == WM_LBUTTONDOWN)
 	{
-		// 切换到主菜单场景
-		scene_manager.SwitchTo(SceneManager::SceneType::SelectLevel);
 		if (GameContext::Instance().level == 10)
 		{
 			scene_manager.SwitchTo(SceneManager::SceneType::SelectMode);

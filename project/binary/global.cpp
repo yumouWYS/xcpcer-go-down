@@ -178,6 +178,7 @@ ButtonGroup pause_btn_group;
 ButtonGroup select_mode_btn_group;
 ButtonGroup login_btn_group;
 ButtonGroup achievement_btn_group;
+ButtonGroup setup_btn_group;
 
 // 锟斤拷锟藉按钮锟斤拷锟斤拷锟斤拷
 // 锟剿碉拷
@@ -667,6 +668,11 @@ void LoadButton()
 
 	achievement_btn_group.Add(btn_achievement_rtmenu.get());
 	achievement_btn_group.Add(btn_achievement_detail.get());
+
+	setup_btn_group.Add(btn_musicbkup.get());
+	setup_btn_group.Add(btn_musicbkdown.get());
+	setup_btn_group.Add(btn_musiceffup.get());
+	setup_btn_group.Add(btn_musiceffdown.get());
 }
 
 

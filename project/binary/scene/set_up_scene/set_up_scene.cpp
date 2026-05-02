@@ -1,29 +1,18 @@
 ﻿#include "set_up_scene.h"
 #include "../scene_manager/scene_manager.h"
-#include "../../button/music_control_button/set_up_button.h"
+#include "../../button/button/button.h"
 #include "../menu_scene/menu_scene.h"
 #include "../../core/game_context.h"
 
 extern SceneManager scene_manager;
 
-extern std::unique_ptr<MusicBKUP> btn_musicbkup;
-extern std::unique_ptr<MusicBKDown> btn_musicbkdown;
-extern std::unique_ptr<MusicEFUP> btn_musiceffup;
-extern std::unique_ptr<MusicEFDown> btn_musiceffdown;
+extern ButtonGroup setup_btn_group;
 
 extern IMAGE img_set_up_background;
 
 void SetUpScene::OnEnter()
 {
-
-
-	btn_musicbkup->OnEnter();
-	btn_musicbkdown->OnEnter();
-	btn_musiceffup->OnEnter();
-	btn_musiceffdown->OnEnter();
-
-
-
+	setup_btn_group.OnEnter();
 }
 
 void SetUpScene::OnUpdate()
@@ -107,10 +96,7 @@ void SetUpScene::OnDraw()
 	_stprintf_s(text, _T("%d"), GameContext::Instance().volume_sound / 10);
 	outtextxy(400, 380, text);
 
-	btn_musicbkup->OnDraw();
-	btn_musicbkdown->OnDraw();
-	btn_musiceffup->OnDraw();
-	btn_musiceffdown->OnDraw();
+	setup_btn_group.OnDraw();
 
 	outtextxy(200, 600, _T("按任意键返回"));
 
@@ -119,10 +105,7 @@ void SetUpScene::OnDraw()
 void SetUpScene::OnInput(const ExMessage& msg)
 {
 
-	btn_musicbkup->OnInput(msg);
-	btn_musicbkdown->OnInput(msg);
-	btn_musiceffup->OnInput(msg);
-	btn_musiceffdown->OnInput(msg);
+	setup_btn_group.OnInput(msg);
 
 	if (msg.message==WM_KEYDOWN)
 	{
