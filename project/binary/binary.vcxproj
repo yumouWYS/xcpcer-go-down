@@ -169,6 +169,7 @@
     <ClInclude Include="atlas\atlas.h" />
     <ClInclude Include="button\achievement_button\achievement_button.h" />
     <ClInclude Include="button\button\button.h" />
+    <ClInclude Include="button\generic_scene_button\generic_scene_button.h" />
     <ClInclude Include="core\delegate.h" />
     <ClInclude Include="core\game_config.h" />
     <ClInclude Include="core\game_context.h" />
