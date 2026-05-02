@@ -7,7 +7,10 @@
 
 */
 
+#include <fstream>
 #include <memory>
+#include <sstream>
+#include <string>
 #include <vector>
 
 #include "core/game_context.h"
@@ -251,24 +254,8 @@ std::unique_ptr<Animation> animation_player_fall_idle;
 // 平台对象池 (替代 std::vector 的频繁 new/delete)
 PlatformPool platform_pool;
 
-//锟截匡拷锟斤拷锟斤拷
-struct Map_massage map_massage[11] =
-{
-
-	// 锟劫度★拷通锟截凤拷锟斤拷锟斤拷{AC, WA, NULL, speed, bounce, MLE, TLE, CE}锟斤拷
-	// {锟斤拷细锟秸匡拷锟斤拷锟斤拷锟捷★拷锟斤拷伟锟斤拷锟揭★拷锟斤拷锟斤拷锟斤拷锟斤拷锟斤拷一锟轿★拷锟斤拷锟界！锟斤拷时停锟斤拷}
-	{1.0f, 50, {40,20,20,10,10,0,0,0}, {0,0,0,0,0,0} },
-	{1.0f, 80, {40,20,20,10,10,0,0,0}, {0,0,1,0,0,0} },
-	{1.0f, 100, {40,20,10,10,10,10,0,0}, {0,0,1,0,0,0} },
-	{1.3f, 114, {40,20,10,10,5,5,0,0}, {0,0,1,0,0,1} },
-	{1.3f, 150, {40,20,10,5,5,5,5,10}, {0,0,1,0,1,1} },
-	{1.3f, 180, {40,20,5,5,5,0,24,1}, {0,1,0,0,1,1} },
-	{1.5f, 191, {40,20,5,5,5,24,0,1}, {1,0,0,0,1,1} },
-	{1.5f, 200, {35,20,10,10,10,10,5,0}, {0,1,1,1,0,0} },
-	{1.5f, 250, {35,15,10,10,10,0,0,20}, {0,0,1,1,0,1} },
-	{1.8f, 300, {35,21,5,5,5,12,12,5}, {1,1,0,0,0,1} },
-	{1.3f, 2147483647, {35,21,10,6,6,9,9,4}, {0,0,0,0,0,0} }
-};
+// 关卡数据 (运行时从 resources/levels.dat 加载)
+struct Map_massage map_massage[11];
 
 // 锟斤拷锟斤拷图片锟截材诧拷锟斤拷始锟斤拷图锟斤拷
 void LoadImageAndAtlas()
@@ -721,8 +708,94 @@ void LoadMusic()
 
 }
 
+// 从 resources/levels.dat 加载关卡数据
+// 格式: speed,target_score,w0..w7,i0..i5
+void LoadLevelData()
+{
+	// 默认数据(文件加载失败时的回退)
+	const float default_data[11][18] = {
+		{1.0f, 50, 40,20,20,10,10,0,0,0, 0,0,0,0,0,0,0,0},
+		{1.0f, 80, 40,20,20,10,10,0,0,0, 0,0,1,0,0,0,0,0},
+		{1.0f, 100,40,20,10,10,10,10,0,0, 0,0,1,0,0,0,0,0},
+		{1.3f, 114,40,20,10,10,5,5,0,0,  0,0,1,0,0,1,0,0},
+		{1.3f, 150,40,20,10,5,5,5,5,10,  0,0,1,0,1,1,0,0},
+		{1.3f, 180,40,20,5,5,5,0,24,1,   0,1,0,0,1,1,0,0},
+		{1.5f, 191,40,20,5,5,5,24,0,1,   1,0,0,0,1,1,0,0},
+		{1.5f, 200,35,20,10,10,10,10,5,0, 0,1,1,1,0,0,0,0},
+		{1.5f, 250,35,15,10,10,10,0,0,20, 0,0,1,1,0,1,0,0},
+		{1.8f, 300,35,21,5,5,5,12,12,5,   1,1,0,0,0,1,0,0},
+		{1.3f, 2147483647.f,35,21,10,6,6,9,9,4, 0,0,0,0,0,0,0,0}
+	};
+
+	std::ifstream file("resources/levels.dat");
+	if (!file.is_open())
+	{
+		// 文件不存在, 回退到硬编码数据
+		for (int i = 0; i < 11; ++i)
+		{
+			map_massage[i].speed = default_data[i][0];
+			map_massage[i].target_score = (int)default_data[i][1];
+			for (int j = 0; j < 8; ++j)
+				map_massage[i].platform_weight.push_back((int)default_data[i][2 + j]);
+			for (int j = 0; j < 6; ++j)
+				map_massage[i].item_choice.push_back(default_data[i][10 + j] != 0);
+		}
+		return;
+	}
+
+	std::string line;
+	int idx = 0;
+	while (std::getline(file, line) && idx < 11)
+	{
+		// 跳过空行和注释
+		if (line.empty() || line[0] == '#') continue;
+
+		std::stringstream ss(line);
+		std::string token;
+		int col = 0;
+		float speed = 1.0f;
+		int target = 100;
+		std::vector<int> weights;
+		std::vector<bool> items;
+
+		while (std::getline(ss, token, ',') && col < 18)
+		{
+			float val = (float)std::atof(token.c_str());
+			if (col == 0) speed = val;
+			else if (col == 1) target = (int)val;
+			else if (col >= 2 && col < 10) weights.push_back((int)val);
+			else if (col >= 10 && col < 16) items.push_back(val != 0);
+			col++;
+		}
+
+		if (col >= 16)
+		{
+			map_massage[idx].speed = speed;
+			map_massage[idx].target_score = target;
+			map_massage[idx].platform_weight = weights;
+			map_massage[idx].item_choice = items;
+			idx++;
+		}
+	}
+
+	// 文件数据不足时用默认值补全
+	while (idx < 11)
+	{
+		map_massage[idx].speed = default_data[idx][0];
+		map_massage[idx].target_score = (int)default_data[idx][1];
+		for (int j = 0; j < 8; ++j)
+			map_massage[idx].platform_weight.push_back((int)default_data[idx][2 + j]);
+		for (int j = 0; j < 6; ++j)
+			map_massage[idx].item_choice.push_back(default_data[idx][10 + j] != 0);
+		idx++;
+	}
+}
+
 void LoadGameResources()
 {
+	// 加载关卡配置文件
+	LoadLevelData();
+
 	// 锟斤拷锟斤拷锟斤拷锟斤拷锟斤拷源
 	AddFontResourceEx(_T("resources/IPix.ttf"), FR_PRIVATE, NULL);
 
