@@ -68,7 +68,7 @@ public:
 	// 检查平台是否存在
 	bool CheckExist();
 
-	void CheckCollison(Player* player);
+	void CheckCollison(Player* player, float player_old_y);
 
 	bool CheckLeave(Player* player);
 };

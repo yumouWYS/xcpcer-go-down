@@ -116,7 +116,8 @@ void GameScene::OnUpdate()
         });
     }
 
-    // === 碰撞检测(从Player::OnUpdate迁移至此) ===
+    // === 碰撞检测(扫掠式, 从Player::OnUpdate迁移至此) ===
+    const float player_old_y = player->position.y;
     if (player->down_platform != nullptr)
     {
         if (player->down_platform->CheckLeave(player.get()))
@@ -136,7 +137,7 @@ void GameScene::OnUpdate()
         for (size_t i = 0; i < platform_pool.Capacity(); ++i) {
             Platform* plat = platform_pool[i];
             if (plat) {
-                plat->CheckCollison(player.get());
+                plat->CheckCollison(player.get(), player_old_y);
                 if (player->is_on_platform)
                     break;
             }

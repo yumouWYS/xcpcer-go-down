@@ -82,63 +82,74 @@ bool Platform::CheckExist()
 	return is_exist;
 }
 
-void Platform::CheckCollison(Player* player)	//碰撞检测
+void Platform::CheckCollison(Player* player, float player_old_y)	//扫掠碰撞检测
 {
 	float player_top = player->position.y;
 	float player_bottom = player->position.y + player->size.y;
 	float player_left = player->position.x;
 	float player_right = player->position.x + player->size.x;
+
+	// 扫掠路径: 玩家本帧将要移动的距离
+	float player_vy = player->velocity.y;
+	float player_new_top = player_top + player_vy;
+	float player_new_bottom = player_bottom + player_vy;
+
+	// X方向扫掠区间(考虑水平移动, max 4px/帧)
+	float player_vx = player->velocity.x;
+	float sweep_left = player_left + (player_vx < 0 ? player_vx : 0);
+	float sweep_right = player_right + (player_vx > 0 ? player_vx : 0);
+
+	bool x_overlap = (shape.left < sweep_right && shape.right > sweep_left);
+
+	if (!x_overlap) return;
+
+	// ---- 上部碰撞(landing): 玩家本帧穿过了平台顶部 ----
+	if (player_bottom <= shape.top && player_new_bottom >= shape.top)
+	{
+		if (!is_on_platform)
+		{
+			if (player_vy > 0)  // 下落中才修正
+			{
+				player->position.y = shape.top - player->size.y;
+			}
+			player->platform_velocity = up_velocity * map_msg->speed;
+			player->velocity.y = velocity.y;
+		}
+		is_on_platform = true;
+		player->is_on_platform = true;
+		player->down_platform = this;
+		is_visited = true;
+		GameContext::Instance().game_events.OnPlayerLanded.Broadcast(player, this, 0);
+	}
+
+	// ---- 下部碰撞(head hit): 玩家本帧穿过了平台底部 ----
+	if (player_top >= shape.bottom && player_new_top <= shape.bottom)
+	{
+		player->velocity.y = 1;
+		if (map_msg->speed < 0)
+		{
+			player->velocity.y = 3;
+			player->position.y -= 2;
+		}
+		player->is_jumping = false;
+		is_visited = true;
+		GameContext::Instance().game_events.OnPlayerLanded.Broadcast(player, this, 1);
+	}
+
+	// ---- 侧向碰撞: 离散重叠检测 (水平速度低, 不易穿透) ----
 	bool collision_down = (shape.top <= player_bottom);
 	bool collision_up = (shape.bottom >= player_top);
-	bool collision_right = (shape.left <= player_right);
-	bool collision_left = (shape.right >= player_left);
-	if (collision_down && collision_up && collision_left && collision_right)//两个模型有相交的时候
+
+	if (collision_down && collision_up)
 	{
-		if (player_bottom <= shape.bottom)		//上撞
-		{
-			if (!is_on_platform)
-			{
-				// 修正y的值,使玩家正确地踩在平台上端
-				if (player->velocity.y > 0)
-				{
-					float next_pos_y = player->position.y + player->size.y;
-					if (next_pos_y > shape.top)
-						player->position.y = shape.top - player->size.y;
-				}
-
-				// 更新玩家Player基类中记录的平台速度
-				// 以方便玩家在平台上速度和平台同步
-				player->platform_velocity = up_velocity * map_msg->speed;
-
-				//修改玩家的速度与平台相同
-				player->velocity.y = velocity.y;
-			}
-			is_on_platform = true;//标记玩家在平台上
-			player->is_on_platform = true;//标记已经在平台上
-			player->down_platform = this;//标记此为脚下平台
-			is_visited = true;
-			GameContext::Instance().game_events.OnPlayerLanded.Broadcast(player, this, 0);
-		}
-		if (player_right-2>shape.left&&player_left+2<shape.right&&player_top + 1 >= shape.top)
-		{
-			player->velocity.y = 1;
-			if (map_msg->speed < 0)
-			{
-				player->velocity.y = 3;
-				player->position.y -= 2;
-			}
-			player->is_jumping = false;
-			is_visited = true;
-			GameContext::Instance().game_events.OnPlayerLanded.Broadcast(player, this, 1);
-		}
-		if ((player_bottom>shape.bottom || player_top<shape.top)&&player_left < shape.left)
+		if (player_left < shape.left)
 		{
 			if (player_right + 1 >= shape.left)
 				player->position.x -= 1;
 			if (player->is_right_key_down)
 				player->velocity.x = 0;
 		}
-		if ((player_bottom > shape.bottom && player_top < shape.top) && player_right > shape.right)
+		if (player_right > shape.right)
 		{
 			if (player_left - 1 <= shape.left)
 				player->position.x += 1;
