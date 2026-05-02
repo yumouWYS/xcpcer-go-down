@@ -89,8 +89,7 @@ void Platform::CheckCollison(Player* player, float player_old_y)	//扫掠碰撞�
 	float player_left = player->position.x;
 	float player_right = player->position.x + player->size.x;
 
-	// 扫掠路径: 玩家本帧将要移动的距离
-	// 需叠加 UpdatePosition() 中的重力 (gravity = 0.45, 不在平台上时生效)
+	// 扫掠路径: 玩家本帧将要移动的距离 (叠加UpdatePosition中的重力)
 	float player_vy = player->velocity.y;
 	if (!player->is_on_platform && player_vy < player->max_speed_y)
 	{
@@ -101,21 +100,27 @@ void Platform::CheckCollison(Player* player, float player_old_y)	//扫掠碰撞�
 	float player_new_top = player_top + player_vy;
 	float player_new_bottom = player_bottom + player_vy;
 
-	// X方向扫掠区间(考虑水平移动, max 4px/帧)
+	// X方向扫掠区间(考虑水平移动)
 	float player_vx = player->velocity.x;
 	float sweep_left = player_left + (player_vx < 0 ? player_vx : 0);
 	float sweep_right = player_right + (player_vx > 0 ? player_vx : 0);
 
-	bool x_overlap = (shape.left < sweep_right && shape.right > sweep_left);
+	bool x_overlap_swept = (shape.left < sweep_right && shape.right > sweep_left);
+	bool x_overlap = (shape.left < player_right && shape.right > player_left);
 
-	if (!x_overlap) return;
+	if (!x_overlap_swept && !x_overlap) return;
 
-	// ---- 上部碰撞(landing): 玩家本帧穿过了平台顶部 ----
+	// ---- 离散AABB重叠检测(兜底：扫掠漏掉时接住) ----
+	bool collision_down = (shape.top <= player_bottom);
+	bool collision_up = (shape.bottom >= player_top);
+	bool aabb_overlap = (collision_down && collision_up && x_overlap);
+
+	// ---- 上部碰撞(landing): 扫掠检测穿过平台顶部 ----
 	if (player_bottom <= shape.top && player_new_bottom >= shape.top)
 	{
 		if (!is_on_platform)
 		{
-			if (player_vy > 0)  // 下落中才修正
+			if (player_vy > 0)
 			{
 				player->position.y = shape.top - player->size.y;
 			}
@@ -128,9 +133,8 @@ void Platform::CheckCollison(Player* player, float player_old_y)	//扫掠碰撞�
 		is_visited = true;
 		GameContext::Instance().game_events.OnPlayerLanded.Broadcast(player, this, 0);
 	}
-
-	// ---- 下部碰撞(head hit): 玩家本帧穿过了平台底部 ----
-	if (player_top >= shape.bottom && player_new_top <= shape.bottom)
+	// ---- 下部碰撞(head hit): 扫掠检测穿过平台底部 ----
+	else if (player_top >= shape.bottom && player_new_top <= shape.bottom)
 	{
 		player->velocity.y = 1;
 		if (map_msg->speed < 0)
@@ -142,26 +146,58 @@ void Platform::CheckCollison(Player* player, float player_old_y)	//扫掠碰撞�
 		is_visited = true;
 		GameContext::Instance().game_events.OnPlayerLanded.Broadcast(player, this, 1);
 	}
-
-	// ---- 侧向碰撞: 离散重叠检测 (水平速度低, 不易穿透) ----
-	bool collision_down = (shape.top <= player_bottom);
-	bool collision_up = (shape.bottom >= player_top);
-
-	if (collision_down && collision_up)
+	// ---- 兜底: 离散AABB重叠(处理边缘情况 + 侧向擦边) ----
+	else if (aabb_overlap)
 	{
-		if (player_left < shape.left)
+		// 上撞(离散): 玩家脚在平台底部之上
+		if (player_bottom <= shape.bottom)
 		{
-			if (player_right + 1 >= shape.left)
-				player->position.x -= 1;
-			if (player->is_right_key_down)
-				player->velocity.x = 0;
+			if (!is_on_platform)
+			{
+				if (player->velocity.y > 0)
+				{
+					if (player_bottom > shape.top)
+						player->position.y = shape.top - player->size.y;
+				}
+				player->platform_velocity = up_velocity * map_msg->speed;
+				player->velocity.y = velocity.y;
+			}
+			is_on_platform = true;
+			player->is_on_platform = true;
+			player->down_platform = this;
+			is_visited = true;
+			GameContext::Instance().game_events.OnPlayerLanded.Broadcast(player, this, 0);
 		}
-		if (player_right > shape.right)
+		// 下撞(离散): 玩家头碰到平台底
+		else if (player_top + 1 >= shape.top)
 		{
-			if (player_left - 1 <= shape.left)
-				player->position.x += 1;
-			if (player->is_left_key_down)
-				player->velocity.x = 0;
+			player->velocity.y = 1;
+			if (map_msg->speed < 0)
+			{
+				player->velocity.y = 3;
+				player->position.y -= 2;
+			}
+			player->is_jumping = false;
+			is_visited = true;
+			GameContext::Instance().game_events.OnPlayerLanded.Broadcast(player, this, 1);
+		}
+		// 侧向擦边: 不完全在平台纵向范围内的碰撞
+		else
+		{
+			if (player_left < shape.left)
+			{
+				if (player_right + 1 >= shape.left)
+					player->position.x -= 1;
+				if (player->is_right_key_down)
+					player->velocity.x = 0;
+			}
+			if (player_right > shape.right)
+			{
+				if (player_left - 1 <= shape.left)
+					player->position.x += 1;
+				if (player->is_left_key_down)
+					player->velocity.x = 0;
+			}
 		}
 	}
 }
