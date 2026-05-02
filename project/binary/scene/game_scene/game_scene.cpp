@@ -412,6 +412,28 @@ void GameScene::GeneratePlatform(PlatformPool& pool)
 
         int generater_x = rand() % (500 - 100);
 
+        // 重叠检测：避免新平台与spawn区域已有平台重叠
+        const int SPAWN_Y = 720;
+        const int SPAWN_CHECK_RANGE = 60;   // Y方向检查范围
+        const int MIN_X_GAP = 100;          // 平台最小水平间距(平台宽度)
+        const int MAX_RETRIES = 5;
+        bool overlap;
+        for (int retry = 0; retry < MAX_RETRIES; ++retry) {
+            overlap = false;
+            for (size_t i = 0; i < pool.Capacity(); ++i) {
+                Platform* existing = pool[i];
+                if (!existing || !existing->CheckExist()) continue;
+                if (std::abs(existing->shape.top - SPAWN_Y) <= SPAWN_CHECK_RANGE) {
+                    if (std::abs(generater_x - (int)existing->shape.left) < MIN_X_GAP) {
+                        overlap = true;
+                        break;
+                    }
+                }
+            }
+            if (!overlap) break;
+            generater_x = rand() % (500 - 100);
+        }
+
         // 每种平台类型对应的IMAGE
         static IMAGE* images[] = {
             &img_AC_platform, &img_WA_platform, &img_NULL_platform,
@@ -421,7 +443,7 @@ void GameScene::GeneratePlatform(PlatformPool& pool)
 
         Platform* plat = PlatformFactory::Create(type, *images[type], map_msg.get(), pool);
         if (plat) {
-            plat->SetPosition(generater_x, 720);
+            plat->SetPosition(generater_x, SPAWN_Y);
         }
     }
 }
