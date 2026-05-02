@@ -90,7 +90,14 @@ void Platform::CheckCollison(Player* player, float player_old_y)	//扫掠碰撞�
 	float player_right = player->position.x + player->size.x;
 
 	// 扫掠路径: 玩家本帧将要移动的距离
+	// 需叠加 UpdatePosition() 中的重力 (gravity = 0.45, 不在平台上时生效)
 	float player_vy = player->velocity.y;
+	if (!player->is_on_platform && player_vy < player->max_speed_y)
+	{
+		player_vy += player->gravity;
+		if (player_vy > player->max_speed_y)
+			player_vy = player->max_speed_y;
+	}
 	float player_new_top = player_top + player_vy;
 	float player_new_bottom = player_bottom + player_vy;
 
