@@ -169,6 +169,14 @@
     <ClInclude Include="atlas\atlas.h" />
     <ClInclude Include="button\achievement_button\achievement_button.h" />
     <ClInclude Include="button\button\button.h" />
+    <ClInclude Include="core\delegate.h" />
+    <ClInclude Include="core\game_config.h" />
+    <ClInclude Include="core\game_context.h" />
+    <ClInclude Include="core\game_events.h" />
+    <ClInclude Include="core\item_factory.h" />
+    <ClInclude Include="core\page_navigator.h" />
+    <ClInclude Include="core\platform_factory.h" />
+    <ClInclude Include="core\platform_pool.h" />
     <ClInclude Include="button\login_button\login_button.h" />
     <ClInclude Include="button\menu_button\menu_button.h" />
     <ClInclude Include="button\music_control_button\set_up_button.h" />
