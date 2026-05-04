@@ -1,61 +1,91 @@
- # 是XCPXER就下一百层`项目
+# XCPXER 就下一百层
 
 ## 项目简介
-基于C++面向对象编程与easyX图形界面制作的小游戏。
 
-游戏内容介绍：你是一个xcper，在某个普通的午后突然机房断电，“你”突然进入了程序的世界！直觉告诉你唯有通过所有题目才能再次回到原来的世界。在这里有各种样例（平台）和道具，去合理地应对各种情况来回到原来的世界吧！
+基于 C++ 面向对象编程与 EasyX 图形库制作的小游戏。
 
+> 你是一个 XCPCer，在某个普通的午后突然机房断电，"你"突然进入了程序的世界！直觉告诉你唯有通过所有题目才能再次回到原来的世界。在这里有各种样例（平台）和道具，去合理地应对各种情况来回到原来的世界吧！
 
+---
 
-## 目录结构说明 
-- documents -- 项目开发相关文档（如：项目需求文档、设计文档等等）  
-- projects  -- 项目源码（比如：前端项目、后端项目等等）
+## 目录结构
 
-## 软件架构
-### 后端技术
+```
+xcpxer-go-down/
+├── document/              # 项目开发文档（需求文档、设计文档、重构详解等）
+│   └── 重构详解/          # 三轮重构的详细技术文档
+├── project/
+│   └── binary/            # 项目源码（Visual Studio 2022 解决方案）
+│       ├── core/          # 重构新增：核心基础设施（事件总线、对象池、工厂等）
+│       ├── platform/      # 平台系统（8 种平台子类 + 碰撞检测）
+│       ├── player/        # 玩家系统
+│       ├── scene/         # 场景系统（15 个场景 + 场景管理器）
+│       ├── button/        # UI 按钮系统（Button 基类 + 8 种子类 + ButtonGroup）
+│       ├── items/         # 道具系统（6 种道具）
+│       ├── animation/     # 动画系统
+│       └── resources/     # 游戏资源（图片、音效、关卡配置文件等）
+└── resource/              # README 文档配图
+```
 
-|技术|说明|版本|备注|
-|----|----|----|----|
-|C++面向对象编程|容器|xxx|---|
+---
 
-### 前端技术
+## 技术栈
 
-|技术|说明|版本|备注|
-|----|----|----|----|
-|eaxyX|图形界面|???|https://easyx.cn|
+| 类别 | 技术 | 说明 |
+|------|------|------|
+| 语言 | C++17 | 面向对象 + 设计模式 |
+| 图形库 | EasyX | Windows 平台 2D 图形渲染 |
+| IDE | Visual Studio 2022 | 开发与调试 |
+| 构建 | MSBuild | VS 原生构建系统 |
+
+---
 
 ## 环境搭建
-### 开发工具
 
-|工具|说明|版本|备注|
-|----|----|----|----|
-|Visual Studio 2022|开发IDE|???|hhttps://visualstudio.710down.com|
-|墨刀|原型设计工具|???|https://modao.cc/|
+| 工具 | 说明 |
+|------|------|
+| Visual Studio 2022 | 开发 IDE，打开 `project/binary.sln` 即可 |
+| EasyX | 图形库，需在 VS 中安装 EasyX 插件 |
+| Windows 10/11 | 操作系统 |
 
-### 开发环境
+**安装步骤：**
 
-|工具|版本|备注|
-|----|----|----|
-|Windows|11|操作系统|
+1. 安装 Visual Studio 2022（社区版即可）
+2. 安装 EasyX 图形库：https://easyx.cn
+3. 打开 `project/binary.sln`，选择 Debug x64 配置
+4. 按 F5 编译运行
 
-### 安装教程
+---
 
- ![576c037f2c5349f5a69bf4eb7e38f0ee](resource/README/576c037f2c5349f5a69bf4eb7e38f0ee.png)
+## 重构历程
 
-![762a0b1d7d8b82b617460fbc160267b8](resource/README/762a0b1d7d8b82b617460fbc160267b8-1733414526343.png)
+随着项目功能的增长，原始代码逐渐积累了可维护性问题：全局变量散落、平台生命周期混乱、碰撞检测漏帧、UI 逻辑重复……我们分三轮重构，系统性地改善了代码质量，同时保证游戏功能不受影响。
 
-<img src="resource/README/0b81e542b5afd0628ec06ea3cc65c48e.png" alt="0b81e542b5afd0628ec06ea3cc65c48e" style="zoom:50%;" />
+### 重构概览
 
-<img src="resource/README/6b65eb6f39bbf809e53cc4bdda26a72e.png" alt="6b65eb6f39bbf809e53cc4bdda26a72e" style="zoom:50%;" />
+| 轮次 | 主题 | 核心改动 | 详细文档 |
+|------|------|----------|----------|
+| **第一次重构** | 基础优化 | 编码现代化、Bug 修复、内存管理改善 | [第一次重构详解](document/重构详解/第一次重构-基础优化详解.md) |
+| **第二次重构** | 设计模式引入 | 事件总线、对象池、工厂模式、状态机、组合模式、单例模式 | [第二次重构详解](document/重构详解/第二次重构-设计模式详解.md) |
+| **第三次重构** | 游戏体验优化 | 扫掠碰撞检测、关卡数据配置化、游戏内死亡/胜利展示 | [第三次重构详解](document/重构详解/第三次重构-游戏体验优化详解.md) |
 
+### 关键架构改进
 
+**事件总线解耦** —— 平台和道具不再直接访问 GameScene，而是通过 `GameEventBus` 广播事件：
 
-<img src="resource/README/b1cd2b1597ed38d04ac292bc7006a6ac-1733414428104.png" alt="b1cd2b1597ed38d04ac292bc7006a6ac" style="zoom:50%;" />
+```
+Platform → PlatformEffect 数据包 → OnPlatformEffect.Broadcast → GameScene 处理
+Item     → ItemEffect 数据包    → OnItemEffect.Broadcast    → GameScene 处理
+```
 
-<img src="resource/README/a9a82d74c9a2067a0f24d4ca0bcd4210-1733414550109.png" alt="a9a82d74c9a2067a0f24d4ca0bcd4210" style="zoom:50%;" />
+**对象池** —— 平台不再 `new`/`delete`，改用固定容量 24 的 `PlatformPool`（`std::array<unique_ptr<Platform>>`），避免内存碎片和重复分配。
 
-<img src="resource/README/6b65eb6f39bbf809e53cc4bdda26a72e-1733414577713.png" alt="6b65eb6f39bbf809e53cc4bdda26a72e" style="zoom:50%;" />
+**扫掠碰撞检测** —— 从离散 AABB 重叠改为三层递进检测（扫掠着陆 + 扫掠顶头 + 离散 AABB 兜底），彻底解决高速穿隧 bug。
 
-<img src="resource/README/52022dcfd7c6b01ad7141830256052a4-1733414581471.png" alt="52022dcfd7c6b01ad7141830256052a4" style="zoom:50%;" />
+**场景状态机** —— 死亡/胜利不再弹 Windows 系统对话框，改为在游戏画面内叠加结果面板。
 
-![5b6ff8ca79f29b52eb83fed306482541](resource/README/5b6ff8ca79f29b52eb83fed306482541.png)
+**关卡数据配置化** —— 11 个关卡的参数从硬编码 C++ 数组迁移到 `resources/levels.dat`（CSV 格式），修改关卡无需重新编译。
+
+详细的设计原理、代码示例、迭代历程请参阅 `document/重构详解/` 下的三份文档。
+
+---
